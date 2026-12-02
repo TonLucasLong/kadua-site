@@ -11,10 +11,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tonlucaslong.github.io/kadua-site/checkout.html">
 <meta property="og:image" content="https://tonlucaslong.github.io/kadua-site/img/app/icon-512.png">
-<link rel="stylesheet" href="css/site.css?v=20261203i">
+<link rel="stylesheet" href="css/site.css?v=20261203j">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f3f6ff">
-<link rel="stylesheet" href="css/extras.css?v=20261203i">
+<link rel="stylesheet" href="css/extras.css?v=20261203j">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/app/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Kadua">
@@ -56,6 +56,13 @@
     <div data-step="1">
       <h2>Checkout</h2>
       <dl><dt>Item</dt><dd data-co-name></dd><dt>About</dt><dd data-co-desc></dd><dt>Amount</dt><dd data-co-amount></dd></dl>
+      <div class="amounts" data-co-amounts hidden>
+        <p class="mt-md"><b>Choose an amount</b></p>
+        <div class="amounts__row" role="group" aria-label="Amount"></div>
+        <label class="amounts__other">Or type an amount (&#8369;50 or more)<input type="number" inputmode="numeric" min="50" step="1" data-co-other placeholder="e.g. 150"></label>
+        <p class="muted small">Kadua is a registered business partnership, not a charity, so this isn't a tax-deductible donation. It pays for hotline checks, listing checks, and hosting.</p>
+      </div>
+      <p class="kform__status" data-co-msg role="alert"></p>
       <p class="mt-md"><b>Pay with</b></p>
       <div class="row">
         <button class="paymethod" type="button" data-go="2"><span><b>GCash</b><span>Scan a QR code with the GCash app (demo)</span></span><span aria-hidden="true">&rarr;</span></button>
@@ -72,7 +79,8 @@
     </div>
     <div data-step="done" hidden>
       <h2>Done. Salamat!</h2>
-      <p>In the demo, your guide is now unlocked on this device. At launch you'd also get a receipt by email.</p>
+      <p data-co-done>In the demo, your guide is now unlocked on this device. At launch you'd also get a receipt by email.</p>
+      <div class="giftcode" data-co-gift hidden><span>Gift code</span><b data-co-code></b><button class="btn btn--ghost btn--sm" type="button" data-co-copy>Copy code</button><p class="small">Give this to anyone. They open any paid guide, tap <b>Have a gift code?</b>, and enter it. One code unlocks one guide.</p></div>
       <p class="stamp">DEMO. No payment was taken.</p>
       <a class="btn" data-co-open href="self-care.html">Open your guide</a>
     </div>
@@ -119,10 +127,10 @@
   <span>Kailangan mo ba ng tulong ngayon?</span>
   <a class="btn btn--urgent" href="immediate-help.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Need help now</a>
 </aside>
-<script src="js/config.js?v=20261203i"></script>
-<script src="data/catalog.js?v=20261203i"></script>
-<script src="js/site.js?v=20261203i"></script>
+<script src="js/config.js?v=20261203j"></script>
+<script src="data/catalog.js?v=20261203j"></script>
+<script src="js/site.js?v=20261203j"></script>
 <script src="js/motion.js"></script>
-<script src="js/extras.js?v=20261203i"></script>
+<script src="js/extras.js?v=20261203j"></script>
 </body>
 </html>

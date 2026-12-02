@@ -436,3 +436,26 @@ button.cat-card { font: inherit; text-align: left; border: 0; cursor: pointer; w
 .pro-tags--rules li { background: var(--color-accent-soft); color: #2a5a9c; }
 .pro-sec .note { margin-top: var(--space-md); }
 .myreq[hidden] { display: none; }
+
+/* Plans: billing switch, support cards, amount picker, gift codes */
+.billing { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--color-paper-2); margin: var(--space-2xs) 0 var(--space-xs); }
+.billing button { font: inherit; font-size: var(--text-sm); font-weight: 700; border: 0; border-radius: var(--radius-pill); padding: .45rem .9rem; background: transparent; color: #1f4f8f; cursor: pointer; min-height: 40px; }
+.billing button span { display: block; font-size: .72rem; font-weight: 700; color: #2a5a9c; }
+.billing button[aria-pressed="true"] { background: var(--brand-blue); color: var(--brand-paper); }
+.billing button[aria-pressed="true"] span { color: var(--brand-lime); }
+@media (min-width: 48rem) { .plans--2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; max-width: 52rem; } }
+.amounts__row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.amounts__row .chip { min-height: 44px; font-size: var(--text-sm); padding: .4rem 1.1rem; }
+.amounts__row .chip[aria-pressed="true"] { background: var(--brand-blue); color: var(--brand-lime); border-color: var(--brand-blue); }
+.amounts__other { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); font-weight: 700; margin-top: var(--space-sm); }
+.amounts__other input { font: inherit; font-weight: 400; padding: .55rem .75rem; min-height: 46px; border: 1.5px solid var(--color-rule); border-radius: var(--radius-sm); max-width: 12rem; }
+.giftcode { display: grid; justify-items: center; gap: var(--space-xs); text-align: center; background: var(--color-accent-soft); border: 2px dashed var(--brand-blue); border-radius: var(--radius-sm); padding: var(--space-md); }
+.giftcode > span { font-size: var(--text-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.giftcode b { font-family: ui-monospace, Consolas, monospace; font-size: 1.6rem; letter-spacing: .08em; color: #1f4f8f; }
+.giftcode p { margin: 0; }
+.redeem { margin-top: var(--space-sm); }
+.redeem summary { cursor: pointer; font-weight: 700; color: var(--color-accent-ink); }
+.redeem__form { display: grid; gap: var(--space-xs); margin-top: var(--space-sm); max-width: 22rem; }
+.redeem__form label { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); font-weight: 700; }
+.redeem__form input { font: inherit; font-weight: 400; text-transform: uppercase; padding: .55rem .75rem; min-height: 46px; border: 1.5px solid var(--color-rule); border-radius: var(--radius-sm); }
+.redeem__form .btn { justify-self: start; }

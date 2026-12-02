@@ -25,7 +25,7 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203i"                                              # cache-busting version for css/js
+V = "20261203j"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 E = html.escape
 
@@ -257,6 +257,7 @@ def build_kit(kit):
     <p>You've read the free part. The rest has the full practice plan, the worksheets, and a printable PDF.</p>
     <div class="row"><a class="btn" href="../checkout.html?item={slug}">Get this guide, <span data-price="guide">&#8369;99</span></a>
     <a class="btn btn--ghost" href="../checkout.html?item=plus">All guides with Plus, <span data-price="plusMonthly">&#8369;149</span> a month</a></div>
+    <details class="redeem"><summary>Have a gift code?</summary><form class="redeem__form" data-redeem="{slug}" novalidate><label>Gift code<input type="text" name="code" autocomplete="off" placeholder="KADUA-XXXX-X" maxlength="14"></label><button class="btn btn--sm" type="submit">Unlock this guide</button><p class="kform__status" role="alert"></p></form></details>
     <p class="muted small">Payments on Kadua are a demo during the study. No money moves. <a href="../plans.html">How Plus works</a></p>
   </div>
   <template>{actions}{A.enhance(md(rest), toc=False)[1]}{refs_html}</template>
@@ -487,13 +488,28 @@ def build_plans(paid):
       <li data-reveal><div class="plan"><h3>Free</h3><p class="plan__price">&#8369;0</p>
         <ul class="checks"><li>Verified hotlines and Immediate Help</li><li>Directory and free-consult finder</li><li>The free self-care kit and every guide</li><li>The weekly blog and letter</li><li>Kadua Guide chat</li></ul>
         <a class="btn btn--ghost" href="self-care.html#free">Start free</a></div></li>
-      <li class="d1" data-reveal><div class="plan plan--main"><span class="pill pill--paid">Most value</span><h3>Kadua Plus</h3><p class="plan__price"><span data-price="plusMonthly">&#8369;149</span> <small>a month</small></p>
+      <li class="d1" data-reveal><div class="plan plan--main" data-billing="month"><span class="pill pill--paid">Most value</span><h3>Kadua Plus</h3>
+        <div class="billing" role="group" aria-label="Billing"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly <span>2 months free</span></button></div>
+        <p class="plan__price" data-bill-show="month"><span data-price="plusMonthly">&#8369;149</span> <small>a month</small></p>
+        <p class="plan__price" data-bill-show="year" hidden><span data-price="plusYearly">&#8369;1,490</span> <small>a year, about &#8369;124 a month</small></p>
         <ul class="checks">{lis}<li>A new practice guide every month</li><li>Printable PDF of every guide</li></ul>
-        <a class="btn" href="checkout.html?item=plus">Get Plus</a><p class="muted small">Cancel any time. Free help stays free.</p></div></li>
+        <a class="btn" href="checkout.html?item=plus" data-bill-link>Get Plus monthly</a><p class="muted small" data-bill-note>Cancel any time. Free help stays free.</p></div></li>
       <li class="d2" data-reveal><div class="plan"><h3>One guide</h3><p class="plan__price"><span data-price="guide">&#8369;99</span> <small>each, yours to keep</small></p>
         <ul class="checks"><li>Pick a single practice guide</li><li>Web version and printable PDF</li><li>Read the first part free before you decide</li></ul>
         <a class="btn btn--ghost" href="self-care.html#paid">Choose a guide</a></div></li>
     </ul>
+  </div></section>
+  <section class="section pt-0" id="support"><div class="wrap">
+    <div class="section__head" data-reveal><h2>Support Kadua</h2><p>Don't need a guide yourself? You can still help someone else get one, or help keep the free parts running.</p></div>
+    <ul class="plans plans--2">
+      <li data-reveal><div class="plan"><span class="pill pill--sample">Pay it forward</span><h3>Gift a guide</h3><p class="plan__price"><span data-price="guide">&#8369;99</span> <small>per gift</small></p>
+        <ul class="checks"><li>You get a gift code right away</li><li>Give it to a friend, a student, a family member</li><li>It unlocks any one paid guide, theirs to keep</li></ul>
+        <a class="btn" href="checkout.html?item=gift">Gift a guide</a></div></li>
+      <li class="d1" data-reveal><div class="plan"><span class="pill pill--sample">Any amount</span><h3>Support Kadua</h3><p class="plan__price">From <span data-price="supportMin">&#8369;50</span> <small>once</small></p>
+        <ul class="checks"><li>Pays for checking hotline numbers and listings</li><li>Keeps the free self-care kit and blog going</li><li>Choose &#8369;50, &#8369;100, &#8369;250, &#8369;500, or your own amount</li></ul>
+        <a class="btn" href="checkout.html?item=support">Support Kadua</a></div></li>
+    </ul>
+    <p class="muted small mt-md">Kadua is a registered business partnership, not a charity, so support isn't a tax-deductible donation. Payments are a demo during the study.</p>
   </div></section>
   <section class="section section--tint"><div class="wrap split">
     <div data-reveal>
@@ -511,6 +527,9 @@ def build_plans(paid):
     <h2>Questions about paying</h2>
     <details><summary>How does payment work?</summary><p>At launch, payment will run through GCash and a licensed payment gateway. During the study it is a demo: you'll see the full flow, and nothing is charged.</p></details>
     <details><summary>Does paying get me therapy?</summary><p>No. Paid guides are self-help practice guides. They never replace a professional. To talk to one, use <a href="find-support.html">Find support</a> or the <a href="free-consult.html">free-consult finder</a>.</p></details>
+    <details><summary>What's the difference between monthly and yearly Plus?</summary><p>Same guides, same features. Yearly is paid once for 12 months and costs the same as 10 months, so you get 2 months free. Monthly can be cancelled any time.</p></details>
+    <details><summary>Is supporting Kadua a donation?</summary><p>Not in the tax sense. Kadua is a registered business partnership, not a charity, so it can't give tax-deductible receipts. Support is a voluntary payment that keeps the free parts running. If you'd rather help one person directly, gift a guide.</p></details>
+    <details><summary>How do gift codes work?</summary><p>After you pay, you get a code like KADUA-AB3D-K. Whoever you give it to opens any paid guide, taps <b>Have a gift code?</b>, and enters it. One code unlocks one guide.</p></details>
     <details><summary>Will free things become paid later?</summary><p>No. Hotlines, the directory, the free kit, and the blog stay free.</p></details>
     <details><summary>Running a demo at a booth?</summary><p>Demo purchases are remembered only in this browser. <button class="btn btn--ghost btn--sm" type="button" data-reset-demo>Clear demo purchases on this device</button></p></details>
   </div></section>
@@ -525,6 +544,13 @@ def build_checkout():
     <div data-step="1">
       <h2>Checkout</h2>
       <dl><dt>Item</dt><dd data-co-name></dd><dt>About</dt><dd data-co-desc></dd><dt>Amount</dt><dd data-co-amount></dd></dl>
+      <div class="amounts" data-co-amounts hidden>
+        <p class="mt-md"><b>Choose an amount</b></p>
+        <div class="amounts__row" role="group" aria-label="Amount"></div>
+        <label class="amounts__other">Or type an amount (&#8369;50 or more)<input type="number" inputmode="numeric" min="50" step="1" data-co-other placeholder="e.g. 150"></label>
+        <p class="muted small">Kadua is a registered business partnership, not a charity, so this isn't a tax-deductible donation. It pays for hotline checks, listing checks, and hosting.</p>
+      </div>
+      <p class="kform__status" data-co-msg role="alert"></p>
       <p class="mt-md"><b>Pay with</b></p>
       <div class="row">
         <button class="paymethod" type="button" data-go="2"><span><b>GCash</b><span>Scan a QR code with the GCash app (demo)</span></span><span aria-hidden="true">&rarr;</span></button>
@@ -541,7 +567,8 @@ def build_checkout():
     </div>
     <div data-step="done" hidden>
       <h2>Done. Salamat!</h2>
-      <p>In the demo, your guide is now unlocked on this device. At launch you'd also get a receipt by email.</p>
+      <p data-co-done>In the demo, your guide is now unlocked on this device. At launch you'd also get a receipt by email.</p>
+      <div class="giftcode" data-co-gift hidden><span>Gift code</span><b data-co-code></b><button class="btn btn--ghost btn--sm" type="button" data-co-copy>Copy code</button><p class="small">Give this to anyone. They open any paid guide, tap <b>Have a gift code?</b>, and enter it. One code unlocks one guide.</p></div>
       <p class="stamp">DEMO. No payment was taken.</p>
       <a class="btn" data-co-open href="self-care.html">Open your guide</a>
     </div>
@@ -629,7 +656,10 @@ def qr_svg(data, out):
 
 
 def app_files(kit, posts):
-    cat = {"plus": {"title": "Kadua Plus", "desc": "Every paid guide, plus a new one each month", "priceKey": "plusMonthly", "per": "a month"}}
+    cat = {"plus": {"title": "Kadua Plus, monthly", "desc": "Every paid guide, plus a new one each month", "priceKey": "plusMonthly", "per": "a month"},
+           "plus-year": {"title": "Kadua Plus, yearly", "desc": "Every paid guide and a new one each month, for 12 months (2 months free)", "priceKey": "plusYearly", "per": "a year"},
+           "gift": {"title": "Gift a guide", "desc": "You pay for one paid guide and get a code to give someone. It unlocks any one paid guide.", "priceKey": "guide"},
+           "support": {"title": "Support Kadua", "desc": "Helps keep the free parts running: hotline checks, listing checks, and hosting.", "priceKey": "supportMin", "flexible": True}}
     for k in kit:
         if k.get("access") == "paid":
             cat[k["slug"]] = {"title": k["title"], "desc": k.get("subtitle", ""), "priceKey": "guide"}

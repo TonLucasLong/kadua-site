@@ -25,10 +25,14 @@ window.KADUA = {
   prices: {
     guide: 99,                      // one paid self-care guide, PDF and web
     plusMonthly: 149,               // Kadua Plus: every paid guide, plus one new guide a month
+    plusYearly: 1490,               // Kadua Plus paid yearly: 10 months' price, so 2 months free (PROPOSED)
+    supportMin: 50,                 // smallest "Support Kadua" amount; preset buttons below
     kasamaKit: 799,                 // Phase 2 physical kit (study Table: Kasama Kit)
     journal: 349,                   // Phase 2 guided journal
     listingYearly: 4990             // verified professional listing, per year
   },
+
+  supportAmounts: [50, 100, 250, 500],
 
   // Payments are a DEMO until a real gateway is contracted. Keep this true for the event.
   paymentsDemo: true,

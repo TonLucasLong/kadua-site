@@ -78,40 +78,90 @@
   document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
   var reset = document.querySelector("[data-reset-demo]");
   if (reset) reset.addEventListener("click", function () {
-    ["owned", "plus", "subscribed", "snooze", "depth"].forEach(store.del);
+    ["owned", "plus", "subscribed", "snooze", "depth", "giftsUsed"].forEach(store.del);
     reset.textContent = "Demo purchases cleared on this device";
   });
 
   // ---------- Checkout (GCash DEMO: never asks for a number, MPIN, or OTP) ----------
+  // Gift codes look like KADUA-AB3D-K: four characters and a check letter, so a code typed on
+  // another phone can be checked without a server. Demo only; real codes would be issued server-side.
+  var GC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function giftCheck(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + GC.indexOf(s[i]) + 1) % GC.length; return GC[h]; }
+  function newGift() { var s = ""; for (var i = 0; i < 4; i++) s += GC[Math.floor(Math.random() * GC.length)]; return "KADUA-" + s + "-" + giftCheck(s); }
+  function giftOk(code) { var m = String(code || "").toUpperCase().replace(/\s+/g, "").match(/^KADUA-?([A-Z2-9]{4})-?([A-Z2-9])$/); return !!(m && giftCheck(m[1]) === m[2]) && m[1]; }
   var co = document.getElementById("checkout");
   if (co && window.KADUA_CATALOG) {
     var params = new URLSearchParams(location.search), key = params.get("item") || "plus";
     var item = window.KADUA_CATALOG[key];
     if (!item) { co.innerHTML = '<p>That item isn\'t available. <a href="' + ROOT + 'plans.html">See the plans</a>.</p>'; }
     else {
-      var price = (cfg.prices || {})[item.priceKey];
+      var price = (cfg.prices || {})[item.priceKey], min = price;
       var ref = "KD-DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      var setAmount = function (v) { price = v; co.querySelectorAll("[data-co-amount]").forEach(function (n) { n.textContent = peso(v) + (item.per ? " " + item.per : ""); }); };
       co.querySelector("[data-co-name]").textContent = item.title;
       co.querySelector("[data-co-desc]").textContent = item.desc;
-      co.querySelectorAll("[data-co-amount]").forEach(function (n) { n.textContent = peso(price) + (item.per ? " " + item.per : ""); });
       co.querySelector("[data-co-ref]").textContent = ref;
+      setAmount(price);
+      var amounts = co.querySelector("[data-co-amounts]"), other = co.querySelector("[data-co-other]"), coMsg = co.querySelector("[data-co-msg]");
+      if (item.flexible && amounts) {
+        amounts.hidden = false;
+        var row = amounts.querySelector(".amounts__row"), want = parseInt(params.get("amount"), 10);
+        (cfg.supportAmounts || [50, 100, 250, 500]).forEach(function (v) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = peso(v); b.setAttribute("data-amt", v); row.appendChild(b);
+        });
+        var pickAmt = function (v) { setAmount(v); row.querySelectorAll("[data-amt]").forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-amt") === v); }); coMsg.textContent = ""; };
+        pickAmt(want >= min ? want : (cfg.supportAmounts || [100])[1] || min);
+        if (want >= min && row.querySelector('[data-amt="' + want + '"]') == null) other.value = want;
+        row.addEventListener("click", function (e) { var b = e.target.closest("[data-amt]"); if (b) { other.value = ""; pickAmt(+b.getAttribute("data-amt")); } });
+        other.addEventListener("input", function () { var v = parseInt(other.value, 10); if (v >= min) pickAmt(v); else coMsg.textContent = other.value ? "The smallest amount is " + peso(min) + "." : ""; });
+      }
       var steps = co.querySelectorAll("[data-step]");
       function go(n) { steps.forEach(function (s) { s.hidden = s.getAttribute("data-step") !== n; }); var h = co.querySelector('[data-step="' + n + '"] h2'); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } }
       co.addEventListener("click", function (e) {
+        var c = e.target.closest("[data-co-copy]");
+        if (c) { var code = co.querySelector("[data-co-code]").textContent; if (navigator.clipboard) navigator.clipboard.writeText(code); c.textContent = "Copied"; return; }
         var b = e.target.closest("[data-go]"); if (!b) return; e.preventDefault();
         var n = b.getAttribute("data-go");
+        if (n === "2" && item.flexible && !(price >= min)) { coMsg.textContent = "The smallest amount is " + peso(min) + "."; return; }
         if (n === "done") {
-          if (key === "plus") { var d = new Date(today); d.setDate(d.getDate() + 30); store.set("plus", d.toISOString().slice(0, 10)); }
-          else { var o = store.get("owned", []); if (o.indexOf(key) < 0) o.push(key); store.set("owned", o); }
-          var open = co.querySelector("[data-co-open]");
-          open.href = ROOT + (key === "plus" ? "self-care.html#paid" : "kit/" + key + ".html");
-          open.textContent = key === "plus" ? "Go to your guides" : "Open your guide";
+          var open = co.querySelector("[data-co-open]"), doneP = co.querySelector("[data-co-done]");
+          if (key === "plus" || key === "plus-year") {
+            var d = new Date(today), cur = store.get("plus", null);
+            if (cur && new Date(cur) > d) d = new Date(cur);
+            d.setDate(d.getDate() + (key === "plus-year" ? 365 : 30)); store.set("plus", d.toISOString().slice(0, 10));
+            doneP.textContent = "In the demo, Plus is now on for this device until " + d.toISOString().slice(0, 10) + ". At launch you'd also get a receipt by email.";
+            open.href = ROOT + "self-care.html#paid"; open.textContent = "Go to your guides";
+          } else if (key === "gift") {
+            co.querySelector("[data-co-code]").textContent = newGift();
+            co.querySelector("[data-co-gift]").hidden = false;
+            doneP.textContent = "Your gift is ready. Salamat for giving someone a guide.";
+            open.href = ROOT + "self-care.html#paid"; open.textContent = "See the paid guides";
+          } else if (key === "support") {
+            doneP.textContent = "Salamat for your " + peso(price) + ". It helps keep the hotline checks, listing checks, and the free kit going. At launch you'd get a receipt by email.";
+            open.href = ROOT + "index.html"; open.textContent = "Back to Kadua";
+          } else {
+            var o = store.get("owned", []); if (o.indexOf(key) < 0) o.push(key); store.set("owned", o);
+            open.href = ROOT + "kit/" + key + ".html"; open.textContent = "Open your guide";
+          }
         }
         go(n);
       });
       go("1");
     }
   }
+  // Redeem a gift code on a paid guide (demo: the code is checked on this device only).
+  document.querySelectorAll("[data-redeem]").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var st = f.querySelector(".kform__status"), id = giftOk(f.code.value);
+      if (!id) { st.textContent = "That code doesn't look right. It should look like KADUA-AB3D-K."; return; }
+      var used = store.get("giftsUsed", []);
+      if (used.indexOf(id) >= 0) { st.textContent = "That code was already used on this device."; return; }
+      used.push(id); store.set("giftsUsed", used);
+      var o = store.get("owned", []), slug = f.getAttribute("data-redeem"); if (o.indexOf(slug) < 0) o.push(slug); store.set("owned", o);
+      st.textContent = "Unlocked. Opening your guide..."; setTimeout(function () { location.reload(); }, 600);
+    });
+  });
 
   // ---------- Report form (footer on every page, and inside the chat) ----------
   var CATS = [["wrong-number", "A hotline number is wrong or doesn't connect"], ["directory", "Wrong details on a listing or clinic"],
@@ -444,4 +494,18 @@
   launcher.setAttribute("aria-expanded", "false");
   launcher.addEventListener("click", function () { panel && panel.classList.contains("is-open") ? closeChat() : openChat(); });
   document.querySelectorAll("[data-open-chat]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); openChat(); }); });
+})();
+// Plans page: monthly / yearly switch for Plus.
+(function () {
+  var card = document.querySelector("[data-billing]"); if (!card) return;
+  var link = card.querySelector("[data-bill-link]"), note = card.querySelector("[data-bill-note]");
+  card.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-bill]"); if (!b) return;
+    var v = b.getAttribute("data-bill"); card.setAttribute("data-billing", v);
+    card.querySelectorAll("[data-bill]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    card.querySelectorAll("[data-bill-show]").forEach(function (x) { x.hidden = x.getAttribute("data-bill-show") !== v; });
+    link.href = "checkout.html?item=" + (v === "year" ? "plus-year" : "plus");
+    link.textContent = v === "year" ? "Get Plus yearly" : "Get Plus monthly";
+    note.textContent = v === "year" ? "One payment for 12 months. Free help stays free." : "Cancel any time. Free help stays free.";
+  });
 })();
