@@ -25,7 +25,7 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203d"                                              # cache-busting version for css/js
+V = "20261203e"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 E = html.escape
 
@@ -677,10 +677,71 @@ self.addEventListener("fetch", e => {{
     qr_svg("KADUA PAYMENT DEMO. No money moves. Kadua feasibility study.", SITE / "img" / "demo-pay-qr.svg")
 
 
+def text_of(h):
+    return re.sub(r"<[^>]+>", "", h).strip()
+
+
+def build_guides():
+    """The five Phase 1 guides were hand-written HTML. Their text is kept in content/guides/<slug>.html
+    (saved from the original page the first time this runs), and each build pours it into the same
+    rich template as the kit, so all guides look like one family."""
+    src_dir = SITE / "content" / "guides"
+    src_dir.mkdir(parents=True, exist_ok=True)
+    meta = {Path(h).stem: (m, d) for h, m, _t, d in GUIDES}
+    for f in sorted((SITE / "guides").glob("*.html")):
+        slug, src = f.stem, src_dir / f"{f.stem}.html"
+        if not src.exists():
+            page_t = f.read_text(encoding="utf-8")
+            if "article--rich" in page_t:
+                print("  no source saved for", slug, "(page already rebuilt), skipped")
+                continue
+            m = re.search(r'<article class="article"[^>]*>(.*?)</article>', page_t, flags=re.S)
+            src.write_text(m.group(1).strip() + "\n", encoding="utf-8", newline="\n")
+        inner = src.read_text(encoding="utf-8")
+        title = re.search(r"<h1>(.*?)</h1>", inner, flags=re.S).group(1)
+        inner = re.sub(r"<h1>.*?</h1>", "", inner, count=1, flags=re.S)
+        note_m = re.search(r'<p class="note">.*?</p>', inner, flags=re.S)
+        note = note_m.group(0) if note_m else NOTE
+        inner = inner.replace(note, "", 1) if note_m else inner
+        refs_html = ""
+        sm = re.search(r'<p class="muted">\s*Sources:\s*(.*?)</p>', inner, flags=re.S)
+        if sm:
+            inner = inner.replace(sm.group(0), "")
+            items = [s.strip() for s in re.split(r";\s+(?![^<]*</a>)", sm.group(1)) if s.strip()]
+            refs_html = refs_box("<ol>" + "".join(f"<li>{s}</li>" for s in items) + "</ol>")
+        toc, body_html = A.enhance(inner, label="In this guide")
+        when, sub = meta.get(slug, ("Guide", ""))
+        cat, _, mins = when.partition(" · ")
+        pills = f'<span class="pill">Free</span><span class="pill pill--sample">{E(cat)}</span>' + (f'<span class="pill pill--sample">{E(mins)} read</span>' if mins else "")
+        art = f"""<div class="readbar" aria-hidden="true"><span></span></div>
+<div class="wrap"><main id="main"><article class="article article--rich" data-read="guide-{slug}">
+<header class="art-hero">
+  <div class="art-hero__text">
+    <p class="crumb"><a href="../self-care.html">&larr; Self-care kit</a></p>
+    <div class="kit-head">{pills}</div>
+    <h1>{title}</h1>
+    <p class="lede">{E(sub)}</p>
+  </div>
+  {A.cover(slug)}
+</header>
+{note}
+{toc}
+{body_html}
+{refs_html}
+{A.next_row("../self-care.html", "More self-care tools", "The full kit, free")}
+</article></main></div>"""
+        old = f.read_text(encoding="utf-8")
+        desc_m = re.search(r'<meta name="description" content="([^"]*)"', old)
+        ttl_m = re.search(r"<title>(.*?)</title>", old, flags=re.S)
+        page(f"guides/{slug}.html", html.unescape(ttl_m.group(1)) if ttl_m else f"{text_of(title)} · Kadua",
+             html.unescape(desc_m.group(1)) if desc_m else sub, art, cur="self-care.html")
+
+
 def main():
     kit, posts = load("kit"), load("blog")
     print(f"kit: {len(kit)}  posts: {len(posts)}")
     rechrome()
+    build_guides()
     build_kit(kit)
     build_selfcare(kit)
     posts = build_blog(posts)

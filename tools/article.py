@@ -141,10 +141,28 @@ def enhance(h, toc=True, label="In this post"):
             secs.append((m.group(1), m.group(2)))
     intro = re.sub(r"<p>(?!<strong>)", '<p class="opener">', intro, count=1)
     out, toc_items, n_myth = [leadins(intro)], [], 0
+    grouped, run = [], []
+    def short(b):
+        return re.fullmatch(r"\s*<p>(?:(?!</p>).){1,420}</p>\s*", b, flags=re.S) is not None
     for title, body in secs:
+        if short(body) and not re.search(r"heavier|more help|when to call|how strong|evidence|myth", text_of(title).lower()):
+            run.append((title, body)); continue
+        if len(run) >= 3: grouped.append(("__cards__", run))
+        else: grouped.extend(run)
+        run = []; grouped.append((title, body))
+    if len(run) >= 3: grouped.append(("__cards__", run))
+    else: grouped.extend(run)
+    for title, body in grouped:
+        if title == "__cards__":
+            sid = slugify(body[0][0])
+            cells = "".join(f'<div class="leadin"><h3>{tt}</h3>{bb.strip()}</div>' for tt, bb in body)
+            out.append(f'<div class="leadins leadins--sec" id="{sid}">{cells}</div>')
+            names = [text_of(tt) for tt, _ in body]
+            toc_items.append((sid, f"{names[0]}, {names[1].lower()}, and more"))
+            continue
         t, sid = text_of(title).lower(), slugify(title)
         body = steplists(leadins(body))
-        if "heavier" in t or "when to get more help" in t or t.startswith("kung mabigat"):
+        if "heavier" in t or "when to get more help" in t or "when to call" in t or t.startswith("kung mabigat"):
             out.append(f'<section class="helpband" id="{sid}"><h2>{title}</h2>{body}{HELP_TELS}</section>')
             continue
         if re.search(r"how strong|the evidence|a note on this|what the evidence", t):
@@ -158,9 +176,10 @@ def enhance(h, toc=True, label="In this post"):
                        f'<div class="myth__fact"><span class="tag tag--fact">The facts</span>{body}</div></section>')
             toc_items.append((sid, f"Myth {mm.group(1)}: {q}"))
             continue
-        if "<ol" in body and re.search(r"today|tonight|this week|try|first step|what to do|steps|pick one|before your|recovery|how to have", t):
+        if "<ol" in body and re.search(r"today|tonight|this week|try|first step|what to do|steps|pick one|before your|recovery|how to have|small moves", t):
             out.append(f'<section class="trybox" id="{sid}"><span class="tag">Try this</span><h2>{title}</h2>{body}</section>')
         else:
+            body = re.sub(r"<ul>(?=(?:(?!</ul>).)*?<li>(?:(?!</ul>).)*?<li>(?:(?!</ul>).)*?<li>)", '<ul class="ticks">', body, flags=re.S)
             out.append(f'<section class="sec" id="{sid}"><h2>{title}</h2>{body}</section>')
         toc_items.append((sid, text_of(title)))
     toc_html = ""

@@ -313,3 +313,11 @@ details.refs li { font-size: var(--text-sm) !important; line-height: 1.5 !import
   .helpband { background: none; color: #000; border: 2px solid #000; }
   .helpband * { color: #000 !important; }
 }
+
+/* Bullet lists in a plain section: a checklist card. Short sections in a row: a card grid. */
+.article--rich ul.ticks { list-style: none; padding: var(--space-md) var(--space-lg) !important; background: var(--color-surface); border-radius: var(--radius-sm); box-shadow: var(--shadow-card); display: grid; gap: var(--space-sm); }
+.article--rich ul.ticks > li { position: relative; padding-left: 2.1rem; margin: 0; }
+.article--rich ul.ticks > li::before { content: ""; position: absolute; left: 0; top: .3em; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--brand-lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f4f8f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 70% no-repeat; }
+.helpband ul.ticks { background: rgba(255, 255, 255, .1); box-shadow: none; }
+.leadins--sec { margin-block: var(--space-2xl); scroll-margin-top: 6rem; }
+.leadins--sec .leadin h3 { font-size: 1.2rem; }
