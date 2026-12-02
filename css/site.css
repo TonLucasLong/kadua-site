@@ -45,7 +45,7 @@ strong { font-weight: 700; }
 .sheet.is-open { display: block; }
 .sheet ul { list-style: none; margin: 0; padding: var(--space-sm) 0; }
 .sheet a { display: block; padding: var(--space-sm) 0; text-decoration: none; color: var(--color-ink); font-weight: 700; font-size: var(--text-md); border-bottom: var(--rule); }
-@media (min-width: 56rem) { .nav__links { display: flex; } .nav-toggle, .sheet { display: none !important; } }
+@media (min-width: 64rem) { .nav__links { display: flex; } .nav-toggle, .sheet { display: none !important; } }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 46px; padding: 0.65rem 1.25rem; border-radius: var(--radius-pill); border: 1.5px solid var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); font: inherit; font-weight: 700; font-size: var(--text-btn); line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
@@ -293,6 +293,11 @@ body.is-help.has-sticky { padding-bottom: 0; }
 .kpin.is-active > span { background: var(--color-lime); border-color: var(--color-accent); transform: rotate(-45deg) scale(1.25); }
 .kpin.is-active > span::after { background: var(--color-accent); }
 .kpin.is-active { z-index: 1000 !important; }
+/* Overlapping pins merge into one numbered circle (js/site.js drawPins). Blue fill, lime number, like the buttons. */
+.kpin-group > span { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent); color: var(--color-lime); font-weight: 700; font-size: var(--text-sm); border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(55, 112, 191, .28), 0 2px 6px rgba(20, 40, 80, .35); cursor: pointer; }
+.kpin-group:focus-visible > span { outline: 3px solid var(--color-lime); outline-offset: 3px; }
+.pin-list { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: grid; gap: var(--space-xs); }
+.pin-list .btn { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; }
 #clinic-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--space-sm); gap: var(--space-xs) var(--space-sm); margin-block: var(--space-sm); }
 #clinic-filters .filters__near { grid-column: 1 / -1; }
 @media (min-width: 64rem) { #clinic-filters { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; } #clinic-filters .filters__near { grid-column: auto; } }

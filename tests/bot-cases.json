@@ -1065,6 +1065,74 @@
   {
    "text": "i live in pasig and i feel sad",
    "expect": "sad"
+  },
+  {
+   "text": "I need a friend",
+   "expect": "need-a-friend"
+  },
+  {
+   "text": "can you be my friend",
+   "expect": "need-a-friend"
+  },
+  {
+   "text": "be my friend",
+   "expect": "need-a-friend"
+  },
+  {
+   "text": "i want a friend",
+   "expect": "need-a-friend"
+  },
+  {
+   "text": "wala akong kaibigan",
+   "expect": "need-a-friend"
+  },
+  {
+   "text": "I need help",
+   "expect": "help-me"
+  },
+  {
+   "text": "i need support",
+   "expect": "help-me"
+  },
+  {
+   "text": "please help",
+   "expect": "help-me"
+  },
+  {
+   "text": "tulong po",
+   "expect": "help-me"
+  },
+  {
+   "text": "nobody cares about me",
+   "expect": "loneliness"
+  },
+  {
+   "text": "no one cares",
+   "expect": "loneliness"
+  },
+  {
+   "text": "walang may pakialam sa akin",
+   "expect": "loneliness"
+  },
+  {
+   "text": "can we talk",
+   "expect": "want-to-talk"
+  },
+  {
+   "text": "pwede ba tayo mag usap",
+   "expect": "want-to-talk"
+  },
+  {
+   "text": "talk to me",
+   "expect": "want-to-talk"
+  },
+  {
+   "text": "how do i help my friend",
+   "expect": "help-friend"
+  },
+  {
+   "text": "support a friend",
+   "expect": "help-friend"
   }
  ],
  "feelings_cases": [

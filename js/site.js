@@ -106,6 +106,58 @@
       map.panTo([p.lat, p.lng], { animate: true });
       detail.querySelector("h3").setAttribute("tabindex", "-1");
     }
+    // Pins that would sit on top of each other at the current zoom merge into one numbered circle.
+    // Tapping it zooms in; once zoomed close and they still overlap, it lists those places instead.
+    var pinItems = [], GROUP_PX = 34;
+    var groupIcon = function (n) { return L.divIcon({ className: "kpin-group", html: '<span>' + n + '</span>', iconSize: [40, 40], iconAnchor: [20, 20] }); };
+    function drawPins() {
+      if (!map) return;
+      layer.clearLayers(); activeMarker = null;
+      var groups = [];
+      pinItems.forEach(function (it) {
+        var pt = map.latLngToLayerPoint([it.p.lat, it.p.lng]), g = null;
+        for (var i = 0; i < groups.length; i++) { if (groups[i].pt.distanceTo(pt) < GROUP_PX) { g = groups[i]; break; } }
+        if (g) g.items.push(it); else groups.push({ pt: pt, items: [it] });
+      });
+      groups.forEach(function (g) {
+        if (g.items.length === 1) {
+          var it = g.items[0], nm = it.c.group === "qc" ? it.p.name : it.c.name;
+          var m = L.marker([it.p.lat, it.p.lng], { icon: pin(it.kind), title: nm, alt: nm, zIndexOffset: it.kind === "qc" ? 0 : 500, keyboard: true });
+          m._kIcon = pin(it.kind); m._kKind = it.kind;
+          m.on("click", function (e) { L.DomEvent.stopPropagation(e); openDetail(it.c, it.p, m); });
+          m.addTo(layer); return;
+        }
+        var ll = g.items.map(function (it) { return [it.p.lat, it.p.lng]; });
+        var center = L.latLngBounds(ll).getCenter(), n = g.items.length;
+        var gm = L.marker(center, { icon: groupIcon(n), title: n + " places here. Tap to zoom in.", alt: n + " places", zIndexOffset: 800, keyboard: true });
+        gm.on("click", function (e) {
+          L.DomEvent.stopPropagation(e);
+          if (map.getZoom() < 16) map.fitBounds(ll, { padding: [60, 60], maxZoom: 17 });
+          else openGroup(g.items, center);
+        });
+        gm.addTo(layer);
+      });
+    }
+    function openGroup(items, center) {
+      closeDetail();
+      detail.innerHTML = '<button class="clinic-detail__close" type="button" aria-label="Close">&times;</button>' +
+        '<div class="card clinic"><h3>' + items.length + ' places here</h3><ul class="pin-list">' +
+        items.map(function (it, i) { return '<li><button type="button" class="btn btn--ghost btn--sm" data-i="' + i + '">' + esc(it.c.group === "qc" ? it.p.name : it.c.name) + '</button></li>'; }).join("") +
+        '</ul></div>';
+      detail.hidden = false;
+      detail.querySelector(".clinic-detail__close").addEventListener("click", closeDetail);
+      detail.querySelectorAll("[data-i]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var it = items[+btn.getAttribute("data-i")];
+          var m = L.marker([it.p.lat, it.p.lng], { icon: pin(it.kind), keyboard: false });
+          m._kIcon = pin(it.kind); m._kKind = it.kind; m.addTo(layer);
+          openDetail(it.c, it.p, m);
+        });
+      });
+      map.panTo(center, { animate: true });
+      detail.querySelector("h3").setAttribute("tabindex", "-1"); detail.querySelector("h3").focus();
+    }
+    if (map) map.on("zoomend", drawPins);
     function renderClinics(fit) {
       var f = {}; cf.querySelectorAll("select").forEach(function (s) { f[s.name] = s.value; });
       var rows = window.KADUA_CLINICS.filter(function (c) {
@@ -116,23 +168,21 @@
       rows.forEach(function (c) { var li = document.createElement("li"); li.innerHTML = cardHtml(c, null); cl.appendChild(li); });
       var nPins = 0;
       if (map) {
-        closeDetail(); layer.clearLayers(); var b = [];
+        closeDetail(); var b = []; pinItems = [];
         rows.forEach(function (c) {
           points(c).forEach(function (p) {
-            var kind = c.group === "qc" ? "qc" : "main";
-            var m = L.marker([p.lat, p.lng], { icon: pin(kind), title: c.group === "qc" ? p.name : c.name, alt: c.group === "qc" ? p.name : c.name, zIndexOffset: kind === "qc" ? 0 : 500, keyboard: true });
-            m._kIcon = pin(kind); m._kKind = kind;
-            m.on("click", function (e) { L.DomEvent.stopPropagation(e); openDetail(c, p, m); });
-            m.addTo(layer); b.push([p.lat, p.lng]); nPins++;
+            pinItems.push({ c: c, p: p, kind: c.group === "qc" ? "qc" : "main" });
+            b.push([p.lat, p.lng]); nPins++;
           });
         });
         if (here) b.push([here.lat, here.lng]);
-        if (fit !== false && b.length) map.fitBounds(b, { padding: [30, 30], maxZoom: 14 });
+        if (fit !== false && b.length) map.fitBounds(b, { padding: [30, 30], maxZoom: 14, animate: false });
+        drawPins();
       }
       cEmpty.hidden = rows.length > 0;
       if (!rows.length) cEmpty.innerHTML = 'No free clinic on our list matches those filters yet. Try "All areas", or check the national services under <a href="immediate-help.html">Immediate Help</a>.';
       cStatus.textContent = view === "map"
-        ? nPins + (nPins === 1 ? " place" : " places") + " on the map. Tap a pin."
+        ? nPins + (nPins === 1 ? " place" : " places") + " on the map. Tap a pin, or a number to zoom in."
         : rows.length + (rows.length === 1 ? " service" : " services") + (here ? ", nearest first" : "");
     }
     function setView(v) {
