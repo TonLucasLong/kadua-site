@@ -310,9 +310,15 @@
     });
   });
   if (ios) document.querySelectorAll("[data-ios-first]").forEach(function (n) { n.hidden = false; });
+  // iPhone has no install pop-up, so the picture steps ARE the install: show them at once, drop the button.
+  if (ios && !standalone) {
+    var iosHelp = document.getElementById("install-ios");
+    if (iosHelp) { iosHelp.hidden = false; document.querySelectorAll("[data-install]").forEach(function (b) { b.hidden = true; }); }
+  }
   var apk = document.querySelector("[data-apk]");
   if (apk) {
     if ((cfg.app || {}).apkUrl) { apk.href = cfg.app.apkUrl; apk.hidden = false; }
+    else if (ios) { apk.remove(); }
     else { var p = document.createElement("p"); p.className = "form-note"; p.textContent = "The Android download (APK) is published together with the Kadua domain. Until then, use Install above: it gives you the same app."; apk.replaceWith(p); }
   }
 

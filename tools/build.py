@@ -25,7 +25,7 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203p"                                              # cache-busting version for css/js
+V = "20261203q"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 THEME_OLD = '<meta name="theme-color" content="#f3f6ff">'
 THEME_NEW = ('<meta name="theme-color" content="#f3f6ff" media="(prefers-color-scheme: light)">\n'
@@ -637,8 +637,14 @@ def build_app():
       <p class="lede">Install Kadua like an app: one tap from your home screen, full screen, and the hotlines and guides still open when you have no signal.</p>
       <div class="row"><button class="btn" type="button" data-install>Install Kadua</button></div>
       <div class="install-help" id="install-ios" hidden>
-        <p><b>On iPhone or iPad (Safari)</b></p>
-        <ol><li>Tap the Share button at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Kadua is now on your home screen.</li></ol>
+        <p><b>On iPhone or iPad, open this page in Safari, then:</b></p>
+        <ol class="install-steps">
+          <li><img src="img/install/ios-step-1.svg" alt="" width="180" height="260" loading="lazy"><span>Tap the <b>three dots</b> next to the address bar.</span></li>
+          <li><img src="img/install/ios-step-2.svg" alt="" width="180" height="260" loading="lazy"><span>Tap <b>Share</b>.</span></li>
+          <li><img src="img/install/ios-step-3.svg" alt="" width="180" height="260" loading="lazy"><span>Scroll down and tap <b>Add to Home Screen</b>.</span></li>
+          <li><img src="img/install/ios-step-4.svg" alt="" width="180" height="260" loading="lazy"><span>Leave <b>Open as Web App</b> on, then tap <b>Add</b>.</span></li>
+        </ol>
+        <p class="muted small">On an older iPhone, the Share button sits right in the bottom bar: tap it, then go to step 3. Opened the link inside Messenger or Facebook? Tap the menu there and choose <b>Open in Safari</b> first.</p>
       </div>
       <div class="install-help" id="install-other" hidden>
         <p><b>On Android (Chrome)</b></p>
