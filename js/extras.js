@@ -103,6 +103,7 @@
       co.querySelector("[data-co-ref]").textContent = ref;
       setAmount(price);
       var amounts = co.querySelector("[data-co-amounts]"), other = co.querySelector("[data-co-other]"), coMsg = co.querySelector("[data-co-msg]");
+      if (!item.flexible && amounts) amounts.remove();  // no input boxes at all on a fixed-price checkout
       if (item.flexible && amounts) {
         amounts.hidden = false;
         var row = amounts.querySelector(".amounts__row"), want = parseInt(params.get("amount"), 10);
