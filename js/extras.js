@@ -519,3 +519,52 @@
   b.addEventListener("click", function () { v.controls = true; b.hidden = true; v.play(); v.focus(); });
   v.addEventListener("play", function () { b.hidden = true; v.controls = true; });
 })();
+
+/* Home page: sample community groups as a strip you can swipe (phone), drag (mouse), or step
+   through with the arrow buttons (keyboard). Data comes from data/communities.js. */
+(function () {
+  var t = document.getElementById("home-groups"), G = window.KADUA_GROUPS;
+  if (!t || !G || !G.length) return;
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var ampm = function (x) { var h = +x.slice(0, 2); return (h % 12 || 12) + ":" + x.slice(3) + (h < 12 ? " AM" : " PM"); };
+  var when = function (g) { return (g.every === "week" ? "Every " + DAYS[g.day] : g.every === "2weeks" ? "Every other " + DAYS[g.day] : "First " + DAYS[g.day] + " of the month") + ", " + ampm(g.time); };
+  t.innerHTML = G.map(function (g) {
+    return '<li><a class="gcard" href="group.html?id=' + esc(g.id) + '" draggable="false"><span class="avatar avatar--' + esc(g.tone) + '" aria-hidden="true">' + esc(g.ini) + '</span>' +
+      '<h4>' + esc(g.name) + '</h4><p>' + esc(g.area) + ' &middot; ' + esc(g.cat) + '</p><p class="gcard__when">' + esc(when(g)) + '</p></a></li>';
+  }).join("");
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var box = t.closest(".gstrip"), prev = box.querySelector('[data-dir="-1"]'), next = box.querySelector('[data-dir="1"]');
+  var ends = function () {
+    prev.disabled = t.scrollLeft < 4;
+    next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4;
+  };
+  [prev, next].forEach(function (b) {
+    b.addEventListener("click", function () { t.scrollBy({ left: +b.getAttribute("data-dir") * t.clientWidth * 0.85, behavior: reduce ? "auto" : "smooth" }); });
+  });
+  t.addEventListener("scroll", ends, { passive: true });
+  window.addEventListener("resize", ends);
+  ends();
+
+  // Mouse drag. Touch already swipes natively, so only the mouse needs help.
+  var down = false, moved = false, x0 = 0, s0 = 0;
+  t.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!down) return;
+    var dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 5) { moved = true; t.classList.add("is-dragging"); }
+    if (moved) t.scrollLeft = s0 - dx;
+  });
+  window.addEventListener("pointerup", function () {
+    if (!down) return;
+    down = false;
+    t.classList.remove("is-dragging");
+  });
+  // A drag that ends on a card does not open it.
+  t.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+  t.addEventListener("dragstart", function (e) { e.preventDefault(); });
+})();
