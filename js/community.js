@@ -126,7 +126,7 @@
       '<label class="book__consent"><input type="checkbox" name="first"' + (st.first ? " checked" : "") + '> It\'s my first time. Please look out for me.</label>' +
       '<label class="book__consent"><input type="checkbox" name="buddy"' + (st.buddy ? " checked" : "") + '> I\'m bringing a friend.</label>' +
       '<label class="book__consent"><input type="checkbox" name="adult"> I\'m 18 or older.</label>' +
-      '<label class="book__consent"><input type="checkbox" name="ok"> I agree to share these details with the organizer, ' + esc(g.host) + '. <a href="about.html#privacy">Your information</a></label>' +
+      '<label class="book__consent"><input type="checkbox" name="ok"> I agree to share these details with the organizer, ' + esc(g.host) + '. <a href="privacy.html">Your information</a></label>' +
       '<p class="kform__status" id="bk-msg" role="alert"></p>' +
       '<div class="row"><button class="btn book__go" type="button" data-next="send">Save my spot</button><button class="btn btn--ghost" type="button" data-next="1">Back</button></div>' +
       '<p class="stamp">DEMO. Nothing is sent.</p></form>';

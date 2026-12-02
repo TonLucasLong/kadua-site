@@ -25,7 +25,7 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203n"                                              # cache-busting version for css/js
+V = "20261203o"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 THEME_OLD = '<meta name="theme-color" content="#f3f6ff">'
 THEME_NEW = ('<meta name="theme-color" content="#f3f6ff" media="(prefers-color-scheme: light)">\n'
@@ -104,7 +104,7 @@ def footer(p):
           <li><a href="{p}about.html">About Kadua</a></li>
           <li><a href="{p}plans.html">Plans and paid guides</a></li>
           <li><a href="{p}get-the-app.html">Get the app</a></li>
-          <li><a href="{p}about.html#privacy">Your information</a></li>
+          <li><a href="{p}privacy.html">Your information</a></li>
           <li><a href="{p}about.html#limits">What Kadua is not</a></li>
           <li><a href="#" data-report="">Report a problem or contact us</a></li>
         </ul>
@@ -651,7 +651,7 @@ def build_app():
     <div class="d2" data-reveal>
       <h2>App stores</h2>
       <p>Kadua installs straight from this page on Android and iPhone, so there's nothing to wait for. Listings on Google Play and the App Store come in a later phase, after store review.</p>
-      <p class="muted">The app is the same Kadua: no account, nothing about you stored.</p>
+      <p class="muted">The app is the same Kadua: no account, nothing collected.</p>
     </div>
   </div></section>
 </main>'''

@@ -150,7 +150,7 @@
     card.innerHTML = head(3, "Check and send") +
       '<dl class="book__sum"><dt>With</dt><dd>' + esc(p.name) + '</dd><dt>When</dt><dd>' + esc(dayLabel(d)) + ', ' + ampm(st.time) + '</dd><dt>How</dt><dd>' + esc(st.mode) + '</dd>' +
       '<dt>Fee</dt><dd>' + esc(p.rate) + '</dd><dt>Reply by</dt><dd>' + esc(st.via) + '</dd>' + (st.topics.length ? '<dt>About</dt><dd>' + esc(st.topics.join(", ")) + '</dd>' : "") + '</dl>' +
-      '<label class="book__consent"><input type="checkbox" name="ok"> I agree to share these details with ' + esc(p.name) + ' so they can reply. <a href="about.html#privacy">Your information</a></label>' +
+      '<label class="book__consent"><input type="checkbox" name="ok"> I agree to share these details with ' + esc(p.name) + ' so they can reply. <a href="privacy.html">Your information</a></label>' +
       '<p class="kform__status" id="bk-msg" role="alert"></p>' +
       '<div class="row"><button class="btn book__go" type="button" data-next="send">' + (group ? "Ask to join" : "Send request") + '</button><button class="btn btn--ghost" type="button" data-next="2">Back</button></div>' +
       '<p class="stamp">DEMO. Nothing is sent.</p>';

@@ -78,7 +78,7 @@
   document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
   var reset = document.querySelector("[data-reset-demo]");
   if (reset) reset.addEventListener("click", function () {
-    ["owned", "plus", "subscribed", "snooze", "depth", "giftsUsed"].forEach(store.del);
+    ["owned", "plus", "subscribed", "snooze", "depth", "giftsUsed", "requests", "groups"].forEach(store.del);
     reset.textContent = "Demo purchases cleared on this device";
   });
 
@@ -172,7 +172,7 @@
     return '<label>What is this about?<select name="category" required>' + CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + "</option>"; }).join("") + "</select></label>" +
       '<label>What happened? <span class="muted">(required)</span><textarea name="details" rows="4" required maxlength="2000"></textarea></label>' +
       '<label>Your email, if you want a reply <span class="muted">(optional)</span><input type="email" name="email" autocomplete="email" maxlength="200"></label>' +
-      '<p class="muted small">We use your email only to reply about this report, then delete it. See <a href="' + ROOT + 'about.html#privacy">Your information</a>.</p>' +
+      '<p class="muted small">We use your email only to reply about this report, then delete it. See <a href="' + ROOT + 'privacy.html">Your information</a>.</p>' +
       '<p class="form-safety small"><strong>This inbox is not watched 24/7.</strong> If you or someone is in danger, call <a href="tel:911">911</a> or the NCMH line <a href="tel:1553">1553</a>.</p>';
   }
   function sendReport(form, done) {
@@ -231,7 +231,7 @@
     return '<form class="kletter" novalidate data-subscribe>' +
       '<label for="' + id + '" class="visually-hidden">Email address</label>' +
       '<div class="kletter__row"><input id="' + id + '" type="email" name="email" placeholder="you@email.com" autocomplete="email" required maxlength="200"><button class="btn btn--sm" type="submit">Subscribe</button></div>' +
-      '<label class="kcheck"><input type="checkbox" name="consent" required><span>Email me Kadua\'s weekly letter. I can unsubscribe any time. <a href="' + ROOT + 'about.html#privacy">How we handle your email</a>.</span></label>' +
+      '<label class="kcheck"><input type="checkbox" name="consent" required><span>Email me Kadua\'s weekly letter. I can unsubscribe any time. <a href="' + ROOT + 'privacy.html">How we handle your email</a>.</span></label>' +
       '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<p class="kform__status" role="status"></p></form>';
   }
@@ -468,7 +468,7 @@
   }
   function build() {
     panel = el('<div class="kchat" id="kchat" role="dialog" aria-modal="false" aria-labelledby="kchat-t">' +
-      '<div class="kchat__head"><div><h2 id="kchat-t">Kadua Guide</h2><p>An automated helper, not a counselor or a person. Nothing you type is saved or sent.</p></div><button class="kx" type="button" aria-label="Close chat">&times;</button></div>' +
+      '<div class="kchat__head"><div><h2 id="kchat-t">Kadua Guide</h2><p>Automated, not a person. Nothing you type is saved.</p></div><button class="kx" type="button" aria-label="Close chat">&times;</button></div>' +
       '<div class="kchat__log" aria-live="polite"></div><div class="kchat__chips"></div>' +
       '<form class="kchat__form"><label for="kchat-in" class="visually-hidden">Your message</label><input id="kchat-in" type="text" autocomplete="off" maxlength="300" placeholder="Type a question, English or Filipino"><button class="btn btn--sm" type="submit">Send</button></form>' +
       '<a class="kchat__urgent" href="' + ROOT + 'immediate-help.html">In danger or need a person now? Call 911 or 1553</a></div>');
@@ -590,4 +590,23 @@
     if (m.addEventListener) m.addEventListener("change", function () { setTimeout(sync, 0); });
   }
   sync();
+})();
+
+/* ---------------------------------------------------------------------------------------------
+   Privacy page: one button wipes everything Kadua saved in this browser (settings, demo data,
+   reading progress, offline copies). Nothing is held anywhere else, so this is all of it. */
+(function () {
+  var b = document.querySelector("[data-clear-all]");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    try {
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf("kadua") === 0) localStorage.removeItem(k); });
+      Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf("kadua") === 0) sessionStorage.removeItem(k); });
+    } catch (e) {}
+    if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf("kadua-") === 0) caches.delete(k); }); });
+    var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    b.textContent = "Cleared. Nothing from Kadua is left on this device.";
+    b.disabled = true;
+  });
 })();

@@ -239,8 +239,8 @@ window.KADUA_KB = {
       chip: "Say hi",
       q: ["good morning", "good evening", "magandang umaga", "magandang gabi", "good afternoon", "hi", "hello", "hey", "good morning", "magandang gabi", "uy", "hello po", "yo", "helo", "good evening po"],
       keywords: ["helo", "hello po", "hi po", "hey", "good morning", "good evening", "magandang", "uy"],
-      a: "Hi! I'm Kadua Guide, an automated helper, not a person. I can point you to free consults, professionals, short self-care guides, and hotlines. What do you need right now?",
-      a_fil: "Hi! Ako si Kadua Guide, automated helper ako, hindi tao. Matutulungan kitang humanap ng libreng konsulta, propesyonal, self-care guides, at hotlines. Ano'ng kailangan mo ngayon?",
+      a: "Hi! What's on your mind? A few words is enough.",
+      a_fil: "Hi! Ano'ng nasa isip mo? Kahit ilang salita lang.",
       links: [],
       next: ["free-consult", "find-professional", "talk-now"]
     },
@@ -307,7 +307,7 @@ window.KADUA_KB = {
       q: ["is this chat saved", "do you save my messages", "naka record ba to", "can anyone see what i type", "private ba tong chat", "will you tell anyone", "does this chat get sent"],
       keywords: ["saved", "save", "record", "recorded", "conversation", "chat"],
       a: "This chat runs only in your browser tab. Nothing you type is sent to Kadua or stored, and it's gone when you close the tab. The only thing that sends anything is the report form, and only if you fill it in.",
-      links: [{ label: "Privacy note", href: "about.html#privacy" }],
+      links: [{ label: "Privacy note", href: "privacy.html" }],
       next: ["privacy", "report"]
     },
 
@@ -364,9 +364,9 @@ window.KADUA_KB = {
       chip: "My privacy and data",
       q: ["privacy", "what do you do with my data", "safe ba data ko", "do you collect my information", "personal info", "data privacy", "secure ba to", "are you tracking me", "kinukuha nyo ba info ko"],
       keywords: ["privacy", "data", "info", "information", "personal", "tracking", "secure"],
-      a: "The site has **no accounts and stores nothing about you**. This study build runs no analytics. The only data Kadua holds comes through forms you choose to fill in, under a privacy notice and consent, and it's deleted when you ask. Kadua follows the Data Privacy Act of 2012 and never sells your data.",
-      a_fil: "**Walang account at walang iniimbak tungkol sa iyo** ang site. Walang analytics sa study build na ito. Ang hawak lang ng Kadua ay ang galing sa forms na pinili mong sagutan, may privacy notice at pahintulot mo, at buburahin kapag hiniling mo. Sumusunod ang Kadua sa Data Privacy Act of 2012.",
-      links: [{ label: "Your information", href: "about.html#privacy" }],
+      a: "Kadua **doesn't collect your data**. No accounts, no analytics, no cookies, and the forms in this build are demos that send nothing. A few settings stay on your own device, and you can clear them on the privacy page. Kadua follows the Data Privacy Act of 2012.",
+      a_fil: "**Hindi kinokolekta ng Kadua ang data mo.** Walang account, walang analytics, walang cookies, at demo lang ang mga form sa build na ito kaya walang naipapadala. May ilang setting na naiiwan lang sa sarili mong device, at puwede mo itong burahin sa privacy page. Sumusunod ang Kadua sa Data Privacy Act of 2012.",
+      links: [{ label: "Your information", href: "privacy.html" }],
       next: ["delete-my-data", "bot-privacy", "analytics-cookies"]
     },
     {
@@ -374,8 +374,8 @@ window.KADUA_KB = {
       chip: "Delete my data",
       q: ["delete my data", "burahin nyo info ko", "remove my email", "i want my data deleted", "unsubscribe and delete", "pa delete ng info ko"],
       keywords: ["delete", "burahin", "remove", "erase"],
-      a: "You can ask anytime. Send a privacy request through the report and contact form (pick **privacy request**) and say which form you filled in. Kadua deletes what it holds about you.",
-      links: [{ label: "Your information", href: "about.html#privacy" }],
+      a: "Kadua doesn't hold anything about you, so there's nothing on our side to delete. What the site saved on your own device (theme, demo purchases, demo bookings, reading progress) you can wipe with one button on the privacy page.",
+      links: [{ label: "Your information", href: "privacy.html" }],
       next: ["report", "privacy"]
     },
     {
@@ -383,8 +383,8 @@ window.KADUA_KB = {
       chip: "Cookies and tracking",
       q: ["do you use cookies", "may cookies ba", "google analytics", "do you track visits", "cookies", "is there tracking", "nagre record ba kayo ng visits"],
       keywords: ["cookies", "cookie", "analytics", "track"],
-      a: "This study build runs **no analytics at all**. When the pilot launches, the site will count visits in aggregate only, with no cookies and nothing that identifies you, and the About page will say so the day it starts.",
-      links: [{ label: "Your information", href: "about.html#privacy" }],
+      a: "No. Kadua runs **no analytics and no cookies**. If that ever changes, the privacy page changes first.",
+      links: [{ label: "Your information", href: "privacy.html" }],
       next: ["privacy"]
     },
     {
@@ -392,7 +392,7 @@ window.KADUA_KB = {
       chip: "Do I need an account?",
       q: ["do i need an account", "sign up", "how to register", "login", "kailangan ba mag register", "create account", "mag sign in"],
       keywords: ["account", "register", "login", "sign"],
-      a: "No account needed. Everything on Kadua opens without signing in, and nothing about you is stored.",
+      a: "No account needed. Everything on Kadua opens without signing in, and nothing about you is collected.",
       links: [],
       next: ["privacy", "how-it-works"]
     },
@@ -1395,8 +1395,8 @@ window.KADUA_KB = {
   ],
 
   welcome: {
-    a: "Hi, I'm **Kadua Guide**, an automated helper (not a person). I can point you to free consults, professionals, self-care guides, and hotlines. If you're in danger right now, tap **Talk to someone now**.",
-    next: ["need-advice", "talk-now", "free-consult", "self-care-guides", "what-is-kadua"]
+    a: "Hi, I'm **Kadua Guide**. What do you need right now? Pick one, or type it in your own words.",
+    next: ["talk-now", "free-consult", "find-professional"]
   },
   feelings: {"a": "Thank you for telling me how you're feeling. I'm an automated helper, so I can't listen the way a person can, but I can point you to things that help. Pick one below, or tell me a bit more: sad, stressed, anxious, tired, alone? If it's heavy right now, the hotlines answer 24/7.", "a_fil": "Salamat at sinabi mo ang nararamdaman mo. Automated helper lang ako kaya hindi ako nakikinig gaya ng tao, pero kaya kitang ituro sa makakatulong. Pumili sa ibaba, o sabihin mo pa nang kaunti: malungkot, stressed, kinakabahan, pagod, nag-iisa? Kung mabigat na ngayon, sumasagot ang hotlines 24/7.", "next": ["talk-now", "sad", "stress", "worry"]},
   fallback: { a_fil: "Wala pa akong sagot diyan. Subukan sa ibang salita, o pumili sa ibaba. Kung kailangan mo ng taong makakausap, bukas ang hotlines 24/7.",
