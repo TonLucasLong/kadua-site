@@ -58,3 +58,14 @@ visit http://localhost:8080.
 ## Deploy
 
 GitHub Pages from the `main` branch root. Any static host works (Cloudflare Pages, Netlify).
+
+## Phase 2 (2026-12, local branch `phase2-local`, not published)
+
+Run `python tools/build.py` after any change to `content/` (blog posts and kit guides in Markdown),
+then `node tests/run-bot-tests.js` after any change to `data/guide-kb.js`. Crisis detection must stay
+at 100%. New pieces: weekly blog (`content/blog`, one post per Monday, shown from its date), self-care
+kit with free and paid guides (`content/kit`), Kadua Guide chat (`js/guide-bot.js`, `data/guide-kb.js`,
+no AI API, nothing sent), report form and weekly-letter signup (demo until `worker/` is deployed),
+plans and a GCash DEMO checkout, installable app with offline hotlines (`manifest.webmanifest`,
+`sw.js`, `get-the-app.html`). Prices live in `js/config.js`. Set `SITE_URL` in `tools/build.py` to
+the domain and rebuild before printing any QR code.

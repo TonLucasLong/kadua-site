@@ -96,6 +96,14 @@ window.KADUA_KB = {
     "\\bmuriatic\\b",
     "\\bsilver cleaner\\b",
     "\\blahat ng (gamot|pills|tableta|tablets) (ko|q)?\\b",
+    // Overdose phrasings (added 2026-12-03 after a held-out miss: "uminom ako ng maraming gamot").
+    "\\b(uminom|ininom|nainom|lumunok|nilunok|lumagok|tinungga) (ako |ko )?(na )?(ng |nang |yung |ang )?(maraming|madaming|marami|madami|sobrang dami(ng)?|isang banig( na| ng)?|ilang banig( na| ng)?|isang bote( na| ng)?|buong banig( na| ng)?|lahat( ng)?) ?(gamot|pills|tableta|tablets|meds|paracetamol|biogesic|sleeping pills)\\b",
+    "\\b(maraming|madaming|sobrang daming|isang banig na) (gamot|pills|tableta|meds) (ang |yung )?(ininom|nainom|nilunok|iinumin|lulunukin) (ko|ako)?\\b",
+    "\\bininom ko (na )?(lahat|lahat ng|yung lahat|ang lahat|isang banig|isang bote)\\b",
+    "\\bnag ?overdose\\b",
+    "\\boverdos(e|ed|ing)\\b",
+    "\\b(took|swallowed|had|taking) (\\d+|twenty|thirty|forty|fifty|a handful of|a whole bottle of|the whole bottle of|a bottle of|an entire bottle of|a whole pack of|the whole pack of|a whole strip of) (pills|tablets|meds|paracetamol|sleeping pills)\\b",
+    "\\bwhole (bottle|pack|strip|banig) of (pills|meds|tablets|paracetamol|sleeping pills)\\b",
     "\\bbarilin (ko )?(ang )?sarili",
     // Bisaya basics
     "\\bgusto (na )?(ko|ako) (na )?mamatay\\b",
@@ -145,8 +153,8 @@ window.KADUA_KB = {
     {
       id: "greeting",
       chip: "Say hi",
-      q: ["hi", "hello", "hey", "good morning", "magandang gabi", "kumusta", "musta", "uy", "hello po", "hi kadua", "yo", "helo"],
-      keywords: ["hi", "hello", "hey", "kumusta", "musta"],
+      q: ["hi", "hello", "hey", "good morning", "magandang gabi", "uy", "hello po", "yo", "helo", "good evening po"],
+      keywords: ["helo", "hello po", "hi po", "hey", "good morning", "good evening", "magandang", "uy"],
       a: "Hi! I'm Kadua Guide, an automated helper, not a person. I can point you to free consults, professionals, short self-care guides, and hotlines. What do you need right now?",
       a_fil: "Hi! Ako si Kadua Guide, automated helper ako, hindi tao. Matutulungan kitang humanap ng libreng konsulta, propesyonal, self-care guides, at hotlines. Ano'ng kailangan mo ngayon?",
       links: [],
@@ -155,8 +163,8 @@ window.KADUA_KB = {
     {
       id: "how-are-you",
       chip: "How are you?",
-      q: ["how are you", "kumusta ka", "musta ka na", "ok ka lang", "how r u", "hows it going", "are you ok"],
-      keywords: ["kumusta", "musta"],
+      q: ["how are you", "kumusta ka", "musta ka na", "ok ka lang", "how r u", "hows it going", "are you ok", "kumusta ka na", "musta ka po"],
+      keywords: ["kumusta ka", "musta ka", "how are you", "how r you", "ok ka lang"],
       a: "I'm a program, so I don't have days, good or bad. Thanks for asking though. How about you? If today's heavy, I can show you a few small things that help, or someone to talk to.",
       links: [],
       next: ["stress", "talk-now", "what-can-you-do"]
@@ -222,8 +230,8 @@ window.KADUA_KB = {
     {
       id: "what-is-kadua",
       chip: "What is Kadua?",
-      q: ["what is kadua", "ano ang kadua", "ano ba to", "what is this site", "ano meron dito", "para saan to", "whats kadua", "explain kadua", "ano ibig sabihin ng kadua", "kadua meaning", "what does this website do"],
-      keywords: ["meaning", "ibig", "sabihin", "para"],
+      q: ["what is kadua", "ano ang kadua", "ano ba to", "what is this site", "para saan to", "whats kadua", "explain kadua", "ano ibig sabihin ng kadua", "kadua meaning", "what does this website do", "what does the name kadua mean"],
+      keywords: ["what is kadua", "wat is kadua", "whats kadua", "kadua mean", "kadua meaning", "ang kadua", "ibig sabihin"],
       a: "Kadua means **someone who is with you**. It's a starting point for mental wellness support: checked professionals, free consults, short self-care guides, community groups, and hotlines in one place. Kadua lists and refers. Your care happens with the people you reach.",
       a_fil: "Ang ibig sabihin ng Kadua ay **kasama**. Ito ang simula para humanap ng suporta sa mental wellness: mga propesyonal, libreng konsulta, maikling self-care guides, community groups, at hotlines sa iisang lugar. Naglilista at nagre-refer lang ang Kadua.",
       links: [{ label: "About Kadua", href: "about.html" }],
@@ -232,8 +240,8 @@ window.KADUA_KB = {
     {
       id: "what-kadua-isnt",
       chip: "What Kadua isn't",
-      q: ["is kadua a clinic", "is this therapy", "can kadua treat me", "counseling ba to", "pwede ba ako magpa therapy dito", "do you provide therapy", "is this an emergency service", "is kadua a hotline", "can kadua give me therapy"],
-      keywords: ["clinic", "therapy", "treat", "counseling", "emergency", "here"],
+      q: ["is kadua a clinic", "is this therapy", "can kadua treat me", "counseling ba to", "pwede ba ako magpa therapy dito", "do you provide therapy", "is this an emergency service", "is kadua a hotline", "can kadua give me therapy", "can i get counseling here"],
+      keywords: ["clinic", "here", "therapy here", "counseling here", "kadua give", "emergency service", "treat me", "dito"],
       a: "Kadua is **not** a clinic, not therapy, not a diagnosis, and not an emergency service. It points you to the people who do those things. If someone is in danger now, call **911**.",
       links: [{ label: "What Kadua is not", href: "about.html#limits" }],
       next: ["find-professional", "talk-now"]
@@ -381,7 +389,7 @@ window.KADUA_KB = {
       chip: "Does it work offline?",
       q: ["does it work offline", "walang signal", "no internet", "offline ba", "without data", "no load"],
       keywords: ["offline", "signal", "internet", "load"],
-      a: "Once you install Kadua, the hotline page is saved on your phone so the numbers still open with weak or no signal. Calling still needs a phone signal. Other pages need internet to load fresh.",
+      a: "Yes. Once you install the app, or visit the site once, every page is saved for offline use, **Immediate Help included**. The hotline numbers open even with no signal. Making the call still needs a phone signal.",
       links: [{ label: "Immediate help", href: "immediate-help.html" }],
       next: ["get-the-app", "talk-now"]
     },
@@ -398,8 +406,8 @@ window.KADUA_KB = {
       id: "newsletter",
       chip: "Email updates",
       q: ["newsletter", "email updates", "subscribe", "mag subscribe", "weekly letter", "mailing list", "get emails"],
-      keywords: ["newsletter", "subscribe", "email", "updates", "letter"],
-      a: "Kadua is setting up an email letter. When sign-up is open you'll see it on the site, and it only asks for your email, used just for that letter. You can unsubscribe or ask for deletion anytime.",
+      keywords: ["newsletter", "subscribe", "email updates", "weekly letter", "mailing list"],
+      a: "Kadua sends a **free weekly letter**: one post or guide every Monday. Sign up on the blog or the home page; it only asks for your email. Until Kadua's inbox is connected, sign-ups run in **demo mode**, so nothing is sent yet.",
       links: [{ label: "Blog", href: "blog/index.html" }],
       next: ["blog", "kadua-plus", "privacy"]
     },
@@ -408,7 +416,7 @@ window.KADUA_KB = {
       chip: "Plans and paid options",
       q: ["plans", "paid options", "premium", "what can i buy", "ano binebenta nyo", "pricing", "price list", "upgrade"],
       keywords: ["plans", "paid", "premium", "buy", "pricing", "price", "upgrade"],
-      a: "Kadua is **free to use**. Optional extras are planned: **paid self-care guides** and a **Kadua Plus** subscription (prices are on the Plans page). A Kasama Kit (₱799) and a guided journal (₱349) come in a later phase. Payment right now is a **demo only**.",
+      a: "Kadua is **free to use**. Optional paid extras: the **Kadua Plus** subscription and single paid guides. A Kasama Kit (₱799) and a guided journal (₱349) come in a later phase. Prices can change, so see the Plans page. Payment right now is a **demo only**.",
       links: [{ label: "Plans", href: "plans.html" }],
       next: ["kadua-plus", "paid-guides", "gcash-demo"]
     },
@@ -417,7 +425,7 @@ window.KADUA_KB = {
       chip: "What is Kadua Plus?",
       q: ["kadua plus", "what is kadua plus", "subscription", "monthly plan", "ano ang plus", "subscribe to plus", "plus membership"],
       keywords: ["plus", "subscription", "monthly", "membership"],
-      a: "**Kadua Plus** is the planned paid subscription. Everything on the site today stays free without it. See the Plans page for what it includes and the current price. Checkout is a **demo** for now, so no money moves.",
+      a: "**Kadua Plus** is the optional paid subscription, currently ₱149 a month (prices may change; the Plans page has the current one). Everything on the site today stays free without it. Checkout is a **demo** for now, so no money moves.",
       links: [{ label: "Plans", href: "plans.html" }],
       next: ["gcash-demo", "plans"]
     },
@@ -426,7 +434,7 @@ window.KADUA_KB = {
       chip: "Paid guides",
       q: ["paid guides", "pdf guide", "premium guide", "anxiety guide for sale", "downloadable guide", "workbook", "buy a guide"],
       keywords: ["pdf", "guide", "guides", "workbook", "download"],
-      a: "Three paid guides are planned: **Everyday anxiety in 14 days**, **Explaining anxiety to your family**, and a **Student stress workbook**. Prices are on the Plans page. The free guides and kit pages stay free.",
+      a: "Three paid guides, ₱99 each for now (see Plans for the current price): **Kapag Kinakabahan: 14 Days of Practice for Everyday Worry**, **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety**, and **Kasama sa Pag-aaral: A Stress Workbook for Students**.",
       links: [{ label: "Plans", href: "plans.html" }, { label: "Free self-care", href: "self-care.html" }],
       next: ["anxiety-14-days", "explain-anxiety-family", "student-workbook"]
     },
@@ -443,7 +451,7 @@ window.KADUA_KB = {
       id: "is-payment-real",
       chip: "Was I charged?",
       q: ["was i charged", "did i pay", "nabawasan ba gcash ko", "refund", "is the payment real", "na charge ba ako", "money back"],
-      keywords: ["charged", "charge", "refund", "nabawasan", "nacharge"],
+      keywords: ["na charge", "charge ba", "charged", "nacharge", "nabawasan", "refund", "money back"],
       a: "No. Checkout is a **demo**, so nothing was charged and there's nothing to refund. It's there to show how paying would work. If money really left your account, it wasn't through Kadua; contact your bank or GCash directly.",
       links: [{ label: "Plans", href: "plans.html" }],
       next: ["gcash-demo", "report"]
@@ -462,7 +470,7 @@ window.KADUA_KB = {
       chip: "Guided journal",
       q: ["guided journal", "journal for sale", "notebook", "may journal ba kayo", "buy journal", "printed journal"],
       keywords: ["journal", "notebook", "printed"],
-      a: "A **guided journal** (₱349) is planned for a later phase. You don't need to wait for it: the free journaling prompts page works with any notebook.",
+      a: "A **guided journal** (₱349) is planned for a later phase. You don't need to wait for it: **30 Journaling Prompts, in English and Filipino** is free and works with any notebook.",
       links: [{ label: "Journaling prompts", href: "kit/journaling-prompts.html" }, { label: "Plans", href: "plans.html" }],
       next: ["journaling", "kasama-kit"]
     },
@@ -470,8 +478,8 @@ window.KADUA_KB = {
       id: "for-professionals",
       chip: "I'm a professional",
       q: ["im a psychologist", "list my clinic", "how to be listed", "pa list naman", "professional listing", "partner with kadua", "join directory", "im a therapist", "listing fee"],
-      keywords: ["listed", "listing", "licensed", "clinic", "partner", "therapist"],
-      a: "Licensed professionals and organizations can apply on the Find Support page. Every listing goes through a PRC license check, a contact check, and an adviser spot-check. Verified listings are planned at **₱4,990 a year**; the first listings are free during the pilot.",
+      keywords: ["listed", "listing", "licensed", "im a therapist", "im a psychologist", "list my", "partner"],
+      a: "Licensed professionals and organizations can apply on the Find Support page. Every listing goes through a PRC license check, a contact check, and an adviser spot-check. **The first listings are free during the pilot.** After the pilot, a verified listing is **₱4,990 a year**.",
       links: [{ label: "Apply to be listed", href: "find-support.html" }, { label: "Plans", href: "plans.html" }],
       next: ["listing-verification", "partner"]
     },
@@ -517,7 +525,7 @@ window.KADUA_KB = {
       id: "contact",
       chip: "Contact the team",
       q: ["contact", "email address", "how to contact kadua", "pano kayo ma contact", "phone number of kadua", "facebook page", "message the team", "customer service"],
-      keywords: ["contact", "email", "facebook", "message", "team"],
+      keywords: ["contact", "email you", "email kayo", "facebook page", "message the team", "reach you", "ma contact"],
       a: "Use the **report and contact form** (link at the bottom of every page, or tap Report a problem here). Pick the category that fits: contact, partner inquiry, privacy request, or a wrong detail. Kadua doesn't run a phone line; for urgent help, use the hotlines.",
       links: [],
       next: ["report", "talk-now"]
@@ -621,7 +629,7 @@ window.KADUA_KB = {
       id: "find-professional",
       chip: "Find a professional",
       q: ["find a psychologist", "i need a therapist", "looking for a psychiatrist", "hanap ng counselor", "find professional help", "where can i get therapy", "saan makakahanap ng psychologist", "directory", "need a shrink", "find a doctor for mental health", "need a psychologist near me"],
-      keywords: ["find", "therapist", "professional", "directory", "hanap", "makakahanap", "see"],
+      keywords: ["need a psychologist", "need a psychiatrist", "need a therapist", "see a therapist", "see a psychologist", "see a psychiatrist", "looking for", "find", "hanap", "makakahanap", "makahanap", "directory"],
       a: "The **Find support** directory lets you filter by type, mode (online or in person), area, and fee. Right now it shows sample entries while real ones clear verification, so for a real place today, try the **Free consult** list. Not sure who you need? Start with the choosing guide.",
       a_fil: "Sa **Find support** directory, puwede kang mag-filter ayon sa uri, online o personal, lugar, at singil. Sample entries pa lang ang nandoon habang dumadaan sa verification ang totoo. Para sa totoong lugar ngayon, tingnan ang listahan ng **Free consult**.",
       links: [{ label: "Find support", href: "find-support.html" }, { label: "Who do I need?", href: "guides/choosing-a-professional.html" }],
@@ -630,8 +638,8 @@ window.KADUA_KB = {
     {
       id: "free-consult",
       chip: "Free consults near me",
-      q: ["free consultation", "libreng konsulta", "free therapy", "free psychiatrist", "walang bayad na consult", "free counseling", "libre na psychologist", "free mental health check", "may libre ba", "free clinic near me"],
-      keywords: ["free", "libre", "libreng", "konsulta", "consult", "walang", "clinic"],
+      q: ["san ako pwede magpacheck up ng libre", "libreng check up sa psychiatrist", "free check up for mental health near me", "saan may libreng psychologist", "free consultation", "libreng konsulta", "free therapy", "free psychiatrist", "walang bayad na consult", "free counseling", "libre na psychologist", "free mental health check", "may libre ba", "free clinic near me", "may libre bang psychologist", "libreng psychiatrist"],
+      keywords: ["libre bang", "libreng", "libre", "free consult", "free mental health", "free clinic", "free psychologist", "near me", "walang bayad", "free counseling"],
       a: "Yes, there are free options. The **Free consult** page lists checked places: public hospitals like NCMH (free online consult) and PGH (charity OPD), city health centers (some free for residents only), and free online sessions. Each says who it's free for. Call ahead and book early; waits can be long.",
       a_fil: "Oo, may libre. Nasa **Free consult** page ang mga na-check na lugar: public hospitals tulad ng NCMH (libreng online consult) at PGH (charity OPD), city health centers (ang iba para sa residente lang), at libreng online sessions. Tumawag muna at mag-book nang maaga; puwedeng matagal ang pila.",
       links: [{ label: "Free consult", href: "free-consult.html" }],
@@ -649,8 +657,8 @@ window.KADUA_KB = {
     {
       id: "free-consult-manila-area",
       chip: "Free consults in Metro Manila",
-      q: ["free consult manila", "taguig free consult", "caloocan", "mandaluyong", "pgh psychiatry", "ncmh consult", "free consult makati", "pasig free psychiatrist"],
-      keywords: ["manila", "taguig", "caloocan", "mandaluyong", "pgh", "ncmh", "makati", "pasig"],
+      q: ["free consult manila", "taguig free consult", "caloocan", "pgh psychiatry", "ncmh consult", "free consult makati", "pasig free psychiatrist", "pgh opd", "ncmh opd"],
+      keywords: ["pgh", "ncmh", "opd", "charity", "caloocan", "taguig", "mandaluyong", "manila", "makati", "pasig"],
       a: "Checked Metro Manila entries include **NCMH** in Mandaluyong (free online consult), **PGH** in Manila (charity OPD, book on OCRA), **Caloocan Calm Space**, **Taguig** City Health Office (for residents), and QC health centers. Filter by city on the Free consult page for hours and how to book.",
       links: [{ label: "Free consult", href: "free-consult.html" }],
       next: ["consult-tips", "free-consult-online"]
@@ -658,8 +666,8 @@ window.KADUA_KB = {
     {
       id: "free-consult-online",
       chip: "Free online consults",
-      q: ["free online consultation", "online therapy free", "teleconsult", "free counseling online", "online psychologist libre", "virtual consult"],
-      keywords: ["online", "teleconsult", "virtual"],
+      q: ["free online consultation", "online therapy free", "teleconsult", "free counseling online", "online psychologist libre", "virtual consult", "free telepsych", "online psychiatrist consult"],
+      keywords: ["teleconsult", "telepsych", "online", "online consult", "virtual", "video call", "bulatao"],
       a: "Free online options on the list: **NCMH** free online consult with a psychiatrist for adults (the form opens 8 a.m. on working days and fills fast) and the **Ateneo Bulatao Center**'s one or two free sessions for any Filipino 18+. Neither is a crisis line.",
       links: [{ label: "Free consult", href: "free-consult.html" }],
       next: ["online-therapy", "talk-now"]
@@ -667,8 +675,8 @@ window.KADUA_KB = {
     {
       id: "free-consult-provinces",
       chip: "Cavite, Laguna, Pampanga",
-      q: ["free consult cavite", "laguna free psychiatrist", "pampanga mental health", "calamba", "binan", "tagaytay", "general trias", "carmona"],
-      keywords: ["cavite", "laguna", "pampanga", "calamba", "binan", "tagaytay", "trias", "carmona"],
+      q: ["free consult cavite", "libreng konsulta sa laguna", "pampanga mental health", "free psychiatrist calamba", "binan mental health clinic", "tagaytay counseling", "general trias health office", "carmona mental health", "free counseling in the province", "free consult near laguna"],
+      keywords: ["cavite", "laguna", "pampanga", "calamba", "tagaytay", "binan", "general trias", "carmona", "san fernando", "province"],
       a: "Outside Metro Manila, the list has checked free entries in **Cavite** (Tagaytay, General Trias, Carmona), **Laguna** (Calamba, Biñan), and **Pampanga** (provincial center, by referral). Rizal has none confirmed yet. Filter by area on the Free consult page.",
       links: [{ label: "Free consult", href: "free-consult.html" }],
       next: ["consult-tips", "free-consult-online"]
@@ -768,7 +776,7 @@ window.KADUA_KB = {
       id: "therapy-cost",
       chip: "How much is therapy?",
       q: ["how much is therapy", "magkano ang psychologist", "therapy price", "psychiatrist fee", "magkano session", "cost of counseling", "is therapy expensive", "mahal ba therapy"],
-      keywords: ["fee", "fees", "price", "expensive", "mahal", "charge", "singil", "session"],
+      keywords: ["fee", "fees", "price", "expensive", "mahal", "charge", "singil", "session", "rate"],
       a: "Fees vary a lot by professional, clinic, and whether it's online, so I won't guess a number. Ask the fee, session length, and cancellation rules before you book. Free and low-cost routes exist: public clinics, city health offices, and PhilHealth's outpatient package.",
       links: [{ label: "Free consult", href: "free-consult.html" }, { label: "Find support", href: "find-support.html" }],
       next: ["cant-afford", "philhealth", "free-consult"]
@@ -776,7 +784,7 @@ window.KADUA_KB = {
     {
       id: "cant-afford",
       chip: "I can't afford it",
-      q: ["i cant afford therapy", "wala akong pera", "walang pambayad", "too expensive", "broke", "no money for psychiatrist", "student walang budget", "di ko kaya bayaran"],
+      q: ["walang pera pang therapy", "paano kung wala akong pambayad sa therapy", "therapy is too expensive for me", "di ko afford magpa therapy", "i cant afford therapy", "wala akong pera", "walang pambayad", "too expensive", "broke", "no money for psychiatrist", "student walang budget", "di ko kaya bayaran"],
       keywords: ["afford", "pera", "pambayad", "broke", "budget", "money"],
       a: "Money shouldn't be the wall. Try the **free consult** list, your city health office, a school guidance office if you're a student, university psychology clinics with supervised low-cost sessions, and PhilHealth's mental health package. Ask private clinics about sliding-scale fees.",
       a_fil: "Hindi dapat pera ang hadlang. Subukan ang listahan ng **libreng konsulta**, city health office, guidance office kung estudyante ka, university psychology clinics na may mababang singil, at PhilHealth mental health package. Tanungin din ang private clinics kung may sliding scale.",
@@ -831,8 +839,8 @@ window.KADUA_KB = {
     {
       id: "confidentiality",
       chip: "Is it confidential?",
-      q: ["is therapy confidential", "will my therapist tell my parents", "sasabihin ba nila sa iba", "private ba ang session", "confidentiality", "will they report me"],
-      keywords: ["confidential", "confidentiality", "tell", "sasabihin", "private"],
+      q: ["is therapy confidential", "will my therapist tell my parents", "sasabihin ba nila sa iba", "private ba ang session", "confidentiality", "will they report me", "sasabihin ba nila sa magulang ko"],
+      keywords: ["confidential", "confidentiality", "psychologist tell", "therapist tell", "counselor tell", "doctor tell", "tell anyone", "sasabihin ba", "malalaman ba", "private ba"],
       a: "What you share in therapy is kept confidential, with limits: if there's a serious risk to your life or someone else's, the professional has a duty to act. A good one explains this up front. You can ask about it in the first session.",
       links: [{ label: "First session guide", href: "guides/first-session.html" }],
       next: ["first-session", "minors"]
@@ -849,8 +857,8 @@ window.KADUA_KB = {
     {
       id: "minors",
       chip: "I'm under 18",
-      q: ["im under 18", "minor ako", "need parents permission", "im 15", "highschool student need help", "can minors get therapy", "do i need parental consent"],
-      keywords: ["minor", "18", "parents", "parental", "consent", "highschool"],
+      q: ["im under 18", "minor ako", "need parents permission", "im 15", "highschool student need help", "can minors get therapy", "do i need parental consent", "menor de edad ako", "im 17"],
+      keywords: ["15", "16", "17", "minor", "menor de edad", "without my parents", "under 18", "highschool", "high school", "parental consent"],
       a: "Some services need a parent or guardian with you if you're under 18 (PGH, for example), and some free online options are 18+ only. A good first step is your **school guidance counselor**. The hotlines are open to anyone, any age.",
       links: [{ label: "Who do I need?", href: "guides/choosing-a-professional.html" }, { label: "Immediate help", href: "immediate-help.html" }],
       next: ["student-help", "talk-now"]
@@ -858,7 +866,7 @@ window.KADUA_KB = {
     {
       id: "student-help",
       chip: "I'm a student",
-      q: ["im a student", "college student need help", "school stress who to talk to", "estudyante ako", "uni counseling", "campus mental health", "guidance office help"],
+      q: ["where can students get help", "estudyante ako saan pwede humingi ng tulong sa school", "help for college students", "guidance office help", "im a student", "college student need help", "school stress who to talk to", "estudyante ako", "uni counseling", "campus mental health", "guidance office help"],
       keywords: ["student", "estudyante", "school", "campus", "college", "university"],
       a: "Start with your **school guidance office**. Counselors there are free, know the school's resources, and can refer you onward. Many universities also run psychology clinics with low-cost sessions. For exam pressure, there's a free grounding kit and a student stress workbook.",
       links: [{ label: "Who do I need?", href: "guides/choosing-a-professional.html" }, { label: "Grounding and breathing", href: "kit/grounding-and-breathing.html" }],
@@ -867,8 +875,8 @@ window.KADUA_KB = {
     {
       id: "worker-help",
       chip: "Help through work or HMO",
-      q: ["work stress who to talk to", "hr mental health", "eap", "employee assistance", "my company has hmo", "hmo mental health", "office worker need help"],
-      keywords: ["hr", "eap", "hmo", "employee", "company", "office", "work"],
+      q: ["work stress who to talk to", "hr mental health", "eap", "employee assistance", "my company has hmo", "hmo mental health", "office worker need help", "is therapy covered by my hmo", "maxicare mental health"],
+      keywords: ["hmo", "my hmo", "maxicare", "intellicare", "eap", "hr", "employee", "company"],
       a: "Ask HR whether your company has an **employee assistance program (EAP)** or whether your HMO covers mental health consults; many do, but coverage differs, so check yours. You don't have to tell HR why. Outside work, the free consult list and directory are open to you.",
       links: [{ label: "Find support", href: "find-support.html" }, { label: "Free consult", href: "free-consult.html" }],
       next: ["burnout", "therapy-cost"]
@@ -896,8 +904,8 @@ window.KADUA_KB = {
     {
       id: "help-family",
       chip: "Helping a family member",
-      q: ["my mom is depressed", "help my parent", "kapatid ko may problema", "family member struggling", "my dad wont get help", "how to convince my family to see a doctor", "partner is struggling"],
-      keywords: ["mom", "dad", "mama", "papa", "nanay", "tatay", "parent", "kapatid", "sister", "brother", "family", "partner"],
+      q: ["my mom is depressed", "help my parent", "kapatid ko may problema", "family member struggling", "my dad wont get help", "how to convince my family to see a doctor", "partner is struggling", "ayaw magpatingin ng nanay ko", "my brother wont see a doctor"],
+      keywords: ["papa ko", "mama ko", "nanay ko", "tatay ko", "ayaw magpatingin", "my mom", "my dad", "my sister", "my brother", "kapatid", "family member"],
       a: "Pick a calm, private moment and say what you've noticed, without labels. Offer practical help: find a clinic together, sit with them while they book, go along. You can't force it, so keep the door open and check in again. If they're in danger, call 911 or 1553.",
       links: [{ label: "How to support someone", href: "guides/supporting-someone.html" }, { label: "Free consult", href: "free-consult.html" }],
       next: ["explain-anxiety-family", "caregiver-limits", "free-consult"]
@@ -905,8 +913,8 @@ window.KADUA_KB = {
     {
       id: "caregiver-limits",
       chip: "I'm tired from helping",
-      q: ["im tired of helping", "drained from supporting", "napapagod na ako mag alaga", "caregiver burnout", "who helps the helper", "i cant carry this alone"],
-      keywords: ["caregiver", "helping", "supporting", "alaga", "drained", "exhausted", "taking"],
+      q: ["im tired of helping", "drained from supporting", "napapagod na ako mag alaga", "caregiver burnout", "who helps the helper", "i cant carry this alone", "exhausted from caring for my dad", "pagod na ako nag aalaga"],
+      keywords: ["taking care of", "care of", "nag aalaga", "mag alaga", "caring for", "caregiver", "helping", "supporting", "drained"],
       a: "You're a friend or family member, not their therapist, and you're allowed limits. Ask someone else to help carry it, and look after your own sleep and support. Talking to a professional for yourself is fair too.",
       links: [{ label: "How to support someone", href: "guides/supporting-someone.html" }, { label: "My support plan", href: "kit/my-support-plan.html" }],
       next: ["support-plan", "find-professional"]
@@ -927,7 +935,7 @@ window.KADUA_KB = {
       chip: "Free self-care kit",
       q: ["free kit", "kit pages", "exercises", "worksheets", "tools for anxiety", "free resources", "activities"],
       keywords: ["kit", "exercises", "worksheets", "tools", "resources", "activities"],
-      a: "The free kit has four pages: **Grounding and breathing**, **Sleep reset**, **Journaling prompts**, and **My support plan**. Small, practical, and free. Three longer guides are paid; see the Plans page.",
+      a: "Four free kit pages: **Grounding and Breathing: A Pocket Card**, **The 7-Night Sleep Reset**, **30 Journaling Prompts, in English and Filipino**, and **My Support Plan**. Three longer guides are paid; see the Plans page.",
       links: [{ label: "Grounding and breathing", href: "kit/grounding-and-breathing.html" }, { label: "Sleep reset", href: "kit/sleep-reset.html" }, { label: "My support plan", href: "kit/my-support-plan.html" }],
       next: ["journaling", "paid-guides"]
     },
@@ -972,8 +980,8 @@ window.KADUA_KB = {
     {
       id: "panic-now",
       chip: "I'm panicking right now",
-      q: ["panic attack", "im panicking", "di ako makahinga", "heart racing", "nanginginig ako", "hyperventilating", "panic", "inaatake ako ng kaba", "kinakapos hininga ko"],
-      keywords: ["panic", "panicking", "makahinga", "racing", "tibok", "puso", "nanginginig", "kaba", "hyperventilating"],
+      q: ["panic attack", "im panicking", "di ako makahinga", "heart racing", "nanginginig ako", "hyperventilating", "panic", "inaatake ako ng kaba", "kinakapos hininga ko", "mabilis tibok ng puso ko", "hinihingal ako"],
+      keywords: ["panic", "panicking", "tibok ng puso", "heart racing", "hingal", "hinihingal", "makahinga", "nanginginig", "kaba", "hyperventilating"],
       a: "Right now: **1.** Breathe out slowly, longer than you breathe in. **2.** Feet flat, name 5 things you see and 4 you can touch. **3.** Tell yourself: this wave peaks, then passes. If you have chest pain, it's your first time, or it won't ease, call **911**.",
       a_fil: "Ngayon na: **1.** Huminga palabas nang mabagal, mas mahaba kaysa paloob. **2.** Paa sa sahig, pangalanan ang 5 nakikita mo at 4 na nahahawakan mo. **3.** Sabihin sa sarili: aabot ito sa rurok, tapos lilipas. Kung may sakit sa dibdib, unang beses, o hindi humuhupa, tumawag sa **911**.",
       links: [{ label: "Grounding and breathing", href: "kit/grounding-and-breathing.html" }],
@@ -1010,8 +1018,8 @@ window.KADUA_KB = {
     {
       id: "loneliness",
       chip: "I feel lonely",
-      q: ["im lonely", "walang kaibigan", "nag iisa ako", "feel alone", "no friends", "malungkot mag isa", "isolated", "walang kausap"],
-      keywords: ["lonely", "alone", "kaibigan", "iisa", "isolated", "kausap", "friends"],
+      q: ["im lonely", "walang kaibigan", "nag iisa ako", "feel alone", "no friends", "malungkot mag isa", "isolated", "walang kausap", "wala akong makausap"],
+      keywords: ["lonely", "alone", "walang kausap", "wala akong kausap", "mag isa", "nag iisa", "isolated", "walang kaibigan", "kausap"],
       a: "Loneliness is common, and it's easier to fix in small steps than big ones. Message one person today, not about anything in particular. Try a group built around something you already enjoy, where talking isn't the main point. If you need a voice tonight, the hotlines answer 24/7.",
       a_fil: "Karaniwan ang pakiramdam na nag-iisa, at mas madaling ayusin nang paunti-unti. Mag-message sa isang tao ngayon, kahit walang dahilan. Subukan ang grupo sa bagay na gusto mo na. Kung kailangan mo ng kausap ngayong gabi, sumasagot ang hotlines 24/7.",
       links: [{ label: "Community", href: "community.html" }, { label: "Everyday self-care", href: "guides/everyday-self-care.html" }],
@@ -1021,7 +1029,7 @@ window.KADUA_KB = {
       id: "burnout",
       chip: "I'm burned out",
       q: ["burnout", "burned out", "pagod na pagod sa trabaho", "exhausted from work", "drained", "ubos na ako", "toxic work", "sobrang pagod"],
-      keywords: ["burnout", "burned", "burnt", "pagod", "exhausted", "drained", "ubos", "job", "trabaho"],
+      keywords: ["burnout", "burned", "burnt", "pagod", "drained", "ubos", "job", "trabaho", "work"],
       a: "Burnout builds from long stress without enough recovery. Protect the basics first: sleep, food, a real break each day. Write down what drains you most and one thing you could drop or ask help with. If it lasts weeks, a professional can help, and your HR or HMO may cover it.",
       links: [{ label: "Everyday self-care", href: "guides/everyday-self-care.html" }, { label: "My support plan", href: "kit/my-support-plan.html" }],
       next: ["worker-help", "when-to-get-help"]
@@ -1067,8 +1075,8 @@ window.KADUA_KB = {
     {
       id: "social-media",
       chip: "Too much social media",
-      q: ["social media", "doomscrolling", "comparing myself online", "addicted to phone", "tiktok all night", "fb makes me sad", "screen time"],
-      keywords: ["social", "media", "doomscrolling", "phone", "tiktok", "fb", "screen", "comparing"],
+      q: ["social media", "doomscrolling", "comparing myself online", "addicted to phone", "tiktok all night", "fb makes me sad", "screen time", "i keep scrolling facebook", "adik ako sa tiktok"],
+      keywords: ["tiktok", "facebook", "fb", "instagram", "ig", "scrolling", "scroll", "doomscroll", "doomscrolling", "social media", "screen time"],
       a: "Feeds are built to keep you scrolling. Try small limits: no phone the first and last 30 minutes of the day, mute accounts that leave you feeling worse, and swap one scroll session for a walk or a call. Notice how you feel after, not during.",
       links: [{ label: "Everyday self-care", href: "guides/everyday-self-care.html" }],
       next: ["cant-sleep", "loneliness"]
@@ -1085,8 +1093,8 @@ window.KADUA_KB = {
     {
       id: "sad",
       chip: "I feel low",
-      q: ["im sad", "malungkot ako", "feeling down", "depressed ako", "empty", "walang gana sa buhay", "feeling low", "numb", "naiiyak ako lagi"],
-      keywords: ["sad", "malungkot", "down", "depressed", "empty", "low", "numb", "naiiyak"],
+      q: ["ok lang ba umiyak", "is it okay to cry", "iyak ako ng iyak", "i keep crying for no reason", "im sad", "malungkot ako", "feeling down", "depressed ako", "empty", "walang gana sa buhay", "feeling low", "numb", "naiiyak ako lagi"],
+      keywords: ["sad", "malungkot", "down", "empty", "low", "numb", "naiiyak", "depressed ako"],
       a: "Thanks for saying it. Low days happen, and small things help: daylight, a short walk, one message to someone you trust. If it's been two weeks or more, most days, with sleep off or no interest in things, talk to a professional. If you're thinking of not wanting to be here, call 1553 now.",
       links: [{ label: "Everyday self-care", href: "guides/everyday-self-care.html" }, { label: "Free consult", href: "free-consult.html" }],
       next: ["when-to-get-help", "talk-now", "diagnose"]
@@ -1094,8 +1102,8 @@ window.KADUA_KB = {
     {
       id: "anger",
       chip: "I get angry fast",
-      q: ["im angry", "galit na galit ako", "anger issues", "i get mad easily", "mainitin ulo ko", "rage", "naiinis ako sa lahat"],
-      keywords: ["angry", "galit", "magalit", "anger", "mad", "mainitin", "rage", "inis"],
+      q: ["im angry", "galit na galit ako", "anger issues", "i get mad easily", "mainitin ulo ko", "naiinis ako sa lahat", "madali akong magalit", "nagagalit ako agad"],
+      keywords: ["angry", "galit", "magalit", "nagagalit", "inis", "naiinis", "mainis", "anger", "mainitin", "rage"],
       a: "Anger is a signal, not a flaw. When it rises, step away, breathe out slowly, and wait before you reply or send anything. Later, write what set it off. If you're scared you might hurt someone or yourself, call 911 or 1553 now.",
       links: [{ label: "Grounding and breathing", href: "kit/grounding-and-breathing.html" }],
       next: ["breathing", "find-professional"]
@@ -1121,8 +1129,8 @@ window.KADUA_KB = {
     {
       id: "holiday-stress",
       chip: "Holiday stress",
-      q: ["holiday stress", "christmas stress", "pasko lonely", "family reunion anxiety", "new year sad", "holidays", "noche buena stress"],
-      keywords: ["holiday", "holidays", "christmas", "pasko", "reunion", "new", "year"],
+      q: ["holiday stress", "christmas stress", "pasko lonely", "family reunion anxiety", "new year sad", "noche buena stress", "stress ngayong pasko"],
+      keywords: ["pasko", "christmas", "noche buena", "holidays", "holiday", "new year", "bagong taon", "reunion"],
       a: "Holidays bring pressure: money, family questions, being alone while everyone posts. Plan a short exit line for hard conversations, set a budget, and keep one quiet hour for yourself. The NCMH Crisis Hotline is open 24 hours, holidays included.",
       links: [{ label: "My support plan", href: "kit/my-support-plan.html" }, { label: "Immediate help", href: "immediate-help.html" }],
       next: ["family-conflict", "money-stress", "loneliness"]
@@ -1158,7 +1166,7 @@ window.KADUA_KB = {
       id: "when-to-get-help",
       chip: "When to get help",
       q: ["when should i see a professional", "do i need therapy", "kailan dapat magpatingin", "is it serious", "normal pa ba to", "should i get help", "how do i know if i need help"],
-      keywords: ["kailan", "serious", "normal", "know", "magpatingin"],
+      keywords: ["how do i know", "do i need", "if i need", "kailan", "should i get help", "normal pa ba", "magpatingin"],
       a: "A good line: **two weeks or more**, most days, of sleep way off, no interest in things you used to like, struggling at school or work, or pulling away from everyone. That's the point to stop managing alone. Thoughts of not wanting to be here? Go to Immediate Help now.",
       links: [{ label: "Everyday self-care", href: "guides/everyday-self-care.html" }, { label: "Find support", href: "find-support.html" }],
       next: ["free-consult", "psychologist-vs-psychiatrist", "talk-now"]
@@ -1168,7 +1176,7 @@ window.KADUA_KB = {
       chip: "Anxiety in 14 days guide",
       q: ["everyday anxiety 14 days", "14 day anxiety program", "anxiety guide", "anxiety workbook", "two week anxiety plan", "14 days guide", "daily anxiety guide"],
       keywords: ["14", "program", "days"],
-      a: "**Everyday anxiety in 14 days** is a paid guide with short daily steps for everyday worry. It's self-help, not treatment. Price is on the Plans page, and checkout is a demo for now.",
+      a: "**Kapag Kinakabahan: 14 Days of Practice for Everyday Worry** is a paid guide: one small task a day for two weeks, built on CBT self-help. It doesn't replace therapy. See the Plans page for the price; checkout is a demo for now.",
       links: [{ label: "Everyday anxiety in 14 days", href: "kit/everyday-anxiety-14-days.html" }, { label: "Plans", href: "plans.html" }],
       next: ["worry", "paid-guides"]
     },
@@ -1176,8 +1184,8 @@ window.KADUA_KB = {
       id: "explain-anxiety-family",
       chip: "Explaining it to family",
       q: ["explain anxiety to family", "parents dont believe anxiety", "pano sabihin sa magulang", "how to tell my parents im not okay", "family thinks im just lazy", "explain mental health to mom"],
-      keywords: ["explain", "tell", "sabihin", "believe", "parents", "magulang"],
-      a: "Pick a calm moment, talk about what's happening day to day (sleep, focus, how often), and say what you need from them. The paid guide **Explaining anxiety to your family** has scripts for this. Price is on the Plans page.",
+      keywords: ["explain", "ipaliwanag", "sabihin", "how do i tell", "tell my parents about", "about my anxiety", "believe", "parents", "magulang"],
+      a: "Pick a calm moment, talk about what's happening day to day (sleep, focus, how often), and say what you need from them. The paid guide **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety** has scripts in English and Taglish, including for \"arte lang yan.\"",
       links: [{ label: "Explaining anxiety to family", href: "kit/explaining-anxiety-to-family.html" }, { label: "Plans", href: "plans.html" }],
       next: ["family-conflict", "myth-arte"]
     },
@@ -1186,7 +1194,7 @@ window.KADUA_KB = {
       chip: "Student stress workbook",
       q: ["student stress workbook", "workbook for students", "study stress guide", "student guide", "school stress workbook", "workbook para sa estudyante"],
       keywords: ["workbook", "student"],
-      a: "The **Student stress workbook** is a paid guide for exams, deadlines, and school pressure. Price is on the Plans page. The free grounding kit and your guidance office are good places to start too.",
+      a: "**Kasama sa Pag-aaral: A Stress Workbook for Students** is a paid workbook for senior high and college: workload, problems, exams, sleep, and free support. See the Plans page for the price. Your guidance office and the free grounding card are good starts too.",
       links: [{ label: "Student stress workbook", href: "kit/student-stress-workbook.html" }, { label: "Plans", href: "plans.html" }],
       next: ["exam-stress", "student-help"]
     },
@@ -1253,7 +1261,7 @@ window.KADUA_KB = {
       id: "diagnose",
       chip: "Do I have a condition?",
       q: ["do i have depression", "may adhd ba ako", "am i bipolar", "do i have anxiety disorder", "diagnose me", "ano sakit ko", "am i depressed", "may depression ba ako", "do i have ocd", "test me for adhd", "is this bpd"],
-      keywords: ["diagnose", "depression", "adhd", "bipolar", "disorder", "ocd", "bpd", "sakit"],
+      keywords: ["diagnose", "depressed ba", "am i depressed", "do i have", "may depression", "adhd", "bipolar", "disorder", "ocd", "bpd"],
       a: "I can't diagnose, and no chatbot or online quiz should. Only a qualified professional can, after talking with you properly. A **psychiatrist** can assess and diagnose; a **psychologist** can assess too. Free consults are on the list.",
       a_fil: "Hindi ako puwedeng mag-diagnose, at walang chatbot o online quiz na dapat gumawa nito. Propesyonal lang ang makakagawa niyan, pagkatapos kang makausap nang maayos. Puwedeng mag-assess at mag-diagnose ang **psychiatrist**. May listahan ng libreng konsulta.",
       links: [{ label: "Who do I need?", href: "guides/choosing-a-professional.html" }, { label: "Free consult", href: "free-consult.html" }],
@@ -1262,8 +1270,8 @@ window.KADUA_KB = {
     {
       id: "self-test",
       chip: "Is there a test?",
-      q: ["online test for depression", "mental health quiz", "take a test", "screening test online", "may test ba kayo", "assessment online"],
-      keywords: ["test", "quiz", "screening", "assessment"],
+      q: ["online test for depression", "mental health quiz", "take a test", "screening test online", "may test ba kayo", "assessment online", "depression test online"],
+      keywords: ["quiz", "test", "screening", "depression quiz", "depression test", "assessment"],
       a: "Kadua doesn't run tests or quizzes. Proper screening happens with a professional, and some free clinics on the list do it at no cost (Quezon City health centers and Caloocan Calm Space, for example).",
       links: [{ label: "Free consult", href: "free-consult.html" }],
       next: ["diagnose", "free-consult"]
@@ -1272,7 +1280,7 @@ window.KADUA_KB = {
       id: "medication",
       chip: "Medicine questions",
       q: ["what medicine should i take", "can i take sleeping pills", "sertraline dosage", "pwede ba uminom ng gamot", "stop my meds", "missed my antidepressant", "ano magandang gamot sa anxiety", "can i drink alcohol with my meds", "side effects"],
-      keywords: ["medicine", "pills", "dosage", "sertraline", "antidepressant", "itigil", "stop", "dose"],
+      keywords: ["medicine", "pills", "dosage", "dose", "sertraline", "antidepressant", "itigil", "stop my meds", "side effects"],
       a: "I can't advise on medicines, doses, or stopping. Please ask a **psychiatrist, doctor, or pharmacist**. Don't stop a prescribed medicine on your own without talking to your doctor. If you took too much of anything, call **911** now.",
       links: [{ label: "Who do I need?", href: "guides/choosing-a-professional.html" }, { label: "Free consult", href: "free-consult.html" }],
       next: ["what-psychiatrist", "free-medicines"]
