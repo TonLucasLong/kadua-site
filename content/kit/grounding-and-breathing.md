@@ -57,7 +57,7 @@ Counting too hard? Try "in 3, out 5." The rule is simple: **out longer than in.*
 
 ## Put it together: the 5-minute reset
 
-Use this when you notice the spike starting, not only when it's already huge.
+Use this when you notice the spike starting. Don't wait until it's huge.
 
 | Minute | Do this |
 |---|---|

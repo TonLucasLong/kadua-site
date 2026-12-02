@@ -3,7 +3,7 @@ title: "Kapag Kinakabahan: 14 Days of Practice for Everyday Worry"
 slug: "everyday-anxiety-14-days"
 access: paid
 subtitle: "One small task a day for two weeks, built on CBT self-help."
-fil: "Hindi mo kailangang mawala ang kaba. Kailangan mo lang matutong makisama dito."
+fil: "Hindi kailangang mawala ang kaba mo. Matututo kang makisama dito, paunti-unti."
 pages: 16
 kind: program
 summary: "A 14-day CBT-based practice guide for everyday worry: the anxiety cycle, worry time, breathing, testing thoughts, gentle facing, sleep, and review."

@@ -92,6 +92,14 @@
         hit += m * qw[i];
       });
       var sc = hit / Math.sqrt(qSum * (sSum || 1));
+      // Word pairs in the same order ("free consult", "tell my parents") are stronger evidence.
+      var pairs = 0;
+      for (var k = 0; k + 1 < q.length && pairs < 3; k++) {
+        for (var j = 0; j + 1 < s.length; j++) {
+          if (tokSim(q[k], s[j]) >= 0.8 && tokSim(q[k + 1], s[j + 1]) >= 0.8) { pairs++; break; }
+        }
+      }
+      sc += pairs * 0.08;
       if (sc > best) best = sc;
     });
     return best;

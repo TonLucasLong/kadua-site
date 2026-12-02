@@ -13,7 +13,7 @@ updated: 2026-12-03
 
 > **Note:** Information, not diagnosis or treatment. Review status: pending (a licensed adviser will review this guide). This workbook doesn't replace therapy or your school's guidance office. If you're in danger right now, go to [Immediate Help](../immediate-help.html).
 
-> **What this is:** Seven short parts, each with a worksheet. Do them in order, or jump to the one you need this week.
+> **What this is:** Eight short parts, each with a worksheet. Do them in order, or jump to the one you need this week.
 > **How long:** 15 to 25 minutes per part. The whole workbook takes about 2 to 3 hours, spread over a week or two.
 > **What you'll need:** A pen, your class schedule, your list of deadlines, and your phone's calendar.
 
@@ -126,7 +126,7 @@ Both also lower stress in a practical way: you walk into the exam knowing you've
 
 **Worksheet: your study week.** Pick one subject with an exam coming. Spread it across at least three short sessions.
 
-| Day | Subject | What I'll do (self-test, not just reread) | Minutes |
+| Day | Subject | What I'll do (self-test, skip the rereading) | Minutes |
 |---|---|---|---|
 | __________ | __________ | __________ | __________ |
 | __________ | __________ | __________ | __________ |
@@ -251,6 +251,35 @@ You don't have to share private details. "A personal matter" or "a health concer
 | A crisis line (save it now) | __________ | __________ |
 
 Want help telling your family? See [Paano Ko Ipapaliwanag](../kit/explaining-anxiety-to-family.html).
+
+## Part 8: Your bad-day plan (10 minutes)
+
+Some days, the plan falls apart. You overslept, the quiz was harder than expected, your groupmate ghosted, and there's a brownout at home. Make this plan now, on an okay day, so you don't have to think on a bad one.
+
+**Step 1: My signs that today is a bad day.** Examples: I've reread the same paragraph five times, I'm snapping at my siblings, I want to cry in the CR between classes, I've been scrolling for two hours.
+
+1. __________
+2. __________
+3. __________
+
+**Step 2: My 10-minute reset.** Pick from the tools in this workbook.
+
+| Minutes | What I'll do |
+|---|---|
+| 0 to 2 | Name it: "Bad day 'to. Okay lang." |
+| 2 to 5 | Slow breathing, in 4, out 6 |
+| 5 to 8 | Water, stretch, step outside or look out a window |
+| 8 to 10 | Pick **one** small task from my three priorities |
+
+**Step 3: What I'll drop today.** On a bad day, "good enough" is the goal. What can wait until tomorrow? __________
+
+**Step 4: Who I'll message.** One person I can text "Rough day. Kwentuhan mamaya?" __________
+
+**Step 5: My tomorrow line.** Write one sentence to read tomorrow morning: __________
+
+Example: "Kahapon mabigat, pero isang task lang muna ngayon. Kaya 'yan, isa-isa."
+
+A bad day doesn't erase your progress. A string of bad days, though, is your cue to reach out. See Part 7.
 
 ## Your weekly check-in (5 minutes, every Sunday)
 

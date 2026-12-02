@@ -185,6 +185,32 @@ A bad first reaction isn't the final answer. Many parents need time. Some come a
 - What was hard: __________
 - My next small step: __________
 
+## When the reaction is love that comes out wrong
+
+Not every hard reaction is a rejection. Some are fear wearing a different face. Read these as signals and respond to the feeling under the words.
+
+**If they cry or blame themselves** ("Kasalanan ko ba 'to? Kulang ba ako bilang magulang?"):
+
+"Hindi po ito dahil sa inyo. Hindi ko rin alam lahat ng dahilan. Kaya nga gusto kong magpatingin. Ang kailangan ko lang ngayon ay nandiyan kayo."
+
+Then give them something to do. Parents who feel helpless often calm down when they have a task: "Puwede mo ba akong samahan maghanap ng clinic?"
+
+**If they jump straight to fixing** (a new vitamin, a weekend trip, "mag-gym ka kasi"):
+
+"Salamat po. Baka nakakatulong nga 'yan. Pero gusto ko pa rin pong kumausap ng professional, kasabay ng mga 'yan."
+
+**If they get scared and want to watch you all the time:**
+
+"Alam kong nag-aalala ka. Okay ako ngayon. Kapag hindi, sasabihin ko sa 'yo, promise. Pero kailangan ko rin ng konting space."
+
+**If they're struggling too.** Sometimes the talk opens a door you didn't expect: "Ako rin, ganyan din ako dati." That can be a real moment of connection. It can also turn the conversation toward them. It's fine to listen for a while, then gently bring it back: "Salamat sa pag-share. Siguro puwede tayong pareho magpatingin?"
+
+**Today's task.** Look at the list above. Which reaction do you expect from your first person? Write your reply in your own words.
+
+Expected reaction: __________
+
+My reply: __________
+
 ## Step 8: Keep it going
 
 One talk rarely settles it. Things that help over time:
