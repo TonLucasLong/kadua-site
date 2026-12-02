@@ -25,7 +25,7 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203o"                                              # cache-busting version for css/js
+V = "20261203p"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 THEME_OLD = '<meta name="theme-color" content="#f3f6ff">'
 THEME_NEW = ('<meta name="theme-color" content="#f3f6ff" media="(prefers-color-scheme: light)">\n'
@@ -42,6 +42,11 @@ VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1, 
 THEME_BTN = ('<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">'
              '<svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
              '<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>')
+# UNLISTED: while True, every page tells search engines not to list it, and robots.txt drops the
+# sitemap line. People reach the site only by QR or the exact link. Set to False (and rebuild) on
+# the day Kadua moves to its own domain, or after the Dec 14 2026 school-wide event, whichever comes first.
+UNLISTED = True
+NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 E = html.escape
 
 NAV = [("find-support.html", "Find support"), ("free-consult.html", "Free consult"), ("self-care.html", "Self-care"),
@@ -146,6 +151,7 @@ def page(path, title, desc, body_html, cur="", body_class="has-sticky", extra_he
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {THEME_INIT}
+{NOINDEX if UNLISTED else ""}
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
@@ -187,6 +193,10 @@ def rechrome():
         t = re.sub(r'<footer class="foot">.*?</footer>\s*<aside class="cta-sticky".*?</aside>', lambda m: footer(p), t, count=1, flags=re.S)
         t = re.sub(r'(site\.css|extras\.css|extras\.js|config\.js|site\.js|clinics\.js|qc-health-centers\.js|providers\.js|directory\.js|communities\.js|community\.js)\?v=\w+', lambda m: f"{m.group(1)}?v={V}", t)
         t = t.replace(THEME_OLD, THEME_NEW)
+        if UNLISTED and NOINDEX not in t:
+            t = t.replace("<title>", NOINDEX + "\n<title>", 1)
+        if not UNLISTED:
+            t = t.replace(NOINDEX + "\n", "")
         if "data-theme-init" not in t:
             t = t.replace(VIEWPORT, VIEWPORT + "\n" + THEME_INIT, 1)
         if 'css/extras.css' not in t:
@@ -744,7 +754,7 @@ self.addEventListener("fetch", e => {{
     bots = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "anthropic-ai", "CCBot", "Google-Extended", "PerplexityBot",
             "Bytespider", "Amazonbot", "Applebot-Extended", "meta-externalagent", "Diffbot", "ImagesiftBot", "cohere-ai"]
     robots = "# Search engines are welcome. AI training crawlers are not.\n" + "".join(f"User-agent: {b}\nDisallow: /\n\n" for b in bots) + \
-             f"User-agent: *\nDisallow: /checkout.html\nDisallow: /worker/\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n"
+             f"User-agent: *\nDisallow: /checkout.html\nDisallow: /worker/\nDisallow: /content/\nAllow: /\n" + ("" if UNLISTED else f"\nSitemap: {SITE_URL}sitemap.xml\n")
     (SITE / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
     qr_svg(SITE_URL + "get-the-app.html", SITE / "img" / "app-qr.svg")
     qr_svg("KADUA PAYMENT DEMO. No money moves. Kadua feasibility study.", SITE / "img" / "demo-pay-qr.svg")

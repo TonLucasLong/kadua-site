@@ -47,6 +47,5 @@ Disallow: /
 User-agent: *
 Disallow: /checkout.html
 Disallow: /worker/
+Disallow: /content/
 Allow: /
-
-Sitemap: https://tonlucaslong.github.io/kadua-site/sitemap.xml
