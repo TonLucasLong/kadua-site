@@ -925,6 +925,56 @@
   {
    "text": "kumusta ka naman",
    "expect": "how-are-you"
+  },
+  {
+   "text": "nalulungkot ako",
+   "expect": "sad"
+  },
+  {
+   "text": "sobrang nalulungkot ako ngayon",
+   "expect": "sad"
+  },
+  {
+   "text": "malungkot ako ngayong araw",
+   "expect": "sad"
+  },
+  {
+   "text": "kalungkutan lang nararamdaman ko",
+   "expect": "sad"
+  },
+  {
+   "text": "hindi ako okay ngayon",
+   "expect": "sad"
+  },
+  {
+   "text": "natatakot ako palagi",
+   "expect": "worry"
+  },
+  {
+   "text": "kinakabahan ako lagi kahit walang dahilan",
+   "expect": "worry"
+  },
+  {
+   "text": "nagagalit ako sa lahat",
+   "expect": "anger"
+  },
+  {
+   "text": "naiinis ako palagi",
+   "expect": "anger"
+  },
+  {
+   "text": "nag-iisa ako lagi",
+   "expect": "loneliness"
+  },
+  {
+   "text": "lonely ako ngayon",
+   "expect": "loneliness"
   }
+ ],
+ "feelings_cases": [
+  "parang ang weird ng pakiramdam ko",
+  "i feel weird today",
+  "ako lang ba ganito",
+  "im not sure what im feeling"
  ]
 }

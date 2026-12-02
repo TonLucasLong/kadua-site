@@ -6,6 +6,7 @@
   var cfg = window.KADUA || {};
   var me = document.querySelector('script[src*="js/extras.js"]');
   var ROOT = me ? me.getAttribute("src").replace(/js\/extras\.js.*$/, "") : "";
+  var VER = me && /\?v=(\w+)/.test(me.getAttribute("src")) ? RegExp.$1 : "";
   var body = document.body;
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var store = {
@@ -20,7 +21,7 @@
   function loadScript(src) {
     return new Promise(function (res, rej) {
       if (document.querySelector('script[data-src="' + src + '"]')) return res();
-      var s = document.createElement("script"); s.src = ROOT + src; s.setAttribute("data-src", src);
+      var s = document.createElement("script"); s.src = ROOT + src + (VER ? "?v=" + VER : ""); s.setAttribute("data-src", src);
       s.onload = res; s.onerror = rej; document.head.appendChild(s);
     });
   }
@@ -323,6 +324,7 @@
     var r = bot.reply(text);
     if (r.type === "crisis") return crisis(r.lang);
     if (r.type === "intent") return answerIntent(r.intent, r.lang);
+    if (r.type === "feelings") { var fe = bot.kb.feelings; say("bot", bold(r.lang === "fil" && fe.a_fil ? fe.a_fil : fe.a)); setChips(fe.next); return; }
     var fb = bot.kb.fallback;
     say("bot", bold(r.lang === "fil" && fb.a_fil ? fb.a_fil : fb.a));
     setChips((r.alts && r.alts.length ? r.alts : []).concat(fb.next || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4));

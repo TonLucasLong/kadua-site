@@ -166,6 +166,7 @@ window.KADUA_KB = {
       q: ["how are you", "kumusta ka", "musta ka na", "ok ka lang", "how r u", "hows it going", "are you ok", "kumusta ka na", "musta ka po"],
       keywords: ["kumusta ka", "musta ka", "how are you", "how r you", "ok ka lang"],
       a: "I'm a program, so I don't have days, good or bad. Thanks for asking though. How about you? If today's heavy, I can show you a few small things that help, or someone to talk to.",
+      a_fil: "Programa lang ako, kaya wala akong good o bad days. Pero salamat sa pagtanong. Ikaw, kumusta ka? Kung mabigat ang araw mo, may maipapakita ako na maliliit na bagay na nakakatulong, o taong puwede mong makausap.",
       links: [],
       next: ["stress", "talk-now", "what-can-you-do"]
     },
@@ -775,8 +776,8 @@ window.KADUA_KB = {
     {
       id: "therapy-cost",
       chip: "How much is therapy?",
-      q: ["how much is therapy", "magkano ang psychologist", "therapy price", "psychiatrist fee", "magkano session", "cost of counseling", "is therapy expensive", "mahal ba therapy"],
-      keywords: ["fee", "fees", "price", "expensive", "mahal", "charge", "singil", "session", "rate"],
+      q: ["magkano therapy", "magkano magpatherapy", "magkano magpa consult sa psychologist", "how much does a psychologist charge", "what do therapists charge", "magkano singil ng psychiatrist", "rate ng therapist per session", "how much is therapy", "magkano ang psychologist", "therapy price", "psychiatrist fee", "magkano session", "cost of counseling", "is therapy expensive", "mahal ba therapy"],
+      keywords: ["fee", "fees", "price", "expensive", "charge", "singil", "session", "rate"],
       a: "Fees vary a lot by professional, clinic, and whether it's online, so I won't guess a number. Ask the fee, session length, and cancellation rules before you book. Free and low-cost routes exist: public clinics, city health offices, and PhilHealth's outpatient package.",
       links: [{ label: "Free consult", href: "free-consult.html" }, { label: "Find support", href: "find-support.html" }],
       next: ["cant-afford", "philhealth", "free-consult"]
@@ -866,7 +867,7 @@ window.KADUA_KB = {
     {
       id: "student-help",
       chip: "I'm a student",
-      q: ["where can students get help", "estudyante ako saan pwede humingi ng tulong sa school", "help for college students", "guidance office help", "im a student", "college student need help", "school stress who to talk to", "estudyante ako", "uni counseling", "campus mental health", "guidance office help"],
+      q: ["ayoko pumasok sa school", "ayaw ko na pumasok", "i dont want to go to school", "skip school lagi", "where can students get help", "estudyante ako saan ako pupunta sa school", "help for college students", "guidance office help", "im a student", "college student need help", "school stress who to talk to", "estudyante ako", "uni counseling", "campus mental health", "guidance office help"],
       keywords: ["student", "estudyante", "school", "campus", "college", "university"],
       a: "Start with your **school guidance office**. Counselors there are free, know the school's resources, and can refer you onward. Many universities also run psychology clinics with low-cost sessions. For exam pressure, there's a free grounding kit and a student stress workbook.",
       links: [{ label: "Who do I need?", href: "guides/choosing-a-professional.html" }, { label: "Grounding and breathing", href: "kit/grounding-and-breathing.html" }],
@@ -961,9 +962,10 @@ window.KADUA_KB = {
     {
       id: "worry",
       chip: "I worry a lot",
-      q: ["i worry a lot", "anxious", "anxiety", "kinakabahan ako lagi", "nag aalala", "always worried", "praning", "nervous all the time", "balisa"],
-      keywords: ["worry", "anxious", "anxiety", "kinakabahan", "aalala", "nervous", "balisa", "praning"],
+      q: ["natatakot ako", "kabado ako", "ninenerbyos ako", "nag aalala ako lagi", "lagi akong kinakabahan", "i feel anxious", "i worry a lot", "anxious", "anxiety", "kinakabahan ako lagi", "nag aalala", "always worried", "praning", "nervous all the time", "balisa"],
+      keywords: ["kaba", "kabado", "nerbyos", "takot", "alala", "worry", "anxious", "anxiety", "kinakabahan", "aalala", "nervous", "balisa", "praning"],
       a: "Worry likes to run on repeat. Try setting a short **worry time** each day: write the worries down, then close the notebook. When it spikes, slow your breathing and ground yourself. If worry gets in the way of school, work, or sleep most days for weeks, talk to a professional.",
+      a_fil: "Mahilig umikot-ikot ang pag-aalala. Subukan ang **worry time**: ilang minuto bawat araw para isulat lahat ng inaalala mo, tapos isara ang notebook. Kapag biglang tumaas ang kaba, huminga palabas nang mas mabagal kaysa paloob. Kung ilang linggo na itong humaharang sa pag-aaral, trabaho, o tulog, kumausap ng propesyonal.",
       links: [{ label: "Grounding and breathing", href: "kit/grounding-and-breathing.html" }, { label: "Everyday anxiety in 14 days", href: "kit/everyday-anxiety-14-days.html" }],
       next: ["overthinking", "panic-now", "when-to-get-help"]
     },
@@ -1018,8 +1020,8 @@ window.KADUA_KB = {
     {
       id: "loneliness",
       chip: "I feel lonely",
-      q: ["im lonely", "walang kaibigan", "nag iisa ako", "feel alone", "no friends", "malungkot mag isa", "isolated", "walang kausap", "wala akong makausap"],
-      keywords: ["lonely", "alone", "walang kausap", "wala akong kausap", "mag isa", "nag iisa", "isolated", "walang kaibigan", "kausap"],
+      q: ["walang nagmamahal sa akin", "feeling ko walang may pake sakin", "i feel unloved", "parang walang may care sakin", "lonely ako", "mag isa ako lagi", "walang nakakaintindi sa akin", "i feel alone", "im lonely", "walang kaibigan", "nag iisa ako", "feel alone", "no friends", "malungkot mag isa", "isolated", "walang kausap", "wala akong makausap"],
+      keywords: ["nagmamahal", "pake", "unloved", "lonely", "iisa", "lonely", "alone", "walang kausap", "wala akong kausap", "mag isa", "nag iisa", "isolated", "walang kaibigan", "kausap"],
       a: "Loneliness is common, and it's easier to fix in small steps than big ones. Message one person today, not about anything in particular. Try a group built around something you already enjoy, where talking isn't the main point. If you need a voice tonight, the hotlines answer 24/7.",
       a_fil: "Karaniwan ang pakiramdam na nag-iisa, at mas madaling ayusin nang paunti-unti. Mag-message sa isang tao ngayon, kahit walang dahilan. Subukan ang grupo sa bagay na gusto mo na. Kung kailangan mo ng kausap ngayong gabi, sumasagot ang hotlines 24/7.",
       links: [{ label: "Community", href: "community.html" }, { label: "Everyday self-care", href: "guides/everyday-self-care.html" }],
@@ -1028,9 +1030,10 @@ window.KADUA_KB = {
     {
       id: "burnout",
       chip: "I'm burned out",
-      q: ["burnout", "burned out", "pagod na pagod sa trabaho", "exhausted from work", "drained", "ubos na ako", "toxic work", "sobrang pagod"],
+      q: ["napapagod na ako lagi", "pagod na pagod ako", "ubos na ubos na ako", "burnout", "burned out", "pagod na pagod sa trabaho", "exhausted from work", "drained", "ubos na ako", "toxic work", "sobrang pagod"],
       keywords: ["burnout", "burned", "burnt", "pagod", "drained", "ubos", "job", "trabaho", "work"],
       a: "Burnout builds from long stress without enough recovery. Protect the basics first: sleep, food, a real break each day. Write down what drains you most and one thing you could drop or ask help with. If it lasts weeks, a professional can help, and your HR or HMO may cover it.",
+      a_fil: "Nabubuo ang burnout sa matagal na stress na kulang sa pahinga. Unahin ang basics: tulog, pagkain, at totoong break araw-araw. Isulat kung ano ang pinakanakakaubos sa'yo at isang bagay na puwede mong bitawan o ipasa. Kung ilang linggo na, makakatulong ang propesyonal, at baka sagot ito ng HR o HMO mo.",
       links: [{ label: "Everyday self-care", href: "guides/everyday-self-care.html" }, { label: "My support plan", href: "kit/my-support-plan.html" }],
       next: ["worker-help", "when-to-get-help"]
     },
@@ -1093,18 +1096,20 @@ window.KADUA_KB = {
     {
       id: "sad",
       chip: "I feel low",
-      q: ["ok lang ba umiyak", "is it okay to cry", "iyak ako ng iyak", "i keep crying for no reason", "im sad", "malungkot ako", "feeling down", "depressed ako", "empty", "walang gana sa buhay", "feeling low", "numb", "naiiyak ako lagi"],
-      keywords: ["sad", "malungkot", "down", "empty", "low", "numb", "naiiyak", "depressed ako"],
+      q: ["nalulumbay ako", "parang wala akong silbi", "walang kwenta ako", "i feel useless", "i feel worthless", "ayoko lumabas ng bahay", "ayoko makipag usap kahit kanino", "im tired of everything", "pagod na ako sa lahat ng bagay", "nalulungkot ako", "sobrang lungkot ko ngayon", "ang lungkot ko", "sad ako", "down ako today", "hindi ako okay", "di ako ok", "nasasaktan ako", "masakit sa loob ko", "wala akong gana", "parang ang bigat ng loob ko", "i feel so sad", "ok lang ba umiyak", "is it okay to cry", "iyak ako ng iyak", "i keep crying for no reason", "im sad", "malungkot ako", "feeling down", "depressed ako", "empty", "walang gana sa buhay", "feeling low", "numb", "naiiyak ako lagi"],
+      keywords: ["silbi", "walang kwenta", "useless", "worthless", "lumbay", "lungkot", "lumbay", "bigat ng loob", "hindi ako okay", "di ako ok", "sad ako", "down ako", "sad", "malungkot", "down", "empty", "low", "numb", "naiiyak", "depressed ako"],
       a: "Thanks for saying it. Low days happen, and small things help: daylight, a short walk, one message to someone you trust. If it's been two weeks or more, most days, with sleep off or no interest in things, talk to a professional. If you're thinking of not wanting to be here, call 1553 now.",
+      a_fil: "Salamat at sinabi mo. Normal ang malungkot na araw, at may maliliit na bagay na nakakatulong: kaunting araw sa labas, maikling lakad, isang message sa taong pinagkakatiwalaan mo. Kung dalawang linggo na o higit pa, halos araw-araw, at apektado na ang tulog o gana mo, kumausap ng propesyonal. Kung naiisip mong ayaw mo nang mabuhay, tumawag sa 1553 ngayon.",
       links: [{ label: "Everyday self-care", href: "guides/everyday-self-care.html" }, { label: "Free consult", href: "free-consult.html" }],
       next: ["when-to-get-help", "talk-now", "diagnose"]
     },
     {
       id: "anger",
       chip: "I get angry fast",
-      q: ["im angry", "galit na galit ako", "anger issues", "i get mad easily", "mainitin ulo ko", "naiinis ako sa lahat", "madali akong magalit", "nagagalit ako agad"],
-      keywords: ["angry", "galit", "magalit", "nagagalit", "inis", "naiinis", "mainis", "anger", "mainitin", "rage"],
+      q: ["nakakabwisit", "bwisit na bwisit ako", "asar na asar ako", "naaasar ako", "nakakainis", "nakakainis sila", "ang daming nakakainis", "naiinis ako sa mga tao", "nagagalit ako", "inis na inis ako", "sobrang galit ko", "im angry", "galit na galit ako", "anger issues", "i get mad easily", "mainitin ulo ko", "naiinis ako sa lahat", "madali akong magalit", "nagagalit ako agad"],
+      keywords: ["bwisit", "nakakabwisit", "asar", "naasar", "naaasar", "nakakainis", "naiinis", "nakakagalit", "angry", "galit", "magalit", "nagagalit", "inis", "naiinis", "mainis", "anger", "mainitin", "rage"],
       a: "Anger is a signal, not a flaw. When it rises, step away, breathe out slowly, and wait before you reply or send anything. Later, write what set it off. If you're scared you might hurt someone or yourself, call 911 or 1553 now.",
+      a_fil: "Senyales ang galit, hindi kahinaan. Kapag umaakyat na, lumayo muna, huminga palabas nang dahan-dahan, at maghintay bago sumagot o mag-send. Mamaya, isulat kung ano ang nag-trigger. Kung natatakot kang may masaktan ka o masaktan mo ang sarili mo, tumawag sa 911 o 1553 ngayon.",
       links: [{ label: "Grounding and breathing", href: "kit/grounding-and-breathing.html" }],
       next: ["breathing", "find-professional"]
     },
@@ -1240,7 +1245,7 @@ window.KADUA_KB = {
     {
       id: "hiya",
       chip: "I'm embarrassed to ask",
-      q: ["nahihiya ako magpa consult", "what will people think", "ashamed to get help", "baka malaman ng iba", "embarrassed", "chismis"],
+      q: ["nahihiya akong humingi ng tulong", "hiya ako mag open up", "ayokong malaman nila na nagpapatulong ako", "too embarrassed to ask for help", "nahihiya ako magpa consult", "what will people think", "ashamed to get help", "baka malaman ng iba", "embarrassed", "chismis"],
       keywords: ["hiya", "nahihiya", "ashamed", "embarrassed", "malaman", "chismis"],
       a: "Hiya is common, and it keeps a lot of people from help. Sessions are confidential, and you decide who knows. Online consults are an option if being seen at a clinic worries you.",
       links: [{ label: "First session guide", href: "guides/first-session.html" }, { label: "Free consult", href: "free-consult.html" }],
@@ -1309,7 +1314,8 @@ window.KADUA_KB = {
     a: "Hi, I'm **Kadua Guide**, an automated helper (not a person). I can point you to free consults, professionals, self-care guides, and hotlines. If you're in danger right now, tap **Talk to someone now**.",
     next: ["talk-now", "free-consult", "self-care-guides", "what-is-kadua"]
   },
-  fallback: {
+  feelings: {"a": "Thank you for telling me how you're feeling. I'm an automated helper, so I can't listen the way a person can, but I can point you to things that help. Pick one below, or tell me a bit more: sad, stressed, anxious, tired, alone? If it's heavy right now, the hotlines answer 24/7.", "a_fil": "Salamat at sinabi mo ang nararamdaman mo. Automated helper lang ako kaya hindi ako nakikinig gaya ng tao, pero kaya kitang ituro sa makakatulong. Pumili sa ibaba, o sabihin mo pa nang kaunti: malungkot, stressed, kinakabahan, pagod, nag-iisa? Kung mabigat na ngayon, sumasagot ang hotlines 24/7.", "next": ["talk-now", "sad", "stress", "worry"]},
+  fallback: { a_fil: "Wala pa akong sagot diyan. Subukan sa ibang salita, o pumili sa ibaba. Kung kailangan mo ng taong makakausap, bukas ang hotlines 24/7.",
     a: "I don't have an answer for that yet. Try a few different words, or pick one below. If you need a person to talk to, the hotlines are open 24/7.",
     next: ["talk-now", "find-professional", "free-consult", "report"]
   }

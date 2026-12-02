@@ -16,6 +16,7 @@
     "wala meron pwede puwede kailangan tulong talaga sana nga ikaw siya kami tayo ito yan dito ayoko ayaw").split(" ");
   var FILSET = {}; FIL.forEach(function (w) { FILSET[w] = 1; });
 
+  var FEEL = / (i feel|i m feeling|im feeling|feeling|i feel like|i am|im|i m|ako|ayoko|pakiramdam|nararamdaman|feel ko|feeling ko) /;
   function normalize(s) {
     s = String(s || "").toLowerCase();
     if (s.normalize) s = s.normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -45,9 +46,43 @@
     }
     return prev[b.length];
   }
-  // How well query token q matches sample token s: 1 exact, 0.8 near-typo, 0.7 shared stem.
+  // Filipino builds words from a root: lungkot -> malungkot, nalulungkot, kalungkutan; galit ->
+  // nagagalit; kaba -> kinakabahan. roots() returns the likely roots of a word by peeling common
+  // prefixes, the -in-/-um- infix, first-syllable repetition, and -an/-in/-han/-hin endings.
+  var PREFIX = ["nakakapag", "makakapag", "nakaka", "makaka", "nakapag", "makapag", "pinag", "ipag", "nag", "mag", "naka", "maka",
+    "pag", "ka", "na", "ma", "i"];
+  var rootCache = {};
+  function peel(s) {
+    var out = [s];
+    if (/^[^aeiou](in|um)[aeiou]/.test(s) && s.length >= 6) { s = s[0] + s.slice(3); out.push(s); }
+    var m = s.match(/^([^aeiou]?[aeiou])\1/) || s.match(/^([^aeiou][aeiou])(?=\1)/);
+    if (m && s.length - m[1].length >= 4) { s = s.slice(m[1].length); out.push(s); }
+    var suf = s.match(/(han|hin|an|in)$/);
+    if (suf && s.length - suf[1].length >= 4) { var r0 = s.slice(0, -suf[1].length); out.push(r0); out.push(r0.replace(/u([^aeiou]+)$/, "o$1")); }
+    if (/^ka.+(an|han)$/.test(s) && s.length >= 8) { var r1 = s.slice(2).replace(/(han|an)$/, ""); out.push(r1); out.push(r1.replace(/u([^aeiou]+)$/, "o$1")); }
+    return out;
+  }
+  function roots(t) {
+    if (rootCache[t]) return rootCache[t];
+    var set = {};
+    if (t.length >= 5) {
+      peel(t).forEach(function (r) { set[r] = 1; });
+      PREFIX.forEach(function (p) {
+        if (t.indexOf(p) === 0 && t.length - p.length >= 4) peel(t.slice(p.length)).forEach(function (r) { set[r] = 1; });
+      });
+    }
+    delete set[t];
+    return (rootCache[t] = Object.keys(set).filter(function (r) { return r.length >= 5; }));
+  }
+  function sameRoot(a, b) {
+    var ra = roots(a).concat(a), rb = roots(b).concat(b);
+    for (var i = 0; i < ra.length; i++) if (rb.indexOf(ra[i]) >= 0) return true;
+    return false;
+  }
+  // How well query token q matches sample token s: 1 exact, 0.9 same Filipino root, 0.8 near-typo, 0.7 shared stem.
   function tokSim(q, s) {
     if (q === s) return 1;
+    if (q.length >= 5 || s.length >= 5) { if (sameRoot(q, s)) return 0.9; }
     if (q.length >= 4 && s.length >= 4) {
       var max = Math.min(q.length, s.length) >= 7 ? 2 : 1;
       if (edit(q, s, max) <= max) return 0.8;
@@ -113,11 +148,18 @@
     var padded = " " + tokens(norm).join(" ") + " ", self = this;
     var ranked = this.items.map(function (e) {
       var s = self.score(q, e);
-      e.kws.forEach(function (k) { if (padded.indexOf(" " + k.split(" ").map(function (t) { return ALIAS[t] || t; }).join(" ") + " ") >= 0) s += 0.22; });
+      e.kws.forEach(function (k) {
+        var kt = k.split(" ").map(function (t) { return ALIAS[t] || t; });
+        if (padded.indexOf(" " + kt.join(" ") + " ") >= 0) s += 0.22;
+        else if (kt.length === 1 && kt[0].length >= 4 && q.some(function (w) { return w.length >= 5 && sameRoot(w, kt[0]); })) s += 0.22;
+      });
       return { id: e.it.id, s: s };
     }).sort(function (a, b) { return b.s - a.s; });
     var top = ranked[0];
     if (!top || top.s < 0.34) {
+      // Someone describing how they feel should never get a cold "no answer". FEEL catches
+      // first-person feeling talk in English and Filipino; the KB's "feelings" reply answers it.
+      if (this.kb.feelings && FEEL.test(" " + norm + " ")) return { type: "feelings", lang: lang, scores: ranked.slice(0, 3) };
       return { type: "fallback", lang: lang, alts: ranked.slice(0, 3).filter(function (r) { return r.s >= 0.2; }).map(function (r) { return r.id; }), scores: ranked.slice(0, 3) };
     }
     return { type: "intent", lang: lang, intent: this.byId[top.id], score: top.s, scores: ranked.slice(0, 3) };
