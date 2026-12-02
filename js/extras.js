@@ -324,6 +324,57 @@
     });
     return f;
   }
+  // "May clinic ba sa Bacoor?": answer from the checked list in data/clinics.js, nearest first,
+  // and link to the Free consult map already filtered to that area. Never invents a clinic.
+  var MAP_AREAS = ["Metro Manila", "Cavite", "Laguna", "Pampanga"];
+  function kmBetween(a, b) { var r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 12742 * Math.asin(Math.sqrt(h)); }
+  function placeAnswer(r) {
+    var pl = r.place, fil = r.lang === "fil", C = window.KADUA_CLINICS || [];
+    var where = function (c) { if (c.lat != null) return c; var g = bot.placeByName(c.city); return g && g.lat != null ? g : null; };
+    var freeFor = function (c) {
+      if (c.free === "residents") return fil ? "libre para sa taga-" + c.city : "free for " + c.city + " residents";
+      if (c.free === "referral") return fil ? "libre, kailangan ng referral" : "free, by referral";
+      return fil ? "libre" : "free";
+    };
+    var line = function (c, km) { return "**" + c.name + "**" + (c.city !== pl.n && c.city !== "Online" ? ", " + c.city : "") + " (" + freeFor(c) + (km ? ", ~" + Math.round(km) + " km" : "") + ")"; };
+    var inCity = C.filter(function (c) { return c.city === pl.n; });
+    var list = [], head;
+    if (inCity.length) {
+      list = inCity.map(function (c) { return line(c); });
+      head = fil ? "Oo. Sa " + pl.n + ", may na-check kaming libreng konsulta:" : "Yes. In " + pl.n + ", the list has a checked free consultation:";
+    } else if (pl.prov && !pl.far) {
+      var inProv = C.filter(function (c) { return c.province === pl.p; });
+      list = inProv.map(function (c) { return line(c); });
+      head = inProv.length
+        ? (fil ? "Sa " + pl.n + ", ito ang mga na-check naming libreng konsulta:" : "In " + pl.n + ", these free consultations are checked:")
+        : (fil ? "Wala pa kaming na-check na libreng clinic sa " + pl.n + "." : "We haven't checked a free clinic in " + pl.n + " yet.");
+    } else if (pl.lat != null) {
+      // Nearby, but residents-only clinics in another city don't count: they wouldn't take this person.
+      var near = C.filter(function (c) { return c.city !== "Online" && c.free !== "residents" && where(c); })
+        .map(function (c) { return { c: c, km: kmBetween(pl, where(c)) }; })
+        .filter(function (x) { return x.km <= 45; })
+        .sort(function (a, b) { return a.km - b.km; }).slice(0, 3);
+      list = near.map(function (x) { return line(x.c, x.km); });
+      head = near.length
+        ? (fil ? "Wala pa kaming na-check na libreng clinic mismo sa " + pl.n + ". Ang pinakamalapit sa listahan:" : "We haven't checked a free clinic in " + pl.n + " itself yet. The nearest on the list:")
+        : (fil ? "Wala pa kaming na-check na libreng clinic malapit sa " + pl.n + "." : "We haven't checked a free clinic near " + pl.n + " yet.");
+    } else {
+      head = fil ? "Wala pa kaming na-check na clinic sa " + (r.said || pl.n) + ". Doon, magtanong sa city o municipal health office (RHU) o sa psychiatry department ng provincial hospital." :
+        "We haven't checked clinics in " + (r.said || pl.n) + " yet. There, ask your city or municipal health office (RHU) or the psychiatry department of the provincial hospital.";
+    }
+    var online = fil ? "Kahit saan ka: **libreng online consult** sa NCMH (adults) at sa Ateneo Bulatao Center (18 pataas)." : "Wherever you are: **free online consults** from NCMH (adults) and the Ateneo Bulatao Center (18 and up).";
+    var spec = r.specialist ? (fil ? "Para sa private psychiatrist o psychologist, sample pa lang ang nasa directory namin. Tanungin ang ospital sa lugar ninyo kung may psychiatry o psychology department." :
+      "For a private psychiatrist or psychologist, our directory only has samples for now. Ask the nearest hospital whether it has a psychiatry or psychology department.") : "";
+    var txt = head + (list.length ? "\n• " + list.join("\n• ") : "") + "\n\n" + online + (spec ? " " + spec : "") + (fil ? " Tumawag muna bago pumunta." : " Call ahead before you go.");
+    var links = [];
+    if (MAP_AREAS.indexOf(pl.p) >= 0) links.push({ label: fil ? "Tingnan sa mapa (" + pl.p + ")" : "See them on the map (" + pl.p + ")", href: "free-consult.html?province=" + encodeURIComponent(pl.p) + (inCity.length ? "&city=" + encodeURIComponent(pl.n) : "") });
+    links.push({ label: fil ? "Libreng online consult" : "Free online consults", href: "free-consult.html?province=Online" });
+    if (r.specialist) links.push({ label: fil ? "Directory ng professionals" : "Professional directory", href: "find-support.html" });
+    say("bot", bold(txt).replace(/\n/g, "<br>"), linkRow(links));
+    setChips(["consult-tips", "free-consult-online", "therapy-cost"]);
+  }
   function answerIntent(it, lang) {
     var a = (lang === "fil" && it.a_fil) ? it.a_fil : it.a;
     var extra = null;
@@ -356,6 +407,7 @@
     if (r.type === "crisis") { gen++; queue = Promise.resolve(); log.querySelectorAll(".msg--typing").forEach(function (d) { d.remove(); }); return crisis(r.lang); }
     chips.innerHTML = "";
     if (r.type === "intent") return typeThen(lenOf(r.intent, r.lang), function () { answerIntent(r.intent, r.lang); });
+    if (r.type === "place") return typeThen(500, function () { placeAnswer(r); });
     if (r.type === "feelings") { var fe = bot.kb.feelings; return typeThen(lenOf(fe, r.lang), function () { say("bot", bold(r.lang === "fil" && fe.a_fil ? fe.a_fil : fe.a)); setChips(fe.next); }); }
     var fb = bot.kb.fallback;
     typeThen(lenOf(fb, r.lang), function () {
@@ -377,7 +429,7 @@
       e.preventDefault(); var v = input.value.trim(); if (!v || !bot) return; input.value = ""; handle(v);
     });
     say("bot", "Loading...");
-    Promise.all([loadScript("data/hotlines.js"), loadScript("data/guide-kb.js"), loadScript("js/guide-bot.js")]).then(function () {
+    Promise.all([loadScript("data/hotlines.js"), loadScript("data/clinics.js"), loadScript("data/guide-kb.js"), loadScript("js/guide-bot.js")]).then(function () {
       log.innerHTML = ""; bot = new window.KaduaBot(window.KADUA_KB);
       say("bot", bold(bot.kb.welcome.a)); setChips(bot.kb.welcome.next);
     }).catch(function () { log.innerHTML = ""; say("bot", 'The guide couldn\'t load. You can still <a href="' + ROOT + 'find-support.html">find support</a> or <a href="' + ROOT + 'immediate-help.html">get help now</a>.'); });

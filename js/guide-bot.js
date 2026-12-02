@@ -110,6 +110,24 @@
     this.idf = function (t) { return Math.log(1 + n / (1 + (df[t] || 0))); };
     this.vocab = Object.keys(df);
   }
+  // Location questions ("may specialist ba sa Bacoor?", "free clinic in Laguna"). A place name alone
+  // isn't enough: the message must also ask about care (STRONG), or be a short where/near question (WEAK).
+  var STRONG = / (clinic|clinics|klinik|klinika|specialist|espesyalista|psychiatrist|psychiatrists|psychologist|psychologists|psych|therapist|therapists|therapy|counselor|counsellor|counseling|counselling|doctor|doktor|duktor|consult|consultation|konsulta|checkup|check up|pacheck|magpacheck|magpatingin|patingin|hospital|ospital|health center|health office|mental health|libre|libreng|free|tulong|help|support|serbisyo|services?) /;
+  var WEAK = / (saan|where|near|nearby|malapit|meron|may|anywhere|around|located|location|lugar) /;
+  var SPECIALIST = / (specialist|espesyalista|psychiatrist|psychiatrists|psychologist|psychologists|psych|therapist|therapists|therapy|doctor|doktor|duktor) /;
+  Bot.prototype.findPlace = function (norm) {
+    var padded = " " + norm + " ", best = null, bestLen = 0, said = "";
+    (this.kb.places || []).forEach(function (pl) {
+      (pl.a || []).forEach(function (a) { if (a.length > bestLen && padded.indexOf(" " + a + " ") >= 0) { best = pl; bestLen = a.length; said = a; } });
+    });
+    this.said = said.replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); });
+    return best;
+  };
+  Bot.prototype.placeByName = function (n) {
+    var ps = this.kb.places || [];
+    for (var i = 0; i < ps.length; i++) if (ps[i].n === n) return ps[i];
+    return null;
+  };
   Bot.prototype.isCrisis = function (text) {
     var norm = normalize(text);
     for (var i = 0; i < this.crisis.length; i++) if (this.crisis[i].test(norm)) return true;
@@ -143,6 +161,10 @@
     var norm = normalize(text), lang = isFilipino(norm) ? "fil" : "en";
     if (!norm) return { type: "empty", lang: lang };
     if (this.isCrisis(text)) return { type: "crisis", lang: lang };
+    var place = this.findPlace(norm), pn = " " + tokens(norm).join(" ") + " ";
+    if (place && (STRONG.test(pn) || (WEAK.test(pn) && norm.split(" ").length <= 9) || norm.split(" ").length <= 2)) {
+      return { type: "place", lang: lang, place: place, said: this.said, specialist: SPECIALIST.test(pn) };
+    }
     var q = content(tokens(norm));
     if (!q.length) q = tokens(norm);
     var padded = " " + tokens(norm).join(" ") + " ", self = this;

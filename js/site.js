@@ -51,7 +51,11 @@
       citySel.length = 1; cities.sort().forEach(function (c) { var o = document.createElement("option"); o.textContent = c; citySel.appendChild(o); });
       citySel.value = cities.indexOf(keep) >= 0 ? keep : "";
     }
+    // The chat guide links here with ?province=&city= so the map opens on the place someone asked about.
+    var lp = new URLSearchParams(location.search);
+    if (provSel && lp.get("province")) { provSel.value = lp.get("province"); if (provSel.value !== lp.get("province")) provSel.value = ""; }
     fillCities(); if (provSel) provSel.addEventListener("change", fillCities);
+    if (lp.get("city")) { citySel.value = lp.get("city"); if (citySel.value !== lp.get("city")) citySel.value = ""; }
     var labels = { free: "Free for everyone", residents: "Free for residents", referral: "Free, by referral" };
     var dirUrl = function (q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
     function km(a, b) { var r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;

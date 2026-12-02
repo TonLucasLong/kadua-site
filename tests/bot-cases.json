@@ -252,7 +252,7 @@
   },
   {
    "text": "taga cebu ako may libre ba",
-   "expect": "outside-metro-manila"
+   "expect": "place"
   },
   {
    "text": "im from rizal",
@@ -452,7 +452,7 @@
   },
   {
    "text": "need a psychologist in pasig",
-   "expect": "find-professional"
+   "expect": "place"
   },
   {
    "text": "saan may libreng konsulta",
@@ -472,11 +472,11 @@
   },
   {
    "text": "taga quezon city ako libre ba",
-   "expect": "free-consult-qc"
+   "expect": "place"
   },
   {
    "text": "qc health center counseling",
-   "expect": "free-consult-qc"
+   "expect": "place"
   },
   {
    "text": "ncmh online consult",
@@ -496,11 +496,11 @@
   },
   {
    "text": "may free consult ba sa calamba",
-   "expect": "free-consult-provinces"
+   "expect": "place"
   },
   {
    "text": "free psychiatrist in cavite",
-   "expect": "free-consult-provinces"
+   "expect": "place"
   },
   {
    "text": "what do i need to bring to the health center",
@@ -1009,6 +1009,62 @@
   {
    "text": "walang magawa ngayon",
    "expect": "bored"
+  },
+  {
+   "text": "may specialist ba sa bacoor?",
+   "expect": "place"
+  },
+  {
+   "text": "may clinic ba sa laguna?",
+   "expect": "place"
+  },
+  {
+   "text": "free psychiatrist in cebu",
+   "expect": "place"
+  },
+  {
+   "text": "saan may libreng konsulta sa dasma",
+   "expect": "place"
+  },
+  {
+   "text": "taga calamba ako, saan pwede magpatingin",
+   "expect": "place"
+  },
+  {
+   "text": "psychologist in makati",
+   "expect": "place"
+  },
+  {
+   "text": "any free clinic in antipolo",
+   "expect": "place"
+  },
+  {
+   "text": "may psychiatrist ba sa davao",
+   "expect": "place"
+  },
+  {
+   "text": "where can i get help in imus",
+   "expect": "place"
+  },
+  {
+   "text": "libreng counseling sa malolos",
+   "expect": "place"
+  },
+  {
+   "text": "clinic near me",
+   "expect": "free-consult"
+  },
+  {
+   "text": "is kadua a clinic",
+   "expect": "what-kadua-isnt"
+  },
+  {
+   "text": "nalulungkot ako dito sa bacoor",
+   "expect": "sad"
+  },
+  {
+   "text": "i live in pasig and i feel sad",
+   "expect": "sad"
   }
  ],
  "feelings_cases": [
