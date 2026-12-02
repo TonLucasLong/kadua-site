@@ -25,11 +25,23 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203m"                                              # cache-busting version for css/js
+V = "20261203n"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 THEME_OLD = '<meta name="theme-color" content="#f3f6ff">'
 THEME_NEW = ('<meta name="theme-color" content="#f3f6ff" media="(prefers-color-scheme: light)">\n'
              '<meta name="theme-color" content="#0d1828" media="(prefers-color-scheme: dark)">')
+THEME_INIT = ('<script data-theme-init>(function(){var d=document.documentElement,k="kadua-theme",s=null;'
+              'try{s=localStorage.getItem(k)}catch(e){}var m=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;'
+              'function apply(){var t=s||(m&&m.matches?"dark":"light");d.setAttribute("data-theme",t);'
+              'var c=t==="dark"?"#0d1828":"#f3f6ff",ms=document.querySelectorAll(\'meta[name="theme-color"]\');'
+              'for(var i=0;i<ms.length;i++)ms[i].setAttribute("content",c)}'
+              'window.kaduaTheme=function(t){s=t;try{localStorage.setItem(k,t)}catch(e){}apply()};apply();'
+              'if(m&&m.addEventListener)m.addEventListener("change",function(){if(!s)apply()});'
+              'document.addEventListener("DOMContentLoaded",apply)})();</script>')
+VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+THEME_BTN = ('<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">'
+             '<svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+             '<svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>')
 E = html.escape
 
 NAV = [("find-support.html", "Find support"), ("free-consult.html", "Free consult"), ("self-care.html", "Self-care"),
@@ -49,11 +61,12 @@ def header(p, cur):
     sheet = "\n".join(f'      <li><a href="{p}{h}">{t}</a></li>' for h, t in SHEET)
     return f'''<header class="site-header">
   <div class="wrap nav">
-    <a class="wordmark" href="{p}index.html" aria-label="Kadua home"><picture><source srcset="{p}img/brand/kadua-logo-light-notag.svg" media="(prefers-color-scheme: dark)"><img src="{p}img/brand/kadua-logo-blue-notag.svg" alt="" width="752" height="398"></picture></a>
+    <a class="wordmark" href="{p}index.html" aria-label="Kadua home"><img class="logo-day" src="{p}img/brand/kadua-logo-blue-notag.svg" alt="" width="752" height="398"><img class="logo-night" src="{p}img/brand/kadua-logo-light-notag.svg" alt="" width="752" height="398"></a>
     <ul class="nav__links">
 {links}
     </ul>
     <div class="nav__right">
+      {THEME_BTN}
       <a class="btn btn--urgent" href="{p}immediate-help.html">{PHONE} Need help now</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nav-toggle__label">Menu</span></button>
     </div>
@@ -132,6 +145,7 @@ def page(path, title, desc, body_html, cur="", body_class="has-sticky", extra_he
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{THEME_INIT}
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
@@ -173,6 +187,8 @@ def rechrome():
         t = re.sub(r'<footer class="foot">.*?</footer>\s*<aside class="cta-sticky".*?</aside>', lambda m: footer(p), t, count=1, flags=re.S)
         t = re.sub(r'(site\.css|extras\.css|extras\.js|config\.js|site\.js|clinics\.js|qc-health-centers\.js|providers\.js|directory\.js|communities\.js|community\.js)\?v=\w+', lambda m: f"{m.group(1)}?v={V}", t)
         t = t.replace(THEME_OLD, THEME_NEW)
+        if "data-theme-init" not in t:
+            t = t.replace(VIEWPORT, VIEWPORT + "\n" + THEME_INIT, 1)
         if 'css/extras.css' not in t:
             t = re.sub(r'<link rel="manifest"[^\n]*\n<link rel="apple-touch-icon"[^\n]*\n<meta name="apple-mobile-web-app-title"[^\n]*\n', '', t)
             t = t.replace("</head>", head_extra(p) + "</head>", 1)
@@ -681,7 +697,7 @@ def app_files(kit, posts):
         "shortcuts": [{"name": "Need help now", "url": "./immediate-help.html", "icons": [{"src": "img/app/icon-192.png", "sizes": "192x192"}]},
                       {"name": "Free consult near me", "url": "./free-consult.html"}, {"name": "Self-care kit", "url": "./self-care.html"}]}
     (SITE / "manifest.webmanifest").write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
-    pages = sorted(x.relative_to(SITE).as_posix() for x in SITE.rglob("*.html") if ".git" not in x.parts and "content" not in x.parts and "worker" not in x.parts)
+    pages = sorted(x.relative_to(SITE).as_posix() for x in SITE.rglob("*.html") if not {".git", "content", "worker", "screenshots", "tests", "tools", "vendor", "node_modules"} & set(x.parts))
     assets = ["css/site.css?v=" + V, "css/tokens.css", "css/fonts.css", "css/extras.css?v=" + V,"fonts/Coda-800-latin.woff2",
               "js/config.js?v=" + V, "js/site.js?v=" + V, "js/motion.js", "js/extras.js?v=" + V, "js/guide-bot.js?v=" + V,
               "data/guide-kb.js?v=" + V, "data/hotlines.js?v=" + V, "data/catalog.js?v=" + V, "data/providers.js?v=" + V, "js/directory.js?v=" + V, "data/communities.js?v=" + V, "js/community.js?v=" + V,

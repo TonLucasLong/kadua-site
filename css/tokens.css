@@ -11,6 +11,7 @@
   --brand-lime:  #cef26d;
   --brand-sky:   #8dc2ff;
   --brand-paper: #f3f6ff;
+  --brand-blue-deep: #2f62a8; /* fill behind SMALL lime text, where #3770bf falls short of 4.5:1 */
 
   --color-paper:        var(--brand-paper);
   --color-paper-2:      #e8eefc;

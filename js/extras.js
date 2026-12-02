@@ -568,3 +568,26 @@
   t.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
   t.addEventListener("dragstart", function (e) { e.preventDefault(); });
 })();
+
+/* ---------------------------------------------------------------------------------------------
+   Light/dark toggle. The head script (data-theme-init) already picked the theme before paint;
+   this only wires the header button and keeps its label honest. */
+(function () {
+  var btns = document.querySelectorAll("[data-theme-toggle]");
+  if (!btns.length || !window.kaduaTheme) return;
+  function sync() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    btns.forEach(function (b) { b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode"); });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      window.kaduaTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      sync();
+    });
+  });
+  if (window.matchMedia) {
+    var m = matchMedia("(prefers-color-scheme: dark)");
+    if (m.addEventListener) m.addEventListener("change", function () { setTimeout(sync, 0); });
+  }
+  sync();
+})();

@@ -500,12 +500,13 @@ button.cat-card { font: inherit; text-align: left; border: 0; cursor: pointer; w
 @media (prefers-reduced-motion: reduce) { .gcard, .gcard:hover { transition: none; transform: none; } }
 
 /* ---------------------------------------------------------------------------------------------
-   Night mode. Follows the phone or computer setting (prefers-color-scheme), no toggle to find.
+   Night mode. Starts from the phone or computer setting; the header sun/moon button overrides it
+   and the choice is remembered (js/theme-init in each page head sets html[data-theme]).
    Rule: brand blue stays a FILL (buttons, bands, footer) and stops being a TEXT colour on dark;
    text that was brand blue becomes the light "--night-head" blue. The lime crisis button is
    untouched, so on a dark page it is the brightest thing on screen. Print stays light. */
-@media screen and (prefers-color-scheme: dark) {
-  :root {
+@media screen {
+  html[data-theme="dark"] {
     color-scheme: dark;
     --night-head:         #a9cdff;
     --color-paper:        #0d1828;
@@ -526,41 +527,66 @@ button.cat-card { font: inherit; text-align: left; border: 0; cursor: pointer; w
     --shadow-sticky:      0 -10px 30px -22px rgba(0, 0, 0, .8);
   }
   /* Blue buttons: the light link blue is too pale behind lime, so hover goes a step darker instead */
-  .btn:hover { background: #2f62a8; border-color: #2f62a8; }
-  .btn--urgent:hover { background: var(--color-urgent-hover); border-color: var(--color-urgent-ink); }
-  .steps li::before { color: var(--night-head); }
-  .form-safety, .form-safety a, .kchat__urgent, .pill--urgent, .door--urgent .door__cta, .page-hero--urgent h1 { color: var(--brand-lime); }
-  .hl, .book__day { color: var(--color-ink); }
-  .book__day[aria-pressed="true"] { color: var(--brand-lime); }
-  .msg__crisis { border-color: var(--brand-lime); }
-  .hotline { --color-ink: #e4ecfb; --color-ink-2: #b7c8e6; --color-accent-ink: #a9cdff; --color-focus: var(--brand-lime); }
-  .section--tint { --color-ink: #d3def3; }
+  html[data-theme="dark"] .btn:hover { background: #2f62a8; border-color: #2f62a8; }
+  html[data-theme="dark"] .btn--urgent:hover { background: var(--color-urgent-hover); border-color: var(--color-urgent-ink); }
+  html[data-theme="dark"] .steps li::before { color: var(--night-head); }
+  html[data-theme="dark"] .form-safety, html[data-theme="dark"] .form-safety a, html[data-theme="dark"] .kchat__urgent, html[data-theme="dark"] .pill--urgent, html[data-theme="dark"] .door--urgent .door__cta, html[data-theme="dark"] .page-hero--urgent h1 { color: var(--brand-lime); }
+  html[data-theme="dark"] .hl, html[data-theme="dark"] .book__day { color: var(--color-ink); }
+  html[data-theme="dark"] .book__day[aria-pressed="true"] { color: var(--brand-lime); }
+  html[data-theme="dark"] .msg__crisis { border-color: var(--brand-lime); }
+  html[data-theme="dark"] .hotline { --color-ink: #e4ecfb; --color-ink-2: #b7c8e6; --color-accent-ink: #a9cdff; --color-focus: var(--brand-lime); }
+  html[data-theme="dark"] .section--tint { --color-ink: #d3def3; }
 
   /* Brand blue used as text */
-  .article--rich h2, .article--rich h3, .art-hero h1, .pullquote, .toc__t, .toc a::before, .toc a:hover,
-  .steplist > li > strong:first-child, .trybox ol > li > strong:first-child, .fact span, details.refs summary::after,
-  .refs__t, .nextrow a .ico, .book__step, .cover--paper { color: var(--night-head) !important; }
+  html[data-theme="dark"] .article--rich h2, html[data-theme="dark"] .article--rich h3, html[data-theme="dark"] .art-hero h1, html[data-theme="dark"] .pullquote, html[data-theme="dark"] .toc__t, html[data-theme="dark"] .toc a::before, html[data-theme="dark"] .toc a:hover, html[data-theme="dark"] .steplist > li > strong:first-child, html[data-theme="dark"] .trybox ol > li > strong:first-child, html[data-theme="dark"] .fact span, html[data-theme="dark"] details.refs summary::after, html[data-theme="dark"] .refs__t, html[data-theme="dark"] .nextrow a .ico, html[data-theme="dark"] .book__step, html[data-theme="dark"] .cover--paper { color: var(--night-head) !important; }
   /* Dark-navy reading inks used on light panels */
-  .article--rich { --read-ink: #d6e1f5; }
-  .article--rich strong, .article--rich .opener { color: #eef3fd; }
-  .article--rich a:not(.btn):not(.tel) { color: var(--night-head); }
-  .art-hero .lede, .pro__main, .book { color: #c9d7ef; }
-  .myth > .tag, .evidence .tag, .research .tag { background: var(--color-paper-3); color: #c9d7ef; }
-  .pro-tags li, .billing button { color: #c9d7ef; }
-  .billing button span, .meetup small, .pro-tags--rules li { color: var(--night-head); }
-  .meetup[aria-pressed="true"] small { color: #1f4f8f; }
-  .billing button[aria-pressed="true"] { color: var(--brand-paper); }
-  .billing button[aria-pressed="true"] span { color: var(--brand-lime); }
-  .giftcode b { color: var(--night-head); }
-  .evidence { background: rgba(255, 255, 255, .03); border-color: var(--color-rule); }
-  .film__frame, .film__frame video { background: var(--color-paper-2); }
-  .demo-banner::before { background: var(--brand-lime); color: #1f4f8f; }
-  .readbar span { background: var(--night-head); }
+  html[data-theme="dark"] .article--rich { --read-ink: #d6e1f5; }
+  html[data-theme="dark"] .article--rich strong, html[data-theme="dark"] .article--rich .opener { color: #eef3fd; }
+  html[data-theme="dark"] .article--rich a:not(.btn):not(.tel) { color: var(--night-head); }
+  html[data-theme="dark"] .art-hero .lede, html[data-theme="dark"] .pro__main, html[data-theme="dark"] .book { color: #c9d7ef; }
+  html[data-theme="dark"] .myth > .tag, html[data-theme="dark"] .evidence .tag, html[data-theme="dark"] .research .tag { background: var(--color-paper-3); color: #c9d7ef; }
+  html[data-theme="dark"] .pro-tags li, html[data-theme="dark"] .billing button { color: #c9d7ef; }
+  html[data-theme="dark"] .billing button span, html[data-theme="dark"] .meetup small, html[data-theme="dark"] .pro-tags--rules li { color: var(--night-head); }
+  html[data-theme="dark"] .meetup[aria-pressed="true"] small { color: #1f4f8f; }
+  html[data-theme="dark"] .billing button[aria-pressed="true"] { color: var(--brand-paper); }
+  html[data-theme="dark"] .billing button[aria-pressed="true"] span { color: var(--brand-lime); }
+  html[data-theme="dark"] .giftcode b { color: var(--night-head); }
+  html[data-theme="dark"] .evidence { background: rgba(255, 255, 255, .03); border-color: var(--color-rule); }
+  html[data-theme="dark"] .film__frame, html[data-theme="dark"] .film__frame video { background: var(--color-paper-2); }
+  html[data-theme="dark"] .demo-banner::before { background: var(--brand-lime); color: #1f4f8f; }
+  html[data-theme="dark"] .readbar span { background: var(--night-head); }
 
   /* Map popups (Leaflet draws them white by default) */
-  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--color-surface); color: var(--color-ink); }
-  .kpin > span { border-color: var(--color-paper); }
+  html[data-theme="dark"] .leaflet-popup-content-wrapper, html[data-theme="dark"] .leaflet-popup-tip { background: var(--color-surface); color: var(--color-ink); }
+  html[data-theme="dark"] .kpin > span { border-color: var(--color-paper); }
 
   /* Photos: take the glare off at night without changing them */
-  img:not([src$=".svg"]) { filter: brightness(.92); }
+  html[data-theme="dark"] img:not([src$=".svg"]) { filter: brightness(.92); }
+
+  /* Contrast pass 2026-12-03: found by measuring every text element on every page in dark mode */
+  html[data-theme="dark"] .needrow a { color: var(--color-ink); }
+  html[data-theme="dark"] .leaflet-container .leaflet-control-attribution { background: rgba(13, 24, 40, .85); color: var(--color-ink-2); }
+  html[data-theme="dark"] .leaflet-container .leaflet-control-attribution a { color: var(--night-head); }
+  html[data-theme="dark"] .btn--sm:not(.btn--ghost):not(.btn--urgent):hover { background: #2a5a9c; border-color: #2a5a9c; }
 }
+
+/* ---------------------------------------------------------------------------------------------
+   Light/dark toggle in the header. Shows a moon in light mode (tap for dark) and a sun in dark. */
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--color-ink); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); cursor: pointer; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .ico-sun, html[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .ico-sun { display: block; }
+.theme-toggle:hover { background: var(--color-accent-soft); }
+.wordmark .logo-night, html[data-theme="dark"] .wordmark .logo-day { display: none; }
+html[data-theme="dark"] .wordmark .logo-night { display: block; }
+@media print { .theme-toggle { display: none; } .wordmark .logo-day { display: block !important; } .wordmark .logo-night { display: none !important; } }
+
+/* ---------------------------------------------------------------------------------------------
+   Contrast pass 2026-12-03 (both modes). Lime on brand blue is 3.9:1, which passes only at large
+   bold sizes. Small lime-on-blue text sits on the deeper working blue instead (5.1:1). */
+.btn--sm:not(.btn--ghost):not(.btn--urgent) { background: var(--brand-blue-deep); border-color: var(--brand-blue-deep); }
+.btn--sm:not(.btn--ghost):not(.btn--urgent):hover { background: #2a5a9c; border-color: #2a5a9c; }
+.tagbar button[aria-pressed="true"], .book__topics .chip[aria-pressed="true"], .group-chips .chip[aria-pressed="true"],
+.amounts__row .chip[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--brand-blue-deep); border-color: var(--brand-blue-deep); }
+.film__play, .helpband { background: var(--brand-blue-deep); }
+.demo-banner { color: var(--color-ink-2); }
