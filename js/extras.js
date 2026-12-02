@@ -274,7 +274,7 @@
     (ids || []).forEach(function (id) {
       var it = bot && bot.byId[id]; if (!it) return;
       var b = el('<button type="button" class="chip">' + esc(it.chip || it.q[0]) + "</button>");
-      b.addEventListener("click", function () { say("me", esc(it.chip || it.q[0])); answerIntent(it, "en"); });
+      b.addEventListener("click", function () { say("me", esc(it.chip || it.q[0])); chips.innerHTML = ""; typeThen(lenOf(it, lastLang), function () { answerIntent(it, lastLang); }); });
       chips.appendChild(b);
     });
   }
@@ -295,7 +295,7 @@
     say("bot", t, crisisCard());
     chips.innerHTML = "";
     var b = el('<button type="button" class="chip">I\'m safe. I have another question.</button>');
-    b.addEventListener("click", function () { say("me", "I'm safe. I have another question."); say("bot", "Okay. Ask me anything about Kadua, finding help, or the self-care guides."); setChips(bot.kb.welcome.next); });
+    b.addEventListener("click", function () { say("me", "I'm safe. I have another question."); chips.innerHTML = ""; typeThen(80, function () { say("bot", "Okay. Ask me anything about Kadua, finding help, or the self-care guides."); setChips(bot.kb.welcome.next); }); });
     chips.appendChild(b);
   }
   function reportInChat() {
@@ -319,15 +319,35 @@
     say("bot", bold(a), extra);
     setChips(it.next && it.next.length ? it.next : bot.kb.welcome.next);
   }
+  // A short typing pause so replies read like a conversation, not a flash. The header still says
+  // plainly that this is an automated helper. Crisis replies never wait: they show at once.
+  var lastLang = "en", gen = 0, queue = Promise.resolve(), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function lenOf(it, lang) { var a = (lang === "fil" && it.a_fil) ? it.a_fil : it.a; return (a || "").length; }
+  function typeThen(chars, fn) {
+    var ms = Math.max(600, Math.min(1500, 400 + chars * 5));
+    var g = gen;
+    queue = queue.then(function () {
+      if (g !== gen) return;
+      return new Promise(function (res) {
+        var dots = el('<div class="msg msg--bot msg--typing" role="status" aria-label="Kadua Guide is typing"><div class="msg__b"><span></span><span></span><span></span></div></div>');
+        log.appendChild(dots); scrollLog();
+        setTimeout(function () { dots.remove(); if (g === gen) fn(); res(); }, reduce ? Math.min(ms, 500) : ms);
+      });
+    });
+  }
   function handle(text) {
     say("me", esc(text));
     var r = bot.reply(text);
-    if (r.type === "crisis") return crisis(r.lang);
-    if (r.type === "intent") return answerIntent(r.intent, r.lang);
-    if (r.type === "feelings") { var fe = bot.kb.feelings; say("bot", bold(r.lang === "fil" && fe.a_fil ? fe.a_fil : fe.a)); setChips(fe.next); return; }
+    if (r.lang) lastLang = r.lang;
+    if (r.type === "crisis") { gen++; queue = Promise.resolve(); log.querySelectorAll(".msg--typing").forEach(function (d) { d.remove(); }); return crisis(r.lang); }
+    chips.innerHTML = "";
+    if (r.type === "intent") return typeThen(lenOf(r.intent, r.lang), function () { answerIntent(r.intent, r.lang); });
+    if (r.type === "feelings") { var fe = bot.kb.feelings; return typeThen(lenOf(fe, r.lang), function () { say("bot", bold(r.lang === "fil" && fe.a_fil ? fe.a_fil : fe.a)); setChips(fe.next); }); }
     var fb = bot.kb.fallback;
-    say("bot", bold(r.lang === "fil" && fb.a_fil ? fb.a_fil : fb.a));
-    setChips((r.alts && r.alts.length ? r.alts : []).concat(fb.next || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4));
+    typeThen(lenOf(fb, r.lang), function () {
+      say("bot", bold(r.lang === "fil" && fb.a_fil ? fb.a_fil : fb.a));
+      setChips((r.alts && r.alts.length ? r.alts : []).concat(fb.next || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4));
+    });
   }
   function build() {
     panel = el('<div class="kchat" id="kchat" role="dialog" aria-modal="false" aria-labelledby="kchat-t">' +

@@ -969,6 +969,46 @@
   {
    "text": "lonely ako ngayon",
    "expect": "loneliness"
+  },
+  {
+   "text": "pahingi naman ng advice",
+   "expect": "need-advice"
+  },
+  {
+   "text": "can u advise me",
+   "expect": "need-advice"
+  },
+  {
+   "text": "i need someone to listen",
+   "expect": "want-to-talk"
+  },
+  {
+   "text": "pwede ba ako mag vent dito",
+   "expect": "want-to-talk"
+  },
+  {
+   "text": "hindi ko alam ano gagawin ko",
+   "expect": "dont-know-what-to-do"
+  },
+  {
+   "text": "hello anyone here",
+   "expect": "are-you-there"
+  },
+  {
+   "text": "pwede po magtanong",
+   "expect": "have-a-question"
+  },
+  {
+   "text": "tulungan nyo ako",
+   "expect": "help-me"
+  },
+  {
+   "text": "sige po salamat",
+   "expect": "thanks"
+  },
+  {
+   "text": "walang magawa ngayon",
+   "expect": "bored"
   }
  ],
  "feelings_cases": [
