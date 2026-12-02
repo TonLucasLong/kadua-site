@@ -459,3 +459,19 @@ button.cat-card { font: inherit; text-align: left; border: 0; cursor: pointer; w
 .redeem__form label { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); font-weight: 700; }
 .redeem__form input { font: inherit; font-weight: 400; text-transform: uppercase; padding: .55rem .75rem; min-height: 46px; border: 1.5px solid var(--color-rule); border-radius: var(--radius-sm); }
 .redeem__form .btn { justify-self: start; }
+
+/* Home: launch film */
+.film__wrap { display: grid; gap: var(--space-xl); align-items: center; }
+@media (min-width: 60rem) { .film__wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); } }
+.film__text h2 { margin-top: 0; }
+.film__frame { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card-hover); background: var(--brand-paper); line-height: 0; }
+.film__frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--brand-paper); }
+.film__words { margin-top: var(--space-md); }
+.film__words summary { cursor: pointer; font-weight: 700; color: var(--color-accent-ink); }
+.film__words ol { margin: var(--space-sm) 0 0; padding-left: 1.3rem; display: grid; gap: var(--space-xs); font-size: var(--text-sm); line-height: 1.55; }
+.film__frame { position: relative; }
+.film__play { position: absolute; left: var(--space-lg); bottom: var(--space-lg); display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.4rem .85rem 1.1rem; border: 0; border-radius: var(--radius-pill); background: var(--brand-blue); color: var(--brand-lime); font: inherit; font-weight: 700; font-size: 1.1rem; line-height: 1; cursor: pointer; box-shadow: 0 14px 34px -12px rgba(31, 79, 143, .6); transition: transform var(--dur-short) var(--ease-out); }
+.film__play svg { width: 1.6rem; height: 1.6rem; }
+.film__play[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .film__play:hover { transform: scale(1.05); } }
+@media (max-width: 40rem) { .film__play { bottom: .6rem; left: .6rem; font-size: .9rem; padding: .5rem .9rem .5rem .7rem; } .film__play svg { width: 1.2rem; height: 1.2rem; } }

@@ -510,3 +510,12 @@
     note.textContent = v === "year" ? "One payment for 12 months. Free help stays free." : "Cancel any time. Free help stays free.";
   });
 })();
+// Home film: a big play button over the poster; the browser's own controls appear once it plays.
+// Without JavaScript the video keeps its normal controls.
+(function () {
+  var box = document.querySelector(".film__frame"); if (!box) return;
+  var v = box.querySelector("video"), b = box.querySelector(".film__play"); if (!v || !b) return;
+  v.controls = false; b.hidden = false;
+  b.addEventListener("click", function () { v.controls = true; b.hidden = true; v.play(); v.focus(); });
+  v.addEventListener("play", function () { b.hidden = true; v.controls = true; });
+})();

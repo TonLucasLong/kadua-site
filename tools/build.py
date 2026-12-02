@@ -25,7 +25,7 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203j"                                              # cache-busting version for css/js
+V = "20261203l"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 E = html.escape
 
@@ -695,6 +695,8 @@ self.addEventListener("activate", e => {{
 self.addEventListener("fetch", e => {{
   const r = e.request;
   if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+  // Video streams in pieces (range requests): let the browser fetch it directly, never cache it.
+  if (r.headers.has("range") || new URL(r.url).pathname.indexOf("/video/") >= 0) return;
   if (r.mode === "navigate") {{
     e.respondWith(fetch(r).then(res => {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); return res; }})
       .catch(() => caches.match(r, {{ ignoreSearch: true }}).then(m => m || caches.match("offline.html"))));
