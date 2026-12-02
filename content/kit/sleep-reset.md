@@ -21,7 +21,9 @@ updated: 2026-12-03
 
 Bad sleep makes everything heavier. Worry gets louder, patience gets shorter, and the 7 AM class feels like a punishment.
 
-The approach with the strongest evidence for long-term sleep trouble is CBT for insomnia (CBT-I). A 2015 meta-analysis found it helped people fall asleep faster and stay asleep (Trauer et al., 2015), and the American Academy of Sleep Medicine strongly recommends it for adults with chronic insomnia (Edinger et al., 2021). Two of its parts are things you can start on your own: **a fixed wake time** and **stimulus control,** which means teaching your brain that bed is for sleeping.
+The approach with the strongest evidence for long-term sleep trouble is CBT for insomnia (CBT-I). A 2015 meta-analysis found it helped people fall asleep faster and stay asleep (Trauer et al., 2015), and the American Academy of Sleep Medicine strongly recommends it for adults with chronic insomnia (Edinger et al., 2021).
+
+Two of its parts are things you can start on your own: **a fixed wake time** and **stimulus control,** which means teaching your brain that bed is for sleeping.
 
 One honest warning. The same guideline says general "sleep hygiene" tips (no coffee, dark room, and so on) don't work well as a treatment by themselves (Edinger et al., 2021; Irish et al., 2015). So this week leans on the two stronger parts and uses the tips as support.
 

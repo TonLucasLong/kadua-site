@@ -23,7 +23,9 @@ When you're in a very dark moment, it's hard to think clearly. Names, numbers, a
 
 This page is modelled on the Safety Planning Intervention by Barbara Stanley and Gregory Brown, a short structured plan that clinicians fill in together with people at risk of suicide (Stanley & Brown, 2012). It goes step by step: from things you can do alone, to people, to professionals.
 
-**What the evidence says.** In a large study at nine hospital emergency departments, people who got a safety plan plus follow-up phone calls had about half the suicidal behaviour over six months, compared with usual care, and were more likely to attend mental health appointments (Stanley et al., 2018). That study wasn't randomized, so it can't prove the plan caused the difference. A meta-analysis of six studies found safety planning was linked to less suicidal behaviour, though it didn't clearly reduce suicidal thoughts themselves (Nuij et al., 2021). In those studies the plan was made with a trained professional. That's why we say: **fill this in, then go over it with a professional or someone you trust.**
+**What the evidence says.** In a large study at nine hospital emergency departments, people who got a safety plan plus follow-up phone calls had about half the suicidal behaviour over six months, compared with usual care, and were more likely to attend mental health appointments (Stanley et al., 2018). That study wasn't randomized, so it can't prove the plan caused the difference.
+
+A meta-analysis of six studies found safety planning was linked to less suicidal behaviour, though it didn't clearly reduce suicidal thoughts themselves (Nuij et al., 2021). In those studies the plan was made with a trained professional. That's why we say: **fill this in, then go over it with a professional or someone you trust.**
 
 ## How to fill it in (20 to 30 minutes)
 

@@ -21,7 +21,9 @@ Those fears make sense. And still, family is where a lot of Filipinos end up goi
 
 ## Why family matters here
 
-A 2020 review of 15 studies on Filipino help-seeking found that Filipinos generally prefer to get help from close family and friends before professionals ([Martinez et al., 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7578164/)). The same review found that support from people around you was one of the things that made it more likely someone would eventually see a professional. An earlier review by Antover Tuliao also noted that collectivist values pull Filipinos toward family and informal help ([Tuliao, 2014](https://digitalcommons.unl.edu/psychfacpub/792/)).
+A 2020 review of 15 studies on Filipino help-seeking found that Filipinos generally prefer to get help from close family and friends before professionals ([Martinez et al., 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7578164/)).
+
+The same review found that support from people around you was one of the things that made it more likely someone would eventually see a professional. An earlier review by Antover Tuliao also noted that collectivist values pull Filipinos toward family and informal help ([Tuliao, 2014](https://digitalcommons.unl.edu/psychfacpub/792/)).
 
 So your family can be the wall, or the door. Often they're a bit of both. These reviews describe patterns across groups, though. They can't predict how your own family will react. You know them better than any study does.
 

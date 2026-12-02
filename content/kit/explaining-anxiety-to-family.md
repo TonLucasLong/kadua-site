@@ -21,7 +21,9 @@ updated: 2026-12-03
 
 You can explain a fever. You can explain a sprained ankle. But "I've been anxious almost every day for months" gets you a look, a sigh, or "Ano na naman 'yan?"
 
-You're not imagining that it's hard. A review of 144 studies found that stigma is a real barrier to getting help, and worry about telling other people was the most common way it showed up (Clement et al., 2015). A review focused on Filipinos, both here and abroad, found stigma was the main barrier, with cost and access close behind (Martinez et al., 2020). A literature review on Filipino help-seeking points to shame (hiya), stigma, and close-knit family values as reasons many of us avoid professionals (Tuliao, 2014).
+You're not imagining that it's hard. A review of 144 studies found that stigma is a real barrier to getting help, and worry about telling other people was the most common way it showed up (Clement et al., 2015).
+
+A review focused on Filipinos, both here and abroad, found stigma was the main barrier, with cost and access close behind (Martinez et al., 2020). A literature review on Filipino help-seeking points to shame (hiya), stigma, and close-knit family values as reasons many of us avoid professionals (Tuliao, 2014).
 
 That same Filipino review found something hopeful too. Filipinos generally turn to close family and friends first, and having social support was one of the things that most often helped people get to professional care (Martinez et al., 2020). A review of young people's help-seeking found some evidence pointing the same way: support from others can make it easier to reach out (Gulliver et al., 2010).
 
@@ -29,7 +31,9 @@ So your family can be the wall, or the door. This guide is about giving the door
 
 ## Step 1: Decide whether, who, and how much (15 minutes)
 
-You don't owe everyone the full story. Researcher Patrick Corrigan describes disclosure as a range: from avoiding people altogether, to keeping it secret, to **selective disclosure** (telling a chosen few), all the way to telling everyone (Corrigan & Rao, 2012). There's no single right level. His point is that it's your decision, and it helps to weigh the benefits and the costs first. In a small trial of a program built on this idea, people who worked through that decision felt less stress about stigma and saw more benefits in telling (Rüsch et al., 2014).
+You don't owe everyone the full story. Researcher Patrick Corrigan describes disclosure as a range: from avoiding people altogether, to keeping it secret, to **selective disclosure** (telling a chosen few), all the way to telling everyone (Corrigan & Rao, 2012). There's no single right level.
+
+His point is that it's your decision, and it helps to weigh the benefits and the costs first. In a small trial of a program built on this idea, people who worked through that decision felt less stress about stigma and saw more benefits in telling (Rüsch et al., 2014).
 
 **Worksheet: weigh it up.**
 

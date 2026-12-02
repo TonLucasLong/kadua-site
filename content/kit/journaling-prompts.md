@@ -28,7 +28,9 @@ updated: 2026-12-03
 
 ## What the research says
 
-**Writing about hard feelings.** In the original studies, people wrote about a hard experience for 15 to 20 minutes, four days in a row (Pennebaker & Smyth, 2016). A meta-analysis of 146 randomized studies found a real but small benefit on average (Frattaroli, 2006): it helps some people noticeably and others barely. Feeling a bit sad right after writing is normal and usually passes within a couple of hours (Pennebaker & Smyth, 2016).
+**Writing about hard feelings.** In the original studies, people wrote about a hard experience for 15 to 20 minutes, four days in a row (Pennebaker & Smyth, 2016).
+
+A meta-analysis of 146 randomized studies found a real but small benefit on average (Frattaroli, 2006): it helps some people noticeably and others barely. Feeling a bit sad right after writing is normal and usually passes within a couple of hours (Pennebaker & Smyth, 2016).
 
 **Writing about good things.** Gratitude exercises show small effects on wellbeing (Davis et al., 2016) and on anxiety and low mood (Cregg & Cheavens, 2021). Modest, not magic.
 

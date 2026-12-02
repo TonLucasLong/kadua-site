@@ -25,7 +25,9 @@ Most of us grew up with hiya as a rule for living. Don't embarrass the family. D
 
 ## What the research says
 
-A 2020 systematic review pulled together 15 studies, from seven countries, on how Filipinos look for mental health help ([Martinez et al., 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7578164/)). The pattern was clear. Filipinos at home and abroad tend to be reluctant to see professionals, even when distress is high, and prefer to turn to close family and friends. The barriers the authors found included self-stigma and social stigma, worry about "loss of face," a sense of shame, and pressure to fit norms that treat mental illness as unacceptable. For people living in the Philippines, cost and hard-to-reach services added to it. Many used professional care only as a last resort, once problems had become severe.
+A 2020 systematic review pulled together 15 studies, from seven countries, on how Filipinos look for mental health help ([Martinez et al., 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7578164/)). The pattern was clear. Filipinos at home and abroad tend to be reluctant to see professionals, even when distress is high, and prefer to turn to close family and friends.
+
+The barriers the authors found included self-stigma and social stigma, worry about "loss of face," a sense of shame, and pressure to fit norms that treat mental illness as unacceptable. For people living in the Philippines, cost and hard-to-reach services added to it. Many used professional care only as a last resort, once problems had become severe.
 
 An earlier review by psychologist Antover Tuliao painted a similar picture: services that are hard to reach and expensive, plus shame, stigma, and collectivist values that steer people toward family, folk healers, and informal help instead ([Tuliao, 2014](https://digitalcommons.unl.edu/psychfacpub/792/)).
 
@@ -35,7 +37,9 @@ The same 2020 review found what helps people take the step: recognizing that the
 
 ## You're far from the only one
 
-In October 2020, the manager of the DOH's National Mental Health Program said at least 3.6 million Filipinos had mental, neurological, or substance use conditions, based on a national prevalence study ([Crisostomo, 2020](https://www.philstar.com/headlines/2020/10/14/2049401/36-million-pinoys-suffer-mental-disorders-doh-survey)). That figure is several years old and probably low, since many people never get counted. Worldwide, WHO says nearly 1 in 7 people live with a mental disorder ([WHO, 2026](https://www.who.int/news-room/fact-sheets/detail/mental-disorders)). Someone in your class, your office, and likely your family group chat.
+In October 2020, the manager of the DOH's National Mental Health Program said at least 3.6 million Filipinos had mental, neurological, or substance use conditions, based on a national prevalence study ([Crisostomo, 2020](https://www.philstar.com/headlines/2020/10/14/2049401/36-million-pinoys-suffer-mental-disorders-doh-survey)).
+
+That figure is several years old and probably low, since many people never get counted. Worldwide, WHO says nearly 1 in 7 people live with a mental disorder ([WHO, 2026](https://www.who.int/news-room/fact-sheets/detail/mental-disorders)). Someone in your class, your office, and likely your family group chat.
 
 ## Answering the old lines
 

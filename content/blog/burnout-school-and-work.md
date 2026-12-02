@@ -33,7 +33,9 @@ WHO is strict about one thing: the term refers to work, and it shouldn't be stre
 
 ## So can students burn out?
 
-Under WHO's definition, technically no, since it's about jobs. But researchers have studied the same pattern in students for years. A 2002 study of more than 1,600 university students in Spain, Portugal, and the Netherlands adapted a standard burnout measure for school and found the same three parts: exhaustion from study demands, a cynical, detached attitude toward studying, and feeling less capable as a student ([Schaufeli et al., 2002](https://doi.org/10.1177/0022022102033005003)). Studying is work, after all. Thesis season, back-to-back exams, a part-time job on the side, and a two-hour commute each way will do it.
+Under WHO's definition, technically no, since it's about jobs. But researchers have studied the same pattern in students for years. A 2002 study of more than 1,600 university students in Spain, Portugal, and the Netherlands adapted a standard burnout measure for school and found the same three parts: exhaustion from study demands, a cynical, detached attitude toward studying, and feeling less capable as a student ([Schaufeli et al., 2002](https://doi.org/10.1177/0022022102033005003)).
+
+Studying is work, after all. Thesis season, back-to-back exams, a part-time job on the side, and a two-hour commute each way will do it.
 
 That study is old and wasn't done in the Philippines, so treat it as a sign that student burnout is real, not as a measure of how common it is here.
 

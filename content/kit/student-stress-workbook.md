@@ -74,7 +74,9 @@ Put them in your phone calendar right now, with a day and time for each. A task 
 
 ## Part 2: Solve one problem at a time (20 minutes)
 
-Some stress comes from problems you can actually act on: a groupmate who never does their part, not having a laptop, a schedule clash between your shift and an exam. These steps come from the WHO's Problem Management Plus program, a short skills course that trained non-specialists have used to help adults under heavy stress (Dawson et al., 2015; World Health Organization [WHO], 2018). In trials in Pakistan and Kenya, the full program reduced anxiety and depression (Rahman et al., 2016; Bryant et al., 2017). Problem-solving training on its own also has good evidence for low mood (Bell & D'Zurilla, 2009).
+Some stress comes from problems you can actually act on: a groupmate who never does their part, not having a laptop, a schedule clash between your shift and an exam. These steps come from the WHO's Problem Management Plus program, a short skills course that trained non-specialists have used to help adults under heavy stress (Dawson et al., 2015; World Health Organization [WHO], 2018).
+
+In trials in Pakistan and Kenya, the full program reduced anxiety and depression (Rahman et al., 2016; Bryant et al., 2017). Problem-solving training on its own also has good evidence for low mood (Bell & D'Zurilla, 2009).
 
 **Step 1: List your problems and sort them.** Can I do something about it?
 
@@ -224,7 +226,9 @@ You don't have to share private details. "A personal matter" or "a health concer
 
 ## Part 7: Where students can get free support (10 minutes)
 
-**Your school's guidance office.** It's free for enrolled students. Under the Mental Health Act, schools, colleges, and universities must have policies and programs to support students' mental health, including referral to treatment, and must have mental health professionals available (Republic Act No. 11036, 2018, Sec. 24). For senior high, the Basic Education Mental Health and Well-Being Promotion Act, signed in December 2024, sets up school Care Centers and more school counselor positions in public and private basic education (Republic Act No. 12080, 2024). How fully this is in place varies by school, so ask.
+**Your school's guidance office.** It's free for enrolled students. Under the Mental Health Act, schools, colleges, and universities must have policies and programs to support students' mental health, including referral to treatment, and must have mental health professionals available (Republic Act No. 11036, 2018, Sec. 24).
+
+For senior high, the Basic Education Mental Health and Well-Being Promotion Act, signed in December 2024, sets up school Care Centers and more school counselor positions in public and private basic education (Republic Act No. 12080, 2024). How fully this is in place varies by school, so ask.
 
 **Some universities** run psychology clinics where supervised trainees offer free or low-cost sessions. Ask your guidance office or psychology department.
 

@@ -52,7 +52,9 @@ Most sleep advice assumes you sleep at night. Here's what we'd suggest for BPO a
 
 ## When to talk to a professional
 
-The sleep experts' statement says that if you're worried you sleep too little or too much, check with a health provider. Take that seriously if poor sleep has lasted weeks despite your efforts, if you're sleeping far more than usual and still exhausted, or if bad nights come with low mood or constant worry. Students can start at the campus clinic or guidance office. Our guide on [who to talk to](../guides/choosing-a-professional.html) can help you pick.
+The sleep experts' statement says that if you're worried you sleep too little or too much, check with a health provider. Take that seriously if poor sleep has lasted weeks despite your efforts, if you're sleeping far more than usual and still exhausted, or if bad nights come with low mood or constant worry.
+
+Students can start at the campus clinic or guidance office. Our guide on [who to talk to](../guides/choosing-a-professional.html) can help you pick.
 
 ## If this feels heavier than a blog post
 

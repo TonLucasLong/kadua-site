@@ -176,6 +176,10 @@ def enhance(h, toc=True, label="In this post"):
                        f'<div class="myth__fact"><span class="tag tag--fact">The facts</span>{body}</div></section>')
             toc_items.append((sid, f"Myth {mm.group(1)}: {q}"))
             continue
+        if re.search(r"research says|what the research|why this approach|why this is hard|why family matters|why start here|why write it now|why these two|why it works", t):
+            out.append(f'<section class="research" id="{sid}"><span class="tag">Backed by research</span><h2>{title}</h2>{body}</section>')
+            toc_items.append((sid, text_of(title)))
+            continue
         if "<ol" in body and re.search(r"today|tonight|this week|try|first step|what to do|steps|pick one|before your|recovery|how to have|small moves", t):
             out.append(f'<section class="trybox" id="{sid}"><span class="tag">Try this</span><h2>{title}</h2>{body}</section>')
         else:

@@ -321,3 +321,14 @@ details.refs li { font-size: var(--text-sm) !important; line-height: 1.5 !import
 .helpband ul.ticks { background: rgba(255, 255, 255, .1); box-shadow: none; }
 .leadins--sec { margin-block: var(--space-2xl); scroll-margin-top: 6rem; }
 .leadins--sec .leadin h3 { font-size: 1.2rem; }
+
+/* "Why it works / what the research says": its own tinted box so research reads as a separate layer. */
+.article--rich .research { margin-block: var(--space-2xl); scroll-margin-top: 6rem; background: var(--color-surface); border-radius: var(--radius); padding: var(--space-xl) var(--space-lg); box-shadow: var(--shadow-card); border-left: 6px solid var(--brand-sky); }
+.research .tag { background: var(--color-paper-2); color: #23497f; }
+.research h2::before { display: none; }
+.research p:last-child { margin-bottom: 0; }
+@media (max-width: 40rem) { .article--rich .research { padding: var(--space-lg) var(--space-md); } }
+
+/* Footer base row: the credits link has tap padding, which pushed its line down. Align by text baseline. */
+.foot__base { align-items: baseline; }
+.foot__base a { padding-block: 0.55rem; text-decoration: underline; }

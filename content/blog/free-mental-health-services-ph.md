@@ -55,7 +55,9 @@ The map also covers spots in Cavite, Laguna, and Pampanga, with addresses, how t
 
 ## PhilHealth's outpatient mental health package
 
-PhilHealth members and dependents aged 10 and up can use an outpatient mental health package ([PhilHealth, 2025](https://www.philhealth.gov.ph/news/up/article/2025/news_67ce834b70a58.php)). It covers up to ₱9,000 a year for general mental health services and up to ₱16,000 a year for specialty care from psychiatrists, neurologists, and psychologists. That includes assessments, follow-up consults, diagnostic tests, and psychosocial support. The catch: it only works at PhilHealth-accredited facilities. These figures come from PhilHealth's March 2025 announcement. We didn't find a newer circular changing them, but ask the facility to confirm before you go.
+PhilHealth members and dependents aged 10 and up can use an outpatient mental health package ([PhilHealth, 2025](https://www.philhealth.gov.ph/news/up/article/2025/news_67ce834b70a58.php)). It covers up to ₱9,000 a year for general mental health services and up to ₱16,000 a year for specialty care from psychiatrists, neurologists, and psychologists.
+
+That includes assessments, follow-up consults, diagnostic tests, and psychosocial support. The catch: it only works at PhilHealth-accredited facilities. These figures come from PhilHealth's March 2025 announcement. We didn't find a newer circular changing them, but ask the facility to confirm before you go.
 
 ## The honest catch: waiting
 

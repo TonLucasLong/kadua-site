@@ -25,7 +25,7 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203e"                                              # cache-busting version for css/js
+V = "20261203g"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 E = html.escape
 

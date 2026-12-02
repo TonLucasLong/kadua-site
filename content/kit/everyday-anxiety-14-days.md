@@ -34,7 +34,9 @@ If any of those fit, please see a professional first. You can still read this gu
 
 Everything in these 14 days comes from cognitive behavioural therapy (CBT). CBT is a type of talk therapy built on one idea: what you think, what you feel, and what you do all feed each other, so changing one can shift the others. It's one of the most researched therapies there is, with strong support for anxiety problems (Hofmann et al., 2012).
 
-Self-help versions also have evidence. A meta-analysis of 56 randomized trials found self-help for anxiety reduced symptoms compared with waiting lists or no treatment, though it generally did less than therapy with a therapist (Haug et al., 2012). The UK's NICE guideline lists guided self-help based on CBT, with a trained practitioner checking in, as an early step for ongoing worry (National Institute for Health and Care Excellence [NICE], 2011). The WHO built its own low-cost programs on the same skills: slow breathing, managing problems, getting active again, and reaching out to people (Dawson et al., 2015; World Health Organization [WHO], 2018). Its free stress guide adds grounding and noticing your thoughts (WHO, 2020). In trials in Pakistan and Kenya, those skills taught by trained non-specialists reduced anxiety and depression in adults living through hard times (Rahman et al., 2016; Bryant et al., 2017).
+Self-help versions also have evidence. A meta-analysis of 56 randomized trials found self-help for anxiety reduced symptoms compared with waiting lists or no treatment, though it generally did less than therapy with a therapist (Haug et al., 2012). The UK's NICE guideline lists guided self-help based on CBT, with a trained practitioner checking in, as an early step for ongoing worry (National Institute for Health and Care Excellence [NICE], 2011).
+
+The WHO built its own low-cost programs on the same skills: slow breathing, managing problems, getting active again, and reaching out to people (Dawson et al., 2015; World Health Organization [WHO], 2018). Its free stress guide adds grounding and noticing your thoughts (WHO, 2020). In trials in Pakistan and Kenya, those skills taught by trained non-specialists reduced anxiety and depression in adults living through hard times (Rahman et al., 2016; Bryant et al., 2017).
 
 What this means for you: these skills help many people, often by a moderate amount. NICE's version includes a person checking in, and that's worth copying. They don't work for everyone, and a guide can't do what a therapist does. So consider asking a trusted person to check in on you once a week during these 14 days.
 
@@ -96,7 +98,9 @@ If you feel dizzy, go back to normal breathing. The full version is on the [grou
 
 This one sounds strange. You're going to schedule your worrying.
 
-Worry postponement means you notice a worry during the day, write it down, and save it for a fixed 15 to 30 minute "worry time." Studies are small but encouraging. In one randomized trial, two weeks of a daily worry period reduced worry and anxiety more than a comparison exercise (McGowan & Behar, 2013). A 2024 meta-analysis found small effects on how long and how often people worried (Dippel et al., 2024). Modest, but useful, and it gives you back chunks of your day.
+Worry postponement means you notice a worry during the day, write it down, and save it for a fixed 15 to 30 minute "worry time." Studies are small but encouraging. In one randomized trial, two weeks of a daily worry period reduced worry and anxiety more than a comparison exercise (McGowan & Behar, 2013).
+
+A 2024 meta-analysis found small effects on how long and how often people worried (Dippel et al., 2024). Modest, but useful, and it gives you back chunks of your day.
 
 **Today's task.**
 

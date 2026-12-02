@@ -51,7 +51,9 @@ Counting too hard? Try "in 3, out 5." The rule is simple: **out longer than in.*
 
 **A shorter option, the double sigh (1 minute).** Breathe in through your nose, then sneak in a second small breath on top. Then let it all out slowly through your mouth. Repeat for a minute. A Stanford trial had people do 5 minutes a day of this "cyclic sighing" for a month, and it lifted mood a bit more than the same time spent on mindfulness meditation (Balban et al., 2023).
 
-**What the evidence says.** A 2023 meta-analysis of 12 randomized trials found breathwork lowered self-reported stress by a small to moderate amount compared with control groups (Fincham et al., 2023). The authors flagged that most studies had some risk of bias, so read it as "helps many people," not "works for everyone." A review of slow-breathing studies linked breathing under 10 times a minute with calmer heart and nervous-system signals (Zaccaro et al., 2018), and the roughly-6-a-minute pace is the one used in heart rate variability training (Lehrer & Gevirtz, 2014).
+**What the evidence says.** A 2023 meta-analysis of 12 randomized trials found breathwork lowered self-reported stress by a small to moderate amount compared with control groups (Fincham et al., 2023). The authors flagged that most studies had some risk of bias, so read it as "helps many people," not "works for everyone."
+
+A review of slow-breathing studies linked breathing under 10 times a minute with calmer heart and nervous-system signals (Zaccaro et al., 2018), and the roughly-6-a-minute pace is the one used in heart rate variability training (Lehrer & Gevirtz, 2014).
 
 **Stop and breathe normally** if you get dizzy or tingly. If you have asthma, a heart condition, or a lung condition, keep it gentle and never strain.
 
