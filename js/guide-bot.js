@@ -1,0 +1,121 @@
+// Kadua Guide engine. Rule-based, runs entirely in the browser, sends nothing anywhere.
+// Order on every message: (1) crisis check, which wins over everything; (2) best matching
+// intent from data/guide-kb.js; (3) honest fallback. Works in Node too, for tests.
+(function (root) {
+  var STOP = ("a an the is are am be to of in on at for and or but i me my you your it this that do does did can could " +
+    "would should will just so if what whats how pls please po ba na ng nga lang naman yung ung mga ang sa si ni ko mo " +
+    "ka ako ikaw siya kami tayo kayo sila ito iyan yan dito diyan doon din rin pa daw raw nang may meron hi hello").split(" ");
+  var STOPSET = {}; STOP.forEach(function (w) { STOPSET[w] = 1; });
+  // Common texting shortcuts mapped to one spelling before matching.
+  var ALIAS = { u: "you", ur: "your", r: "are", nmn: "naman", pano: "paano", panu: "paano", pnu: "paano", san: "saan",
+    sn: "saan", wla: "wala", wlang: "walang", sya: "siya", lng: "lang", tlga: "talaga", tlaga: "talaga", d: "hindi",
+    di: "hindi", hnd: "hindi", hndi: "hindi", kc: "kasi", kse: "kasi", bkt: "bakit", bat: "bakit", mgkano: "magkano",
+    mgkno: "magkano", tnx: "thanks", thx: "thanks", ty: "thanks", salamat: "thanks", plz: "please", pls: "please",
+    therapist: "therapist", sikolohista: "psychologist", psych: "psychologist" };
+  var FIL = ("ako ko ba po ng na mo ang sa hindi di gusto kasi lang naman yung mga paano pano ano saan magkano bakit " +
+    "wala meron pwede puwede kailangan tulong talaga sana nga ikaw siya kami tayo ito yan dito ayoko ayaw").split(" ");
+  var FILSET = {}; FIL.forEach(function (w) { FILSET[w] = 1; });
+
+  function normalize(s) {
+    s = String(s || "").toLowerCase();
+    if (s.normalize) s = s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    s = s.replace(/[^a-z0-9]+/g, " ").replace(/([a-z])\1{2,}/g, "$1");
+    return s.replace(/\s+/g, " ").trim();
+  }
+  function tokens(norm) {
+    return norm.split(" ").filter(Boolean).map(function (t) { return ALIAS[t] || t; });
+  }
+  function content(toks) { return toks.filter(function (t) { return !STOPSET[t] && t.length > 1; }); }
+  function isFilipino(norm) {
+    var t = norm.split(" "), n = 0; t.forEach(function (w) { if (FILSET[w]) n++; });
+    return n >= 2 || (t.length <= 3 && n >= 1);
+  }
+  function edit(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var best = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  // How well query token q matches sample token s: 1 exact, 0.8 near-typo, 0.7 shared stem.
+  function tokSim(q, s) {
+    if (q === s) return 1;
+    if (q.length >= 4 && s.length >= 4) {
+      var max = Math.min(q.length, s.length) >= 7 ? 2 : 1;
+      if (edit(q, s, max) <= max) return 0.8;
+      var p = Math.min(q.length, s.length);
+      if (p >= 5 && (q.indexOf(s) === 0 || s.indexOf(q) === 0)) return 0.7;
+    }
+    return 0;
+  }
+
+  function Bot(kb) {
+    this.kb = kb;
+    this.crisis = (kb.crisis || []).map(function (src) { try { return new RegExp(src, "i"); } catch (e) { return null; } }).filter(Boolean);
+    this.byId = {};
+    var df = {}, self = this, n = 0;
+    this.items = (kb.intents || []).map(function (it) {
+      self.byId[it.id] = it; n++;
+      var samples = (it.q || []).map(function (q) { return content(tokens(normalize(q))); }).filter(function (s) { return s.length; });
+      var kws = (it.keywords || []).map(function (k) { return normalize(k); }).filter(Boolean);
+      var vocab = {};
+      samples.forEach(function (s) { s.forEach(function (t) { vocab[t] = 1; }); });
+      kws.forEach(function (k) { k.split(" ").forEach(function (t) { vocab[ALIAS[t] || t] = 1; }); });
+      Object.keys(vocab).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
+      return { it: it, samples: samples, kws: kws };
+    });
+    this.idf = function (t) { return Math.log(1 + n / (1 + (df[t] || 0))); };
+    this.vocab = Object.keys(df);
+  }
+  Bot.prototype.isCrisis = function (text) {
+    var norm = normalize(text);
+    for (var i = 0; i < this.crisis.length; i++) if (this.crisis[i].test(norm)) return true;
+    return false;
+  };
+  Bot.prototype.score = function (q, entry) {
+    var self = this, best = 0;
+    var qw = q.map(function (t) { return self.idf(t); });
+    var qSum = qw.reduce(function (a, b) { return a + b; }, 0) || 1;
+    entry.samples.forEach(function (s) {
+      var hit = 0, sSum = 0;
+      s.forEach(function (st) { sSum += self.idf(st); });
+      q.forEach(function (qt, i) {
+        var m = 0; s.forEach(function (st) { var v = tokSim(qt, st); if (v > m) m = v; });
+        hit += m * qw[i];
+      });
+      var sc = hit / Math.sqrt(qSum * (sSum || 1));
+      if (sc > best) best = sc;
+    });
+    return best;
+  };
+  Bot.prototype.reply = function (text) {
+    var norm = normalize(text), lang = isFilipino(norm) ? "fil" : "en";
+    if (!norm) return { type: "empty", lang: lang };
+    if (this.isCrisis(text)) return { type: "crisis", lang: lang };
+    var q = content(tokens(norm));
+    if (!q.length) q = tokens(norm);
+    var padded = " " + tokens(norm).join(" ") + " ", self = this;
+    var ranked = this.items.map(function (e) {
+      var s = self.score(q, e);
+      e.kws.forEach(function (k) { if (padded.indexOf(" " + k.split(" ").map(function (t) { return ALIAS[t] || t; }).join(" ") + " ") >= 0) s += 0.22; });
+      return { id: e.it.id, s: s };
+    }).sort(function (a, b) { return b.s - a.s; });
+    var top = ranked[0];
+    if (!top || top.s < 0.34) {
+      return { type: "fallback", lang: lang, alts: ranked.slice(0, 3).filter(function (r) { return r.s >= 0.2; }).map(function (r) { return r.id; }), scores: ranked.slice(0, 3) };
+    }
+    return { type: "intent", lang: lang, intent: this.byId[top.id], score: top.s, scores: ranked.slice(0, 3) };
+  };
+  Bot.normalize = normalize;
+
+  if (typeof module !== "undefined" && module.exports) module.exports = Bot;
+  else root.KaduaBot = Bot;
+})(this);

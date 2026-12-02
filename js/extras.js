@@ -1,0 +1,359 @@
+// Kadua Phase 2: chat (Kadua Guide), report form, weekly-letter prompt, paid guides and the
+// GCash DEMO checkout, installable app, and the weekly blog. No tracking: everything that is
+// remembered stays in this browser's localStorage and can be cleared from the Plans page.
+(function () {
+  "use strict";
+  var cfg = window.KADUA || {};
+  var me = document.querySelector('script[src*="js/extras.js"]');
+  var ROOT = me ? me.getAttribute("src").replace(/js\/extras\.js.*$/, "") : "";
+  var body = document.body;
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem("kadua." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("kadua." + k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem("kadua." + k); } catch (e) {} }
+  };
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
+  function parseDate(s) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function peso(n) { return "₱" + Number(n).toLocaleString("en-PH"); }
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      if (document.querySelector('script[data-src="' + src + '"]')) return res();
+      var s = document.createElement("script"); s.src = ROOT + src; s.setAttribute("data-src", src);
+      s.onload = res; s.onerror = rej; document.head.appendChild(s);
+    });
+  }
+  function post(url, data) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "Request failed"); return j; }); });
+  }
+  var demoNote = "Demo mode: nothing was sent. Once Kadua's own inbox is connected, this goes straight to the team.";
+
+  // ---------- Prices on any page ----------
+  document.querySelectorAll("[data-price]").forEach(function (n) {
+    var v = (cfg.prices || {})[n.getAttribute("data-price")]; if (v != null) n.textContent = peso(v);
+  });
+
+  // ---------- Weekly blog: a post appears on its publish date ----------
+  document.querySelectorAll("[data-publish]").forEach(function (n) {
+    if (parseDate(n.getAttribute("data-publish")) > today) n.remove();
+  });
+  document.querySelectorAll("[data-limit]").forEach(function (list) {
+    var max = +list.getAttribute("data-limit"); Array.prototype.slice.call(list.children, max).forEach(function (c) { c.remove(); });
+  });
+  var postGate = document.querySelector("article[data-post-date]");
+  if (postGate && parseDate(postGate.getAttribute("data-post-date")) > today) {
+    postGate.innerHTML = '<h1>Coming soon</h1><p class="lede">This post goes live on ' + esc(postGate.getAttribute("data-post-date")) + '. New posts come out every Monday.</p><p><a class="btn" href="' + ROOT + 'blog/index.html">Read the latest posts</a></p>';
+  }
+  var tagBar = document.getElementById("blog-tags"), postList = document.getElementById("blog-list");
+  if (tagBar && postList) {
+    tagBar.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-tag]"); if (!b) return;
+      var tag = b.getAttribute("data-tag");
+      tagBar.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      Array.prototype.forEach.call(postList.children, function (li) { li.hidden = tag !== "" && (" " + li.getAttribute("data-tags") + " ").indexOf(" " + tag + " ") < 0; });
+    });
+  }
+
+  // ---------- Entitlements (demo purchases live in this browser only) ----------
+  function plusActive() { var p = store.get("plus", null); return !!(p && new Date(p) >= today); }
+  function owns(slug) { return plusActive() || store.get("owned", []).indexOf(slug) >= 0; }
+  document.querySelectorAll("[data-paid]").forEach(function (wrap) {
+    var slug = wrap.getAttribute("data-paid"), tpl = wrap.querySelector("template");
+    if (owns(slug) && tpl) {
+      wrap.innerHTML = ""; wrap.appendChild(tpl.content.cloneNode(true)); wrap.classList.add("is-open");
+      wrap.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
+      var tag = document.querySelector("[data-owned-note]"); if (tag) tag.hidden = false;
+      document.querySelectorAll("[data-buy-box]").forEach(function (b) { b.hidden = true; });
+    }
+  });
+  document.querySelectorAll("[data-owned-badge]").forEach(function (n) { if (owns(n.getAttribute("data-owned-badge"))) n.hidden = false; });
+  document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
+  var reset = document.querySelector("[data-reset-demo]");
+  if (reset) reset.addEventListener("click", function () {
+    ["owned", "plus", "subscribed", "snooze", "depth"].forEach(store.del);
+    reset.textContent = "Demo purchases cleared on this device";
+  });
+
+  // ---------- Checkout (GCash DEMO: never asks for a number, MPIN, or OTP) ----------
+  var co = document.getElementById("checkout");
+  if (co && window.KADUA_CATALOG) {
+    var params = new URLSearchParams(location.search), key = params.get("item") || "plus";
+    var item = window.KADUA_CATALOG[key];
+    if (!item) { co.innerHTML = '<p>That item isn\'t available. <a href="' + ROOT + 'plans.html">See the plans</a>.</p>'; }
+    else {
+      var price = (cfg.prices || {})[item.priceKey];
+      var ref = "KD-DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      co.querySelector("[data-co-name]").textContent = item.title;
+      co.querySelector("[data-co-desc]").textContent = item.desc;
+      co.querySelectorAll("[data-co-amount]").forEach(function (n) { n.textContent = peso(price) + (item.per ? " " + item.per : ""); });
+      co.querySelector("[data-co-ref]").textContent = ref;
+      var steps = co.querySelectorAll("[data-step]");
+      function go(n) { steps.forEach(function (s) { s.hidden = s.getAttribute("data-step") !== n; }); var h = co.querySelector('[data-step="' + n + '"] h2'); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } }
+      co.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-go]"); if (!b) return; e.preventDefault();
+        var n = b.getAttribute("data-go");
+        if (n === "done") {
+          if (key === "plus") { var d = new Date(today); d.setDate(d.getDate() + 30); store.set("plus", d.toISOString().slice(0, 10)); }
+          else { var o = store.get("owned", []); if (o.indexOf(key) < 0) o.push(key); store.set("owned", o); }
+          var open = co.querySelector("[data-co-open]");
+          open.href = ROOT + (key === "plus" ? "self-care.html#paid" : "kit/" + key + ".html");
+          open.textContent = key === "plus" ? "Go to your guides" : "Open your guide";
+        }
+        go(n);
+      });
+      go("1");
+    }
+  }
+
+  // ---------- Report form (footer on every page, and inside the chat) ----------
+  var CATS = [["wrong-number", "A hotline number is wrong or doesn't connect"], ["directory", "Wrong details on a listing or clinic"],
+    ["content", "Something on the site is wrong or harmful"], ["privacy", "Privacy request (see or delete my data)"],
+    ["partner", "I'm a professional or organization"], ["other", "Something else"]];
+  function reportFields(prefix) {
+    return '<label>What is this about?<select name="category" required>' + CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + "</option>"; }).join("") + "</select></label>" +
+      '<label>What happened? <span class="muted">(required)</span><textarea name="details" rows="4" required maxlength="2000"></textarea></label>' +
+      '<label>Your email, if you want a reply <span class="muted">(optional)</span><input type="email" name="email" autocomplete="email" maxlength="200"></label>' +
+      '<p class="muted small">We use your email only to reply about this report, then delete it. See <a href="' + ROOT + 'about.html#privacy">Your information</a>.</p>' +
+      '<p class="form-safety small"><strong>This inbox is not watched 24/7.</strong> If you or someone is in danger, call <a href="tel:911">911</a> or the NCMH line <a href="tel:1553">1553</a>.</p>';
+  }
+  function sendReport(form, done) {
+    var data = { category: form.category.value, details: form.details.value.trim(), email: form.email.value.trim(), page: location.pathname, website: (form.website || {}).value || "" };
+    if (!data.details) { form.details.focus(); return; }
+    var url = (cfg.endpoints || {}).report, btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    if (!url) { done("Thank you. " + demoNote, "KADUA-REPORT-DEMO"); return; }
+    post(url, data).then(function (j) { done("Thank you. Your report is in, and the team will look at it.", j.ref); })
+      .catch(function () { btn.disabled = false; done("That didn't go through. Please try again in a minute" + (cfg.contactEmail ? ", or write to " + cfg.contactEmail : "") + ".", null, true); });
+  }
+  var dlg = null;
+  function openReport(trigger) {
+    if (!dlg) {
+      dlg = el('<dialog class="kdialog" aria-labelledby="report-title"><form class="kform" method="dialog" novalidate>' +
+        '<div class="kdialog__head"><h2 id="report-title">Report a problem or contact us</h2><button class="kx" type="button" data-close aria-label="Close">&times;</button></div>' +
+        reportFields() + '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<div class="row"><button class="btn" type="submit">Send</button><button class="btn btn--ghost" type="button" data-close>Cancel</button></div>' +
+        '<p class="kform__status" role="status"></p></form></dialog>');
+      document.body.appendChild(dlg);
+      dlg.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+      var f = dlg.querySelector("form");
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        sendReport(f, function (msg, ref, failed) {
+          f.querySelector(".kform__status").textContent = msg + (ref ? " Reference: " + ref + "." : "");
+          if (!failed) { f.querySelectorAll("select,textarea,input").forEach(function (x) { x.disabled = true; }); }
+        });
+      });
+      dlg.addEventListener("close", function () { if (dlg._t) dlg._t.focus(); });
+    }
+    var f2 = dlg.querySelector("form"); f2.reset(); f2.querySelectorAll("select,textarea,input,button").forEach(function (x) { x.disabled = false; });
+    f2.querySelector(".kform__status").textContent = "";
+    var cat = trigger && trigger.getAttribute("data-report"); if (cat) f2.category.value = cat;
+    dlg._t = trigger;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    f2.category.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-report]"); if (!t) return; e.preventDefault(); openReport(t);
+  });
+
+  // ---------- Weekly letter: inline forms and the depth-triggered card ----------
+  function subscribe(form, done) {
+    var email = form.email.value.trim();
+    if (!form.email.checkValidity() || !email) { form.email.focus(); return done("Please enter a working email address.", true); }
+    if (form.consent && !form.consent.checked) { form.consent.focus(); return done("Please tick the box so we know it's okay to email you.", true); }
+    var url = (cfg.endpoints || {}).subscribe;
+    if (!url) { store.set("subscribed", true); return done("You're on the list. " + demoNote); }
+    post(url, { email: email, consent: true, source: location.pathname, website: (form.website || {}).value || "" })
+      .then(function () { store.set("subscribed", true); done("You're on the list. The next letter comes on Monday."); })
+      .catch(function () { done("That didn't go through. Please try again in a minute.", true); });
+  }
+  function letterForm(id) {
+    return '<form class="kletter" novalidate data-subscribe>' +
+      '<label for="' + id + '" class="visually-hidden">Email address</label>' +
+      '<div class="kletter__row"><input id="' + id + '" type="email" name="email" placeholder="you@email.com" autocomplete="email" required maxlength="200"><button class="btn btn--sm" type="submit">Subscribe</button></div>' +
+      '<label class="kcheck"><input type="checkbox" name="consent" required> Email me Kadua\'s weekly letter. I can unsubscribe any time. <a href="' + ROOT + 'about.html#privacy">How we handle your email</a>.</label>' +
+      '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="kform__status" role="status"></p></form>';
+  }
+  document.querySelectorAll("[data-letter]").forEach(function (slot, i) { slot.innerHTML = letterForm("letter-" + i); });
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest("form[data-subscribe]"); if (!f) return; e.preventDefault();
+    subscribe(f, function (msg, bad) {
+      f.querySelector(".kform__status").textContent = msg;
+      if (!bad) { f.querySelectorAll("input,button").forEach(function (x) { x.disabled = true; }); var c = f.closest(".subcard"); if (c) setTimeout(function () { c.remove(); }, 6000); }
+    });
+  });
+
+  // Depth tracking, counted on this device only. The card never shows on help pages,
+  // in the first minute of a visit, while the chat is open, or after "Not now" for 30 days.
+  var sp = cfg.subscribePrompt || {}, depth = store.get("depth", { pages: 0, reads: [] });
+  var path = location.pathname;
+  if (sessionStorage.getItem("kadua.last") !== path) { depth.pages++; sessionStorage.setItem("kadua.last", path); }
+  if (!sessionStorage.getItem("kadua.start")) sessionStorage.setItem("kadua.start", String(Date.now()));
+  store.set("depth", depth);
+  var reading = document.querySelector("article[data-read]");
+  var activeSecs = 0, lastActive = Date.now(), counted = false;
+  ["scroll", "keydown", "pointermove", "touchstart"].forEach(function (ev) { window.addEventListener(ev, function () { lastActive = Date.now(); }, { passive: true }); });
+  function chatOpen() { return body.classList.contains("chat-open"); }
+  function eligible() {
+    if (body.classList.contains("is-help") || body.classList.contains("no-prompt")) return false;
+    if (store.get("subscribed", false) || sessionStorage.getItem("kadua.prompted")) return false;
+    var snooze = store.get("snooze", null); if (snooze && new Date(snooze) > new Date()) return false;
+    if (Date.now() - Number(sessionStorage.getItem("kadua.start")) < 60000 || chatOpen()) return false;
+    return depth.pages >= (sp.pages || 4) || depth.reads.length >= (sp.reads || 2) || activeSecs >= (sp.readSeconds || 180);
+  }
+  function showCard() {
+    sessionStorage.setItem("kadua.prompted", "1");
+    var card = el('<aside class="subcard" role="dialog" aria-labelledby="subcard-t" aria-describedby="subcard-d">' +
+      '<button class="kx" type="button" aria-label="Close">&times;</button>' +
+      '<p class="subcard__kicker">Kadua weekly letter</p><h2 id="subcard-t">One useful read every Monday</h2>' +
+      '<p id="subcard-d">You\'ve been reading for a while. Want the new guide or post in your inbox each week? Free, short, and no spam.</p>' +
+      letterForm("subcard-email") + '<button class="subcard__later" type="button">Not now</button></aside>');
+    function later() { var d = new Date(); d.setDate(d.getDate() + (sp.snoozeDays || 30)); store.set("snooze", d.toISOString()); card.remove(); }
+    card.querySelector(".kx").addEventListener("click", later);
+    card.querySelector(".subcard__later").addEventListener("click", later);
+    card.addEventListener("keydown", function (e) { if (e.key === "Escape") later(); });
+    document.body.appendChild(card);
+    requestAnimationFrame(function () { card.classList.add("is-in"); });
+  }
+  setInterval(function () {
+    if (!document.hidden && Date.now() - lastActive < 30000 && reading) activeSecs++;
+    if (reading && !counted) {
+      var r = reading.getBoundingClientRect(), seen = (window.innerHeight - r.top) / r.height;
+      if (seen >= 0.75) { counted = true; var slug = reading.getAttribute("data-read"); if (depth.reads.indexOf(slug) < 0) { depth.reads.push(slug); store.set("depth", depth); } }
+    }
+    if (!document.querySelector(".subcard") && eligible()) showCard();
+  }, 1000);
+
+  // ---------- Installable app ----------
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone) body.classList.add("is-app");
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register(ROOT + "sw.js").catch(function () {}); });
+  }
+  var deferred = null, ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; document.querySelectorAll("[data-install]").forEach(function (b) { b.hidden = false; }); });
+  document.querySelectorAll("[data-install]").forEach(function (b) {
+    if (standalone) { b.hidden = false; b.disabled = true; b.textContent = "Kadua is installed on this device"; return; }
+    b.addEventListener("click", function () {
+      if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }); return; }
+      var help = document.getElementById(ios ? "install-ios" : "install-other"); if (help) { help.hidden = false; help.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    });
+  });
+  if (ios) document.querySelectorAll("[data-ios-first]").forEach(function (n) { n.hidden = false; });
+  var apk = document.querySelector("[data-apk]");
+  if (apk) {
+    if ((cfg.app || {}).apkUrl) { apk.href = cfg.app.apkUrl; apk.hidden = false; }
+    else { var p = document.createElement("p"); p.className = "form-note"; p.textContent = "The Android download (APK) is published together with the Kadua domain. Until then, use Install above: it gives you the same app."; apk.replaceWith(p); }
+  }
+
+  // ---------- Kadua Guide chat ----------
+  if (body.classList.contains("is-help")) return;
+  var launcher = el('<button class="chat-launch" type="button" aria-haspopup="dialog" aria-controls="kchat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span>Ask Kadua</span></button>');
+  document.body.appendChild(launcher);
+  var panel = null, bot = null, log, input, chips;
+  function bold(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
+  function scrollLog() { log.scrollTop = log.scrollHeight; }
+  function say(who, html, extra) {
+    var m = el('<div class="msg msg--' + who + '"><div class="msg__b">' + html + "</div></div>");
+    if (extra) m.appendChild(extra);
+    log.appendChild(m); scrollLog(); return m;
+  }
+  function linkRow(links) {
+    if (!links || !links.length) return null;
+    var r = el('<div class="msg__links"></div>');
+    links.forEach(function (l) { r.appendChild(el('<a class="btn btn--ghost btn--sm" href="' + ROOT + esc(l.href) + '">' + esc(l.label) + "</a>")); });
+    return r;
+  }
+  function setChips(ids) {
+    chips.innerHTML = "";
+    (ids || []).forEach(function (id) {
+      var it = bot && bot.byId[id]; if (!it) return;
+      var b = el('<button type="button" class="chip">' + esc(it.chip || it.q[0]) + "</button>");
+      b.addEventListener("click", function () { say("me", esc(it.chip || it.q[0])); answerIntent(it, "en"); });
+      chips.appendChild(b);
+    });
+  }
+  function crisisCard() {
+    var c = el('<div class="msg__crisis"></div>');
+    (window.KADUA_HOTLINES || []).forEach(function (h) {
+      var g = el('<div class="hl"><b>' + esc(h.name) + '</b><span>' + esc(h.note) + '</span><div class="hl__tels"></div></div>');
+      h.lines.forEach(function (l) { g.querySelector(".hl__tels").appendChild(el('<a class="tel tel--sm" href="tel:' + esc(l.tel) + '">' + esc(l.label) + "</a>")); });
+      c.appendChild(g);
+    });
+    c.appendChild(el('<a class="btn btn--sm" href="' + ROOT + 'immediate-help.html">Open Immediate Help</a>'));
+    return c;
+  }
+  function crisis(lang) {
+    var t = lang === "fil"
+      ? "Salamat at sinabi mo ito. Hindi ako tao at hindi kita masasamahan sa tawag, pero may mga taong sasagot ngayon mismo, 24/7. <strong>Tumawag ka sa isa sa mga ito.</strong> Kung may panganib na ngayon, 911."
+      : "Thank you for telling me. I'm an automated helper, not a person, so I can't stay with you, but these lines have real people answering right now, 24/7. <strong>Please call one of them.</strong> If you're in danger this minute, call 911.";
+    say("bot", t, crisisCard());
+    chips.innerHTML = "";
+    var b = el('<button type="button" class="chip">I\'m safe. I have another question.</button>');
+    b.addEventListener("click", function () { say("me", "I'm safe. I have another question."); say("bot", "Okay. Ask me anything about Kadua, finding help, or the self-care guides."); setChips(bot.kb.welcome.next); });
+    chips.appendChild(b);
+  }
+  function reportInChat() {
+    var f = el('<form class="kform kform--chat" novalidate>' + reportFields() + '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn btn--sm" type="submit">Send report</button><p class="kform__status" role="status"></p></form>');
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      sendReport(f, function (msg, ref, failed) {
+        f.querySelector(".kform__status").textContent = msg + (ref ? " Reference: " + ref + "." : "");
+        if (!failed) f.querySelectorAll("select,textarea,input,button").forEach(function (x) { x.disabled = true; });
+        scrollLog();
+      });
+    });
+    return f;
+  }
+  function answerIntent(it, lang) {
+    var a = (lang === "fil" && it.a_fil) ? it.a_fil : it.a;
+    var extra = null;
+    if (it.action === "crisis-card") extra = crisisCard();
+    else if (it.action === "report") extra = reportInChat();
+    else extra = linkRow(it.links);
+    say("bot", bold(a), extra);
+    setChips(it.next && it.next.length ? it.next : bot.kb.welcome.next);
+  }
+  function handle(text) {
+    say("me", esc(text));
+    var r = bot.reply(text);
+    if (r.type === "crisis") return crisis(r.lang);
+    if (r.type === "intent") return answerIntent(r.intent, r.lang);
+    var fb = bot.kb.fallback;
+    say("bot", bold(r.lang === "fil" && fb.a_fil ? fb.a_fil : fb.a));
+    setChips((r.alts && r.alts.length ? r.alts : []).concat(fb.next || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4));
+  }
+  function build() {
+    panel = el('<div class="kchat" id="kchat" role="dialog" aria-modal="false" aria-labelledby="kchat-t">' +
+      '<div class="kchat__head"><div><h2 id="kchat-t">Kadua Guide</h2><p>An automated helper, not a counselor or a person. Nothing you type is saved or sent.</p></div><button class="kx" type="button" aria-label="Close chat">&times;</button></div>' +
+      '<div class="kchat__log" aria-live="polite"></div><div class="kchat__chips"></div>' +
+      '<form class="kchat__form"><label for="kchat-in" class="visually-hidden">Your message</label><input id="kchat-in" type="text" autocomplete="off" maxlength="300" placeholder="Type a question, English or Filipino"><button class="btn btn--sm" type="submit">Send</button></form>' +
+      '<a class="kchat__urgent" href="' + ROOT + 'immediate-help.html">In danger or need a person now? Call 911 or 1553</a></div>');
+    document.body.appendChild(panel);
+    log = panel.querySelector(".kchat__log"); chips = panel.querySelector(".kchat__chips"); input = panel.querySelector("input");
+    panel.querySelector(".kx").addEventListener("click", closeChat);
+    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") closeChat(); });
+    panel.querySelector("form").addEventListener("submit", function (e) {
+      e.preventDefault(); var v = input.value.trim(); if (!v || !bot) return; input.value = ""; handle(v);
+    });
+    say("bot", "Loading...");
+    Promise.all([loadScript("data/hotlines.js"), loadScript("data/guide-kb.js"), loadScript("js/guide-bot.js")]).then(function () {
+      log.innerHTML = ""; bot = new window.KaduaBot(window.KADUA_KB);
+      say("bot", bold(bot.kb.welcome.a)); setChips(bot.kb.welcome.next);
+    }).catch(function () { log.innerHTML = ""; say("bot", 'The guide couldn\'t load. You can still <a href="' + ROOT + 'find-support.html">find support</a> or <a href="' + ROOT + 'immediate-help.html">get help now</a>.'); });
+  }
+  function openChat() {
+    if (!panel) build();
+    panel.classList.add("is-open"); body.classList.add("chat-open"); launcher.setAttribute("aria-expanded", "true");
+    var sc = document.querySelector(".subcard"); if (sc) sc.remove();
+    setTimeout(function () { input.focus(); }, 50);
+  }
+  function closeChat() { panel.classList.remove("is-open"); body.classList.remove("chat-open"); launcher.setAttribute("aria-expanded", "false"); launcher.focus(); }
+  launcher.setAttribute("aria-expanded", "false");
+  launcher.addEventListener("click", function () { panel && panel.classList.contains("is-open") ? closeChat() : openChat(); });
+  document.querySelectorAll("[data-open-chat]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); openChat(); }); });
+})();
