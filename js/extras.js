@@ -174,7 +174,7 @@
     return '<form class="kletter" novalidate data-subscribe>' +
       '<label for="' + id + '" class="visually-hidden">Email address</label>' +
       '<div class="kletter__row"><input id="' + id + '" type="email" name="email" placeholder="you@email.com" autocomplete="email" required maxlength="200"><button class="btn btn--sm" type="submit">Subscribe</button></div>' +
-      '<label class="kcheck"><input type="checkbox" name="consent" required> Email me Kadua\'s weekly letter. I can unsubscribe any time. <a href="' + ROOT + 'about.html#privacy">How we handle your email</a>.</label>' +
+      '<label class="kcheck"><input type="checkbox" name="consent" required><span>Email me Kadua\'s weekly letter. I can unsubscribe any time. <a href="' + ROOT + 'about.html#privacy">How we handle your email</a>.</span></label>' +
       '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<p class="kform__status" role="status"></p></form>';
   }

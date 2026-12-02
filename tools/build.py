@@ -1,4 +1,4 @@
-﻿"""Kadua Phase 2 build. Run from anywhere:  python tools/build.py
+"""Kadua Phase 2 build. Run from anywhere:  python tools/build.py
 
 What it does, every time, safely repeatable:
   1. Puts one shared header, footer, and script set on every page (nav, report link, app link).
@@ -106,7 +106,8 @@ def footer(p):
 
 
 def head_extra(p):
-    return (f'<link rel="manifest" href="{p}manifest.webmanifest">\n'
+    return (f'<link rel="stylesheet" href="{p}css/extras.css?v={V}">\n'
+            f'<link rel="manifest" href="{p}manifest.webmanifest">\n'
             f'<link rel="apple-touch-icon" href="{p}img/app/icon-180.png">\n'
             f'<meta name="apple-mobile-web-app-title" content="Kadua">\n')
 
@@ -165,7 +166,8 @@ def rechrome():
         t = re.sub(r'<header class="site-header">.*?</header>', lambda m: header(p, cur), t, count=1, flags=re.S)
         t = re.sub(r'<footer class="foot">.*?</footer>\s*<aside class="cta-sticky".*?</aside>', lambda m: footer(p), t, count=1, flags=re.S)
         t = re.sub(r'(site\.css|config\.js|site\.js|clinics\.js|qc-health-centers\.js)\?v=\w+', lambda m: f"{m.group(1)}?v={V}", t)
-        if 'rel="manifest"' not in t:
+        if 'css/extras.css' not in t:
+            t = re.sub(r'<link rel="manifest"[^\n]*\n<link rel="apple-touch-icon"[^\n]*\n<meta name="apple-mobile-web-app-title"[^\n]*\n', '', t)
             t = t.replace("</head>", head_extra(p) + "</head>", 1)
         if "js/extras.js" not in t:
             t = t.replace("</body>", f'<script src="{p}js/extras.js?v={V}"></script>\n</body>', 1)
@@ -198,7 +200,7 @@ def load(folder):
 
 
 def md(text):
-    h = markdown.markdown(text, extensions=["tables", "sane_lists", "attr_list"])
+    h = markdown.markdown(text, extensions=["tables", "sane_lists", "attr_list", "nl2br"])
     h = h.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
     return h
 
@@ -263,32 +265,32 @@ def build_kit(kit):
 {note}
 {content_html}
 </article></main></div>'''
-        page(f"kit/{slug}.html", f'{k["title"]} Â· Kadua', k.get("summary", ""), art, cur="self-care.html")
+        page(f"kit/{slug}.html", f'{k["title"]} · Kadua', k.get("summary", ""), art, cur="self-care.html")
 
 
 GUIDES = [  # the five Phase 1 guides, all free
-    ("guides/choosing-a-professional.html", "Choosing Â· 5 min", "Psychologist, psychiatrist, or counselor: who do I need?", "What each one does, who they're for, and how to check a license."),
-    ("guides/first-session.html", "Starting Â· 4 min", "What to expect in a first session", "How to prepare, what gets asked, and what a good fit feels like."),
-    ("guides/before-you-call.html", "Hotlines Â· 4 min", "Before you call a hotline", "What the call is like, what to have ready, and what to do if you can't get through."),
-    ("guides/everyday-self-care.html", "Everyday Â· 5 min", "Everyday self-care that costs nothing", "Sleep, movement, daylight, routine, and people: small moves with evidence behind them."),
-    ("guides/supporting-someone.html", "For a friend Â· 5 min", "How to support someone who's struggling", "Listening without fixing, asking the hard question, and knowing when to call."),
+    ("guides/choosing-a-professional.html", "Choosing · 5 min", "Psychologist, psychiatrist, or counselor: who do I need?", "What each one does, who they're for, and how to check a license."),
+    ("guides/first-session.html", "Starting · 4 min", "What to expect in a first session", "How to prepare, what gets asked, and what a good fit feels like."),
+    ("guides/before-you-call.html", "Hotlines · 4 min", "Before you call a hotline", "What the call is like, what to have ready, and what to do if you can't get through."),
+    ("guides/everyday-self-care.html", "Everyday · 5 min", "Everyday self-care that costs nothing", "Sleep, movement, daylight, routine, and people: small moves with evidence behind them."),
+    ("guides/supporting-someone.html", "For a friend · 5 min", "How to support someone who's struggling", "Listening without fixing, asking the hard question, and knowing when to call."),
 ]
 
 
 def kit_card(k, i):
     paid = k.get("access") == "paid"
     when = f'{k["pages"]} pages' if k.get("pages") else f'{k.get("minutes", 5)} min'
-    meta = f'{KIND.get(k.get("kind"), "Guide")} Â· {when}'
-    price = ('<span class="price"><span data-owned-badge="' + k["slug"] + '" hidden>Yours Â· </span>Free preview, then <span data-price="guide">&#8369;99</span> or with Plus</span>') if paid else ""
+    meta = f'{KIND.get(k.get("kind"), "Guide")} · {when}'
+    price = ('<span class="price"><span data-owned-badge="' + k["slug"] + '" hidden>Yours · </span>Free preview, then <span data-price="guide">&#8369;99</span> or with Plus</span>') if paid else ""
     return (f'<li class="d{i % 5}" data-reveal><a class="card" href="kit/{k["slug"]}.html"><span class="meta">'
-            f'{"<b>Plus</b> Â· " if paid else "<b>Free</b> Â· "}{E(meta)}</span><h3>{E(k["title"])}</h3>'
+            f'{"<b>Plus</b> · " if paid else "<b>Free</b> · "}{E(meta)}</span><h3>{E(k["title"])}</h3>'
             f'<p>{E(k.get("summary", ""))}</p>{price}</a></li>')
 
 
 def build_selfcare(kit):
     free = [k for k in kit if k.get("access") != "paid"]
     paid = [k for k in kit if k.get("access") == "paid"]
-    gcards = "\n".join(f'<li class="d{i % 5}" data-reveal><a class="card" href="{h}"><span class="meta"><b>Free</b> Â· {E(m)}</span><h3>{E(t)}</h3><p>{E(d)}</p></a></li>'
+    gcards = "\n".join(f'<li class="d{i % 5}" data-reveal><a class="card" href="{h}"><span class="meta"><b>Free</b> · {E(m)}</span><h3>{E(t)}</h3><p>{E(d)}</p></a></li>'
                        for i, (h, m, t, d) in enumerate(GUIDES))
     fcards = "\n".join(kit_card(k, i) for i, k in enumerate(free))
     pcards = "\n".join(kit_card(k, i) for i, k in enumerate(paid))
@@ -335,7 +337,7 @@ def build_selfcare(kit):
     </div>
   </section>
 </main>'''
-    page("self-care.html", "Self-care kit Â· Kadua", "Free self-care tools and guides in plain Filipino and English, built on studies. Information, not treatment.", body, cur="self-care.html")
+    page("self-care.html", "Self-care kit · Kadua", "Free self-care tools and guides in plain Filipino and English, built on studies. Information, not treatment.", body, cur="self-care.html")
 
 
 def letter_band(p=""):
@@ -372,7 +374,7 @@ def build_blog(posts):
 {src_html}
 </article></main></div>
 {letter_band()}'''
-        page(f'blog/{x["slug"]}.html', f'{x["title"]} Â· Kadua', x.get("summary", ""), art, cur="blog/index.html",
+        page(f'blog/{x["slug"]}.html', f'{x["title"]} · Kadua', x.get("summary", ""), art, cur="blog/index.html",
              extra_head=f'<script type="application/ld+json">{json.dumps(ld)}</script>\n', og_type="article")
     cards = "\n".join(
         f'<li data-publish="{x["date"]}" data-tags="{E(" ".join(x.get("tags", [])))}"><a class="card" href="{x["slug"]}.html">'
@@ -395,7 +397,7 @@ def build_blog(posts):
   </div></section>
 {letter_band()}
 </main>'''
-    page("blog/index.html", "Blog Â· Kadua", "Weekly mental health awareness posts for Filipinos: stress, sleep, family, school, work, and where to get help.",
+    page("blog/index.html", "Blog · Kadua", "Weekly mental health awareness posts for Filipinos: stress, sleep, family, school, work, and where to get help.",
          body, cur="blog/index.html",
          extra_head=f'<link rel="alternate" type="application/rss+xml" title="Kadua blog" href="{SITE_URL}feed.xml">\n')
     return posts
@@ -474,7 +476,7 @@ def build_plans(paid):
     <details><summary>Running a demo at a booth?</summary><p>Demo purchases are remembered only in this browser. <button class="btn btn--ghost btn--sm" type="button" data-reset-demo>Clear demo purchases on this device</button></p></details>
   </div></section>
 </main>'''
-    page("plans.html", "Plans Â· Kadua", "Free help first. Paid self-care guides and Kadua Plus for deeper guided practice. Professional listings.", body)
+    page("plans.html", "Plans · Kadua", "Free help first. Paid self-care guides and Kadua Plus for deeper guided practice. Professional listings.", body)
 
 
 def build_checkout():
@@ -506,7 +508,7 @@ def build_checkout():
     </div>
   </div>
 </div></section></main>'''
-    page("checkout.html", "Checkout (demo) Â· Kadua", "Kadua payment demo. No money moves during the feasibility study.", body,
+    page("checkout.html", "Checkout (demo) · Kadua", "Kadua payment demo. No money moves during the feasibility study.", body,
          body_class="has-sticky no-prompt", extra_js='<script src="data/catalog.js?v=' + V + '"></script>\n')
 
 
@@ -546,7 +548,7 @@ def build_app():
     </div>
   </div></section>
 </main>'''
-    page("get-the-app.html", "Get the app Â· Kadua", "Install Kadua on your phone. Works on Android and iPhone, with hotlines available offline.", body)
+    page("get-the-app.html", "Get the app · Kadua", "Install Kadua on your phone. Works on Android and iPhone, with hotlines available offline.", body)
 
 
 def build_offline():
@@ -558,7 +560,7 @@ def build_offline():
   <a class="tel" href="tel:+639178001123">0917-800-1123 <small>In Touch</small></a></div>
   <p class="mt-lg"><a href="index.html">Try the home page again</a></p>
 </div></section></main>'''
-    page("offline.html", "Offline Â· Kadua", "Kadua offline page with crisis hotlines.", body, body_class="has-sticky is-help")
+    page("offline.html", "Offline · Kadua", "Kadua offline page with crisis hotlines.", body, body_class="has-sticky is-help")
 
 
 # ---------------------------------------------------------------- app files, feeds, QR
@@ -586,7 +588,7 @@ def app_files(kit, posts):
                       {"name": "Free consult near me", "url": "./free-consult.html"}, {"name": "Self-care kit", "url": "./self-care.html"}]}
     (SITE / "manifest.webmanifest").write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
     pages = sorted(x.relative_to(SITE).as_posix() for x in SITE.rglob("*.html") if ".git" not in x.parts and "content" not in x.parts and "worker" not in x.parts)
-    assets = ["css/site.css?v=" + V, "css/tokens.css", "css/fonts.css", "css/extras.css", "fonts/Coda-800-latin.woff2",
+    assets = ["css/site.css?v=" + V, "css/tokens.css", "css/fonts.css", "css/extras.css?v=" + V,"fonts/Coda-800-latin.woff2",
               "js/config.js?v=" + V, "js/site.js?v=" + V, "js/motion.js", "js/extras.js?v=" + V, "js/guide-bot.js",
               "data/guide-kb.js", "data/hotlines.js", "data/catalog.js?v=" + V, "data/providers.js", "data/communities.js",
               "img/brand/kadua-logo-blue-notag.svg", "img/brand/kadua-logo-lime.svg", "favicon.svg", "manifest.webmanifest",

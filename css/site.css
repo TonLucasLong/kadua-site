@@ -1,7 +1,6 @@
 /* Kadua v3 stylesheet (brand guidelines applied 2026-11-07). Every colour and font is a token from tokens.css. */
 @import url("tokens.css");
 @import url("fonts.css");
-@import url("extras.css");
 
 *, *::before, *::after { box-sizing: border-box; }
 html { overflow-x: clip; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
