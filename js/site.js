@@ -24,8 +24,10 @@
       var rows = window.KADUA_PROVIDERS.filter(function (p) { return (!f.type || p.type === f.type) && (!f.mode || p.mode === f.mode) && (!f.area || p.area === f.area) && (!f.fee || p.fee === f.fee); });
       list.innerHTML = "";
       rows.forEach(function (p) {
-        var li = document.createElement("li"); li.className = "";
-        li.innerHTML = '<div class="card"><span class="pill pill--sample">' + p.status + '</span><h3>' + p.label + '</h3><p>' + p.type + ' · ' + p.mode + ' · ' + p.area + '</p><p>' + p.focus + '</p><p class="meta">Fee: ' + p.fee + ' · Languages: ' + p.languages + '</p><p class="meta">' + p.contact + '</p></div>';
+        var li = document.createElement("li"), q = location.search ? "&from=" + encodeURIComponent(location.search.slice(1)) : "";
+        var ini = p.ini || (p.name || p.label).replace(/^(Dr\.|Sample)\s+/, "").split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("");
+        li.innerHTML = '<a class="card pro-card" href="provider.html?id=' + p.id + q + '"><div class="pro-card__top"><span class="avatar avatar--' + (p.tone || "blue") + '" aria-hidden="true">' + ini + '</span><div><span class="pill pill--sample">Sample, not a real provider</span><h3>' + p.name + '</h3><p class="pro-card__creds">' + p.creds + '</p></div></div>' +
+          '<p>' + p.type + ' · ' + p.mode + ' · ' + p.area + '</p><p>' + p.focus + '</p><p class="meta">' + p.rate + ' · ' + p.length + ' · ' + p.languages + '</p><span class="pro-card__go">' + (p.kind === "group" ? "See the group and ask to join" : "See profile and request a session") + ' <span aria-hidden="true">&rarr;</span></span></a>';
         list.appendChild(li);
       });
       empty.hidden = rows.length > 0;
