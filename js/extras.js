@@ -40,6 +40,11 @@
   document.querySelectorAll("[data-publish]").forEach(function (n) {
     if (parseDate(n.getAttribute("data-publish")) > today) n.remove();
   });
+  // Topic buttons only for topics that have a live post.
+  (function () { var list = document.getElementById("blog-list"); if (!list) return; var live = " ";
+    Array.prototype.forEach.call(list.children, function (li) { live += (li.getAttribute("data-tags") || "") + " "; });
+    document.querySelectorAll("#blog-tags button[data-tag]").forEach(function (b) { var tg = b.getAttribute("data-tag"); if (tg && live.indexOf(" " + tg + " ") < 0) b.remove(); });
+    var tb = document.getElementById("blog-tags"); if (tb && tb.querySelectorAll("button").length <= 2) tb.hidden = true; })();
   document.querySelectorAll("[data-limit]").forEach(function (list) {
     var max = +list.getAttribute("data-limit"); Array.prototype.slice.call(list.children, max).forEach(function (c) { c.remove(); });
   });
@@ -197,6 +202,15 @@
   store.set("depth", depth);
   var reading = document.querySelector("article[data-read]");
   var activeSecs = 0, lastActive = Date.now(), counted = false;
+  // Reading progress bar on posts and guides.
+  var bar = document.querySelector(".readbar span");
+  if (bar && reading) {
+    var tick = false;
+    var paint = function () { tick = false; var r = reading.getBoundingClientRect(), total = r.height - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1; bar.style.setProperty("--p", p.toFixed(3)); };
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  }
   ["scroll", "keydown", "pointermove", "touchstart"].forEach(function (ev) { window.addEventListener(ev, function () { lastActive = Date.now(); }, { passive: true }); });
   function chatOpen() { return body.classList.contains("chat-open"); }
   function eligible() {

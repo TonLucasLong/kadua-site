@@ -21,9 +21,11 @@ import qrcode
 import qrcode.image.svg
 import yaml
 
+import article as A
+
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203c"                                              # cache-busting version for css/js
+V = "20261203d"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 E = html.escape
 
@@ -212,6 +214,14 @@ def split_refs(body):
     return body[:m.start()], body[m.start():]
 
 
+def refs_box(refs_html):
+    """Sources fold into a dropdown that says how many there are, so the page ends on the help, not a wall of citations."""
+    inner = re.sub(r"<h2>.*?</h2>", "", refs_html, count=1, flags=re.S)
+    n = len(re.findall(r"<li>", inner)) or len(re.findall(r"<p>", inner))
+    return (f'<details class="refs"><summary><span class="refs__t">Sources</span>'
+            f'<span class="refs__n">{n} studies and guidelines this is built on</span></summary>{inner}</details>')
+
+
 NOTE = ('<p class="note"><strong>Information, not diagnosis or treatment.</strong> Drafted from the studies and public health '
         'guidance listed at the end. Review by a licensed mental health adviser: pending. If you are in danger right now, go to '
         '<a href="../immediate-help.html">Immediate Help</a>.</p>')
@@ -235,10 +245,11 @@ def build_kit(kit):
                 (f'<span class="pill pill--owned" data-owned-badge="{slug}" hidden>Yours</span>' if paid else "")
         note = "" if has_note(body) else NOTE
         actions = '<div class="article-actions"><button class="btn btn--ghost btn--sm" type="button" data-print>Save as PDF or print</button></div>'
+        toc = ""
         if paid and "<!-- preview-end -->" in body:
             pre, rest = body.split("<!-- preview-end -->", 1)
             rest, refs = split_refs(rest)
-            refs_html = f'<section class="refs">{md(refs)}</section>' if refs else ""
+            refs_html = refs_box(md(refs)) if refs else ""
             lock = f'''<div class="paywall" data-paid="{slug}">
   <div class="lockbox" data-buy-box>
     <span class="pill pill--paid">Kadua Plus guide</span>
@@ -248,22 +259,31 @@ def build_kit(kit):
     <a class="btn btn--ghost" href="../checkout.html?item=plus">All guides with Plus, <span data-price="plusMonthly">&#8369;149</span> a month</a></div>
     <p class="muted small">Payments on Kadua are a demo during the study. No money moves. <a href="../plans.html">How Plus works</a></p>
   </div>
-  <template>{actions}{md(rest)}{refs_html}</template>
+  <template>{actions}{A.enhance(md(rest), toc=False)[1]}{refs_html}</template>
 </div>'''
-            content_html = md(pre) + lock
+            content_html = A.enhance(md(pre), toc=False)[1] + lock
         else:
             main, refs = split_refs(body)
-            content_html = actions + md(main) + (f'<section class="refs">{md(refs)}</section>' if refs else "")
+            toc, main_html = A.enhance(md(main), label="In this guide")
+            content_html = actions + main_html + (refs_box(md(refs)) if refs else "")
         owned = '<p class="owned-note" data-owned-note hidden>This guide is yours on this device. Thank you for supporting Kadua.</p>' if paid else ""
-        art = f'''<div class="wrap"><main id="main"><article class="article" data-read="kit-{slug}">
-<p><a href="../self-care.html">&larr; Self-care kit</a></p>
-<div class="kit-head">{pills}</div>
-<h1>{E(k["title"])}</h1>
-<p class="lede">{E(k.get("subtitle", ""))}</p>
-{f'<p class="fil">{E(k["fil"])}</p>' if k.get("fil") else ""}
+        art = f'''<div class="readbar" aria-hidden="true"><span></span></div>
+<div class="wrap"><main id="main"><article class="article article--rich" data-read="kit-{slug}">
+<header class="art-hero">
+  <div class="art-hero__text">
+    <p class="crumb"><a href="../self-care.html">&larr; Self-care kit</a></p>
+    <div class="kit-head">{pills}</div>
+    <h1>{E(k["title"])}</h1>
+    <p class="lede">{E(k.get("subtitle", ""))}</p>
+  </div>
+  {A.cover(slug)}
+</header>
+{f'<p class="pullquote" lang="fil">{E(k["fil"])}</p>' if k.get("fil") else ""}
 {owned}
 {note}
+{toc}
 {content_html}
+{A.next_row("../self-care.html", "More self-care tools", "The full kit, free")}
 </article></main></div>'''
         page(f"kit/{slug}.html", f'{k["title"]} · Kadua', k.get("summary", ""), art, cur="self-care.html")
 
@@ -282,7 +302,7 @@ def kit_card(k, i):
     when = f'{k["pages"]} pages' if k.get("pages") else f'{k.get("minutes", 5)} min'
     meta = f'{KIND.get(k.get("kind"), "Guide")} · {when}'
     price = ('<span class="price"><span data-owned-badge="' + k["slug"] + '" hidden>Yours · </span>Free preview, then <span data-price="guide">&#8369;99</span> or with Plus</span>') if paid else ""
-    return (f'<li class="d{i % 5}" data-reveal><a class="card" href="kit/{k["slug"]}.html"><span class="meta">'
+    return (f'<li class="d{i % 5}" data-reveal><a class="card card--cover" href="kit/{k["slug"]}.html">{A.cover(k["slug"], small=True)}<span class="meta">'
             f'{"<b>Plus</b> · " if paid else "<b>Free</b> · "}{E(meta)}</span><h3>{E(k["title"])}</h3>'
             f'<p>{E(k.get("summary", ""))}</p>{price}</a></li>')
 
@@ -290,7 +310,7 @@ def kit_card(k, i):
 def build_selfcare(kit):
     free = [k for k in kit if k.get("access") != "paid"]
     paid = [k for k in kit if k.get("access") == "paid"]
-    gcards = "\n".join(f'<li class="d{i % 5}" data-reveal><a class="card" href="{h}"><span class="meta"><b>Free</b> · {E(m)}</span><h3>{E(t)}</h3><p>{E(d)}</p></a></li>'
+    gcards = "\n".join(f'<li class="d{i % 5}" data-reveal><a class="card card--cover" href="{h}">{A.cover(Path(h).stem, small=True)}<span class="meta"><b>Free</b> · {E(m)}</span><h3>{E(t)}</h3><p>{E(d)}</p></a></li>'
                        for i, (h, m, t, d) in enumerate(GUIDES))
     fcards = "\n".join(kit_card(k, i) for i, k in enumerate(free))
     pcards = "\n".join(kit_card(k, i) for i, k in enumerate(paid))
@@ -302,6 +322,13 @@ def build_selfcare(kit):
       <p class="muted">Information, not diagnosis or treatment. These never replace a professional. In danger right now? <a href="immediate-help.html">Immediate Help</a>.</p>
     </div>
     <div class="page-hero__photo d2" data-reveal><img src="img/journal-tea-1600.jpg" srcset="img/journal-tea-800.jpg 800w, img/journal-tea-1600.jpg 1600w" sizes="(min-width: 56rem) 35vw, 100vw" width="800" height="533" alt="A journal and a teapot in warm light"></div>
+  </section>
+
+  <section class="section pt-0" aria-labelledby="need-t">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2 id="need-t">What do you need right now?</h2><p>Start from how you feel. Each one opens a free tool.</p></div>
+      {A.need_row()}
+    </div>
   </section>
 
   <section class="section pt-0" id="free">
@@ -356,28 +383,40 @@ def build_blog(posts):
         srcs = x.get("sources") or []
         src_html = ""
         if srcs:
-            src_html = '<section class="refs"><h2>Sources</h2><ol>' + "".join(
-                f'<li>{E(s.get("text", ""))}{" " if s.get("url") else ""}{f"<a href=\"{E(s["url"])}\" rel=\"noopener\">{E(s["url"])}</a>" if s.get("url") else ""}</li>' for s in srcs) + "</ol></section>"
+            src_html = refs_box('<ol>' + "".join(
+                f'<li>{E(s.get("text", ""))}{" " if s.get("url") else ""}{f"<a href=\"{E(s["url"])}\" rel=\"noopener\">{E(s["url"])}</a>" if s.get("url") else ""}</li>' for s in srcs) + "</ol>")
         elif refs_md:
-            src_html = f'<section class="refs">{md(refs_md)}</section>'
+            src_html = refs_box(md(refs_md))
+        toc, body_html = A.enhance(md(body_md))
+        tag_pills = "".join(f'<span class="pill pill--sample">{E(t.replace("-", " "))}</span>' for t in x.get("tags", []))
         nice = nice_date(d)
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": x["title"], "datePublished": d,
               "description": x.get("summary", ""), "inLanguage": "en-PH", "publisher": {"@type": "Organization", "name": "Kadua"},
               "mainEntityOfPage": SITE_URL + f'blog/{x["slug"]}.html'}
-        art = f'''<div class="wrap"><main id="main"><article class="article" data-read="post-{x["slug"]}" data-post-date="{d}">
-<p><a href="index.html">&larr; All posts</a></p>
-<h1>{E(x["title"])}</h1>
-<div class="post-meta"><time datetime="{d}">{nice}</time><span>{x.get("minutes", 5)} min read</span><span>{E(", ".join(x.get("tags", [])))}</span></div>
-{f'<p class="post-kicker">{E(x["fil"])}</p>' if x.get("fil") else ""}
+        art = f'''<div class="readbar" aria-hidden="true"><span></span></div>
+<div class="wrap"><main id="main"><article class="article article--rich" data-read="post-{x["slug"]}" data-post-date="{d}">
+<header class="art-hero">
+  <div class="art-hero__text">
+    <p class="crumb"><a href="index.html">&larr; All posts</a></p>
+    <div class="kit-head">{tag_pills}</div>
+    <h1>{E(x["title"])}</h1>
+    <p class="lede">{E(x.get("summary", ""))}</p>
+    <div class="post-meta"><time datetime="{d}">{nice}</time><span>{x.get("minutes", 5)} min read</span></div>
+  </div>
+  {A.cover(x["slug"])}
+</header>
+{f'<p class="pullquote" lang="fil">{E(x["fil"])}</p>' if x.get("fil") else ""}
 <p class="note"><strong>Information, not diagnosis or treatment.</strong> Review by a licensed mental health adviser: {E(str(x.get("review", "pending")))}. In danger right now? <a href="../immediate-help.html">Immediate Help</a>.</p>
-{md(body_md)}
+{toc}
+{body_html}
 {src_html}
+{A.next_row("../self-care.html", "Try a self-care tool", "Free, short, studies-based")}
 </article></main></div>
 {letter_band()}'''
         page(f'blog/{x["slug"]}.html', f'{x["title"]} · Kadua', x.get("summary", ""), art, cur="blog/index.html",
              extra_head=f'<script type="application/ld+json">{json.dumps(ld)}</script>\n', og_type="article")
     cards = "\n".join(
-        f'<li data-publish="{x["date"]}" data-tags="{E(" ".join(x.get("tags", [])))}"><a class="card" href="{x["slug"]}.html">'
+        f'<li data-publish="{x["date"]}" data-tags="{E(" ".join(x.get("tags", [])))}"><a class="card card--cover" href="{x["slug"]}.html">{A.cover(x["slug"], small=True)}'
         f'<time datetime="{x["date"]}">{nice_date(x["date"])}</time><h3>{E(x["title"])}</h3>'
         f'<p>{E(x.get("summary", ""))}</p><span class="meta">{x.get("minutes", 5)} min read</span></a></li>' for x in posts)
     tagbtn = '<button type="button" data-tag="" aria-pressed="true">All</button>' + "".join(
