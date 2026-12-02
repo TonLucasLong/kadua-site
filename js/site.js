@@ -165,7 +165,7 @@
   }
   // Communities
   var com = document.getElementById("communities");
-  if (com && window.KADUA_COMMUNITIES) {
+  if (com && window.KADUA_COMMUNITIES && !window.KADUA_GROUPS) {
     window.KADUA_COMMUNITIES.forEach(function (c, i) {
       var li = document.createElement("li");
       li.innerHTML = '<div class="card"><span class="pill">' + c.status + '</span><h3>' + c.category + '</h3><p class="fil">' + c.fil + '</p><p>' + c.description + '</p></div>';

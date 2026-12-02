@@ -420,3 +420,19 @@ a.pro-card:hover .pro-card__go { text-decoration: underline; }
 .pro-jump { margin-top: var(--space-lg); width: 100%; justify-content: center; }
 @media (min-width: 60rem) { .pro-jump { display: none; } }
 #book { scroll-margin-top: 5.5rem; }
+
+/* Community: category cards filter the sample groups; group pages reuse the profile layout */
+button.cat-card { font: inherit; text-align: left; border: 0; cursor: pointer; width: 100%; color: inherit; }
+@media (hover: hover) and (pointer: fine) { button.cat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); } }
+.group-chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm); }
+.group-chips .chip[aria-pressed="true"] { background: var(--brand-blue); color: var(--brand-lime); border-color: var(--brand-blue); }
+.meetups { display: grid; gap: var(--space-xs); }
+.meetup { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "d s" "t s"; align-items: center; gap: 0 var(--space-sm); text-align: left; padding: .6rem .9rem; border-radius: var(--radius-sm); border: 1.5px solid var(--color-accent); background: var(--color-surface); color: #1f3557; font: inherit; cursor: pointer; }
+.meetup b { grid-area: d; }
+.meetup span { grid-area: t; font-size: var(--text-sm); }
+.meetup small { grid-area: s; font-size: .8rem; font-weight: 700; color: #2a5a9c; background: var(--color-accent-soft); border-radius: var(--radius-pill); padding: .2rem .6rem; }
+.meetup[aria-pressed="true"] { background: var(--brand-blue); border-color: var(--brand-blue); color: var(--brand-paper); }
+.meetup[aria-pressed="true"] small { background: var(--brand-lime); color: #1f4f8f; }
+.pro-tags--rules li { background: var(--color-accent-soft); color: #2a5a9c; }
+.pro-sec .note { margin-top: var(--space-md); }
+.myreq[hidden] { display: none; }
