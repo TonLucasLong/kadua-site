@@ -491,16 +491,24 @@
       say("bot", bold(bot.kb.welcome.a)); setChips(bot.kb.welcome.next);
     }).catch(function () { log.innerHTML = ""; say("bot", 'The guide couldn\'t load. You can still <a href="' + ROOT + 'find-support.html">find support</a> or <a href="' + ROOT + 'immediate-help.html">get help now</a>.'); });
   }
+  // Focus goes back to whichever button opened the chat (on phones that is the one in the help bar).
+  var opener = launcher;
   function openChat() {
     if (!panel) build();
     panel.classList.add("is-open"); body.classList.add("chat-open"); launcher.setAttribute("aria-expanded", "true");
     var sc = document.querySelector(".subcard"); if (sc) sc.remove();
     setTimeout(function () { input.focus(); }, 50);
   }
-  function closeChat() { panel.classList.remove("is-open"); body.classList.remove("chat-open"); launcher.setAttribute("aria-expanded", "false"); launcher.focus(); }
+  function closeChat() { panel.classList.remove("is-open"); body.classList.remove("chat-open"); launcher.setAttribute("aria-expanded", "false"); (opener.offsetParent ? opener : launcher).focus(); }
   launcher.setAttribute("aria-expanded", "false");
-  launcher.addEventListener("click", function () { panel && panel.classList.contains("is-open") ? closeChat() : openChat(); });
-  document.querySelectorAll("[data-open-chat]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); openChat(); }); });
+  launcher.addEventListener("click", function () { opener = launcher; panel && panel.classList.contains("is-open") ? closeChat() : openChat(); });
+  // Phones: Ask Kadua sits in the help bar beside Need help now instead of floating over the page.
+  var helpBar = document.querySelector(".cta-sticky");
+  if (helpBar) {
+    helpBar.insertBefore(el('<button class="btn btn--ghost chat-bar" type="button" data-open-chat aria-haspopup="dialog" aria-controls="kchat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg> Ask Kadua</button>'), helpBar.firstChild);
+    body.classList.add("has-chat-bar");
+  }
+  document.querySelectorAll("[data-open-chat]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); opener = b; openChat(); }); });
 })();
 // Plans page: monthly / yearly switch for Plus.
 (function () {

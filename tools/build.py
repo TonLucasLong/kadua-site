@@ -25,7 +25,7 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203r"                                              # cache-busting version for css/js
+V = "20261203s"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 THEME_OLD = '<meta name="theme-color" content="#f3f6ff">'
 THEME_NEW = ('<meta name="theme-color" content="#f3f6ff" media="(prefers-color-scheme: light)">\n'

@@ -59,6 +59,15 @@
 .chat-launch svg { width: 1.35rem; height: 1.35rem; }
 @media (min-width: 56rem) { .chat-launch { bottom: var(--space-lg); right: var(--space-lg); } }
 body.chat-open .chat-launch { display: none; }
+/* Phones: Ask Kadua moves into the help bar (js/extras.js), so nothing floats over the page.
+   The Filipino question stays for screen readers; lime stays on Need help now only. */
+@media (max-width: 55.99rem) {
+  body.has-chat-bar .chat-launch { display: none; }
+  body.has-chat-bar .cta-sticky > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.has-chat-bar .cta-sticky .btn { flex: 1 1 0; justify-content: center; min-height: 48px; }
+  .cta-sticky .chat-bar { border: 1.5px solid var(--color-accent-ink); }
+  .cta-sticky .chat-bar svg { width: 1.15rem; height: 1.15rem; }
+}
 .kchat { position: fixed; z-index: 35; left: 0; right: 0; bottom: 0; height: min(88vh, 46rem); display: none; flex-direction: column; background: var(--color-paper);
   border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -20px 60px -20px rgba(20, 40, 80, .5); overflow: hidden; }
 .kchat.is-open { display: flex; }
