@@ -11,6 +11,7 @@
   --brand-lime:  #cef26d;
   --brand-sky:   #8dc2ff;
   --brand-paper: #f3f6ff;
+  --brand-blue-deep: #2f62a8; /* fill behind SMALL lime text, where #3770bf falls short of 4.5:1 */
 
   --color-paper:        var(--brand-paper);
   --color-paper-2:      #e8eefc;
@@ -52,6 +53,9 @@
   --text-xl:   1.875rem;
   --text-2xl:  2.375rem;
   --text-display: clamp(2.5rem, 4.6vw + 1rem, 4.5rem);
+  /* Page and section titles. Every size on the site comes from this scale (unslop pass 2026-12-03). */
+  --text-h1: clamp(2.25rem, 3.4vw + 1rem, 3.5rem);
+  --text-h2: clamp(1.875rem, 2.2vw + 1rem, 2.5rem);
   --text-btn:  1.1875rem; /* 19px bold: lime on blue is 3.9:1, which passes AA only at large-text size */
 
   --space-2xs: 0.25rem; --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1rem; --space-lg: 1.5rem; --space-xl: 2rem; --space-2xl: 3rem; --space-3xl: 4.5rem; --space-4xl: 6.5rem;

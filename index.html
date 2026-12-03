@@ -3,25 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script data-theme-init>(function(){var d=document.documentElement,k="kadua-theme",s=null;try{s=localStorage.getItem(k)}catch(e){}var m=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;function apply(){var t=s||(m&&m.matches?"dark":"light");d.setAttribute("data-theme",t);var c=t==="dark"?"#0d1828":"#f3f6ff",ms=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<ms.length;i++)ms[i].setAttribute("content",c)}window.kaduaTheme=function(t){s=t;try{localStorage.setItem(k,t)}catch(e){}apply()};apply();if(m&&m.addEventListener)m.addEventListener("change",function(){if(!s)apply()});document.addEventListener("DOMContentLoaded",apply)})();</script>
+<meta name="robots" content="noindex, nofollow">
 <title>Kadua: find mental wellness support in Metro Manila</title>
 <meta name="description" content="Kadua puts four starting points on one page: a checked directory of professionals, self-care guides, hobby communities, and confirmed crisis lines. Free, no account needed.">
-<link rel="stylesheet" href="css/site.css?v=20261114d">
+<link rel="stylesheet" href="css/site.css?v=20261203s">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f3f6ff">
+<meta name="theme-color" content="#f3f6ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1828" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="css/extras.css?v=20261203s">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Kadua">
 </head>
 <body class="has-sticky is-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="wordmark" href="index.html" aria-label="Kadua home"><img src="img/brand/kadua-logo-blue-notag.svg" alt="" width="752" height="398"></a>
+    <a class="wordmark" href="index.html" aria-label="Kadua home"><img class="logo-day" src="img/brand/kadua-logo-blue-notag.svg" alt="" width="752" height="398"><img class="logo-night" src="img/brand/kadua-logo-light-notag.svg" alt="" width="752" height="398"></a>
     <ul class="nav__links">
       <li><a href="find-support.html">Find support</a></li>
       <li><a href="free-consult.html">Free consult</a></li>
       <li><a href="self-care.html">Self-care</a></li>
       <li><a href="community.html">Community</a></li>
+      <li><a href="blog/index.html">Blog</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
     <div class="nav__right">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a class="btn btn--urgent" href="immediate-help.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Need help now</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nav-toggle__label">Menu</span></button>
     </div>
@@ -29,11 +38,14 @@
   <nav class="sheet" id="site-menu" aria-label="Sections">
     <div class="wrap"><ul>
       <li><a href="find-support.html">Find support</a></li>
-      <li><a href="free-consult.html">Free consultation</a></li>
+      <li><a href="free-consult.html">Free consult</a></li>
       <li><a href="self-care.html">Self-care</a></li>
       <li><a href="community.html">Community</a></li>
-      <li><a href="immediate-help.html">Immediate help</a></li>
-      <li><a href="about.html">About Kadua</a></li>
+      <li><a href="blog/index.html">Blog</a></li>
+      <li><a href="plans.html">Plans</a></li>
+      <li><a href="get-the-app.html">Get the app</a></li>
+      <li><a href="immediate-help.html">Need help now</a></li>
+      <li><a href="about.html">About</a></li>
     </ul></div>
   </nav>
 </header>
@@ -59,7 +71,7 @@
   </section>
 
   <div class="wrap"><div class="trust" data-reveal>
-    <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Free, no account, nothing stored about you</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Free, no account, nothing collected</span>
     <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Hotlines confirmed with their operators and rechecked every 90 days</span>
   </div></div>
 
@@ -84,6 +96,34 @@
           <div class="door__body"><h3>Immediate Help</h3><span class="door__fil">Agarang tulong</span><p>Confirmed crisis and emergency lines, with a plain explanation of what happens when you call.</p><span class="door__cta">See the numbers</span></div>
         </a></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section film" id="film">
+    <div class="wrap film__wrap">
+      <div class="film__text" data-reveal>
+        <h2>Kadua in 38 seconds</h2>
+        <p class="lede">It's 11:48 PM, you can't sleep, and every search sends you somewhere different. Here's what Kadua does instead.</p>
+        <details class="film__words"><summary>Read what the video says</summary>
+          <ol>
+            <li>11:48 PM. "Isa pang gabi na hindi makatulog." A late-night search turns up dead ends.</li>
+            <li>"Help exists. It's just everywhere."</li>
+            <li>Kadua walks in: "Kamusta ka? Anong kailangan mo ngayon?"</li>
+            <li>"Four doors. Pick one." Professional Support, Self-Care, Community and Hobbies, Immediate Help.</li>
+            <li>"Libreng konsulta? Tap a pin." The free-consult map opens a Quezon City health center.</li>
+            <li>"If you need help right now. You don't need the right words." The NCMH Crisis Hotline: 1553, 0919-057-1553, 0917-899-8727. Every number checked.</li>
+            <li>Free. No account. Nothing collected.</li>
+            <li>Kadua, Kasama sa Bawat Hakbang. In danger right now? Call 911 or NCMH 1553.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="film__frame d2" data-reveal>
+        <video controls playsinline preload="none" poster="video/kadua-film-poster.jpg?v=2" width="1280" height="720" aria-label="Kadua in 38 seconds, a short video with music and sound effects">
+          <source src="video/kadua-film-720.mp4" type="video/mp4">
+          <a href="video/kadua-film-720.mp4">Download the Kadua video (MP4, 2.6 MB)</a>
+        </video>
+        <button class="film__play" type="button" hidden aria-label="Play the Kadua video, 38 seconds, with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Play &middot; 0:38</span></button>
+      </div>
     </div>
   </section>
 
@@ -124,6 +164,16 @@
         <div><img src="img/music-session-800.jpg" srcset="img/music-session-800.jpg 800w, img/music-session-1600.jpg 1600w" sizes="(min-width: 56rem) 22vw, 50vw" width="800" height="534" alt="People singing and playing instruments together" loading="lazy"></div>
       </div>
     </div>
+    <div class="wrap"><div class="gstrip" data-reveal>
+      <div class="gstrip__head">
+        <div><h3>Groups you could join this week</h3><p>Sample listings. Swipe to see more.</p></div>
+        <div class="gstrip__nav">
+          <button type="button" class="kx" data-dir="-1" aria-label="Previous groups" aria-controls="home-groups"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="kx" data-dir="1" aria-label="More groups" aria-controls="home-groups"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <ul class="gstrip__track" id="home-groups" aria-label="Sample community groups"></ul>
+    </div></div>
   </section>
 
   <section class="section">
@@ -154,6 +204,27 @@
     </div>
   </section>
 
+  <!-- phase2:home -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head" data-reveal><h2>From the blog</h2><p>A new post every Monday. <a href="blog/index.html">See all posts</a>.</p></div>
+      <ul class="cards cards--3" data-limit="3">
+<li data-publish="2027-01-18"><a class="card" href="blog/therapy-myths-ph.html"><time datetime="2027-01-18">January 18, 2027</time><h3>7 therapy myths in the Philippines, answered</h3><p>Is therapy only for &#x27;baliw&#x27;? Will they tell others? Are meds forever? Common myths about therapy and psychiatrists in the Philippines, answered.</p></a></li>
+<li data-publish="2027-01-11"><a class="card" href="blog/burnout-school-and-work.html"><time datetime="2027-01-11">January 11, 2027</time><h3>Burnout at school and work: what it is and how to recover</h3><p>WHO&#x27;s definition of burnout, why students get it too, how it differs from a bad week, and recovery steps you can start this week.</p></a></li>
+<li data-publish="2027-01-04"><a class="card" href="blog/free-mental-health-services-ph.html"><time datetime="2027-01-04">January 4, 2027</time><h3>Free mental health services in the Philippines: where to start</h3><p>What the Mental Health Act means for you, the 24/7 NCMH crisis line, free consults in Metro Manila, and how PhilHealth&#x27;s outpatient package works.</p></a></li>
+<li data-publish="2026-12-28"><a class="card" href="blog/talking-to-family-about-mental-health.html"><time datetime="2026-12-28">December 28, 2026</time><h3>How to talk to your Filipino family about mental health</h3><p>Telling Mama or Papa you&#x27;re struggling can feel harder than telling a stranger. How to pick the moment, what to say, and what to do if it goes badly.</p></a></li>
+<li data-publish="2026-12-21"><a class="card" href="blog/sleep-and-your-mind.html"><time datetime="2026-12-21">December 21, 2026</time><h3>Sleep and your mental health: practical steps that help</h3><p>Why bad sleep and a heavy mind feed each other, what a big 2021 review found, and simple steps for students, commuters, and night-shift workers.</p></a></li>
+<li data-publish="2026-12-14"><a class="card" href="blog/hiya-and-asking-for-help.html"><time datetime="2026-12-14">December 14, 2026</time><h3>Hiya, &quot;arte lang &#x27;yan,&quot; and why asking for help is normal</h3><p>Why many Filipinos wait until it&#x27;s bad before getting mental health help, what research says about hiya and stigma, and what a small first step looks like.</p></a></li>
+<li data-publish="2026-12-07"><a class="card" href="blog/stress-or-anxiety.html"><time datetime="2026-12-07">December 7, 2026</time><h3>Stress or anxiety? How to tell, and when to talk to someone</h3><p>Stress, anxiety, and an anxiety disorder aren&#x27;t the same thing. Plain signs it&#x27;s time to talk to a professional, without self-diagnosing.</p></a></li>
+<li data-publish="2026-11-30"><a class="card" href="blog/holiday-stress-pasko.html"><time datetime="2026-11-30">November 30, 2026</time><h3>Holiday stress sa Pasko: small ways to cope this season</h3><p>Gastos, awkward Noche Buena questions, grief, family abroad. Why Pasko can feel heavy, and small things that help this December.</p></a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section pt-0"><div class="wrap"><div class="letter-band" data-reveal>
+    <div><h2>One useful read every Monday</h2><p>The new post or guide in your inbox once a week. Free, short, leave any time.</p></div>
+    <div data-letter></div>
+  </div></div></section>
+<!-- /phase2:home -->
   <section class="section">
     <div class="wrap">
       <div class="section__head" data-reveal><h2>Common questions</h2></div>
@@ -161,7 +232,7 @@
         <details><summary>Does Kadua cost anything?</summary><p>No. Searching the directory, reading the guides, and using the Immediate Help page are free, and there is no account. Professionals and partner institutions pay for listings and sessions, which is what keeps the site free for you.</p></details>
         <details><summary>Are the professionals real and licensed?</summary><p>Every listing will go through a license check with the Professional Regulation Commission, a contact check, and a spot-check by a licensed adviser, and will carry the date it was last checked. Right now the directory shows clearly labelled sample entries while the first real listings clear that process.</p></details>
         <details><summary>Is this therapy or counseling?</summary><p>No. Kadua lists and refers. Nothing here diagnoses you or treats you. The guides are information, and the professionals you reach through the directory are the ones who provide care.</p></details>
-        <details><summary>What do you do with my information?</summary><p>The site itself has no accounts and stores nothing about you. The only information Kadua holds comes through its forms, which run under a privacy notice and consent; we keep only what a form asks for, for the purpose it states, and delete it when you ask. <a href="about.html#privacy">Read the privacy note</a>.</p></details>
+        <details><summary>What do you do with my information?</summary><p>Nothing. Kadua has no accounts, no analytics and no cookies, and the forms in this build are demos that send nothing. A few settings stay on your own device, and you can clear them. <a href="privacy.html">Read the privacy page</a>.</p></details>
       </div>
     </div>
   </section>
@@ -178,7 +249,8 @@
         <ul>
           <li><a href="find-support.html">Find support</a></li>
           <li><a href="free-consult.html">Free consultation</a></li>
-          <li><a href="self-care.html">Self-care guides</a></li>
+          <li><a href="self-care.html">Self-care kit</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
           <li><a href="community.html">Community and hobbies</a></li>
           <li><a href="immediate-help.html">Immediate help</a></li>
         </ul>
@@ -187,9 +259,11 @@
         <h3>Kadua</h3>
         <ul>
           <li><a href="about.html">About Kadua</a></li>
-          <li><a href="about.html#privacy">Your information</a></li>
+          <li><a href="plans.html">Plans and paid guides</a></li>
+          <li><a href="get-the-app.html">Get the app</a></li>
+          <li><a href="privacy.html">Your information</a></li>
           <li><a href="about.html#limits">What Kadua is not</a></li>
-          <li><a href="#" data-form="feedback">Report a wrong number or link</a></li>
+          <li><a href="#" data-report="">Report a problem or contact us</a></li>
         </ul>
       </div>
     </div>
@@ -204,10 +278,11 @@
   <span>Kailangan mo ba ng tulong ngayon?</span>
   <a class="btn btn--urgent" href="immediate-help.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Need help now</a>
 </aside>
-<script src="js/config.js?v=20261114d"></script>
+<script src="js/config.js?v=20261203s"></script>
 <script src="data/providers.js"></script>
 <script src="data/communities.js"></script>
-<script src="js/site.js?v=20261114d"></script>
+<script src="js/site.js?v=20261203s"></script>
 <script src="js/motion.js"></script>
+<script src="js/extras.js?v=20261203s"></script>
 </body>
 </html>
