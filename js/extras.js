@@ -1,4 +1,4 @@
-// Kadua Phase 2: chat (Kadua Guide), report form, weekly-letter prompt, paid guides and the
+// Kadua Phase 2: chat (Gaby, the Kadua Guide), report form, weekly-letter prompt, paid guides and the
 // GCash DEMO checkout, installable app, and the weekly blog. No tracking: everything that is
 // remembered stays in this browser's localStorage and can be cleared from the Plans page.
 (function () {
@@ -322,9 +322,41 @@
     else { var p = document.createElement("p"); p.className = "form-note"; p.textContent = "The Android download (APK) is published together with the Kadua domain. Until then, use Install above: it gives you the same app."; apk.replaceWith(p); }
   }
 
-  // ---------- Kadua Guide chat ----------
+  // ---------- Kadua Guide chat, with Gaby ----------
   if (body.classList.contains("is-help")) return;
-  var launcher = el('<button class="chat-launch" type="button" aria-haspopup="dialog" aria-controls="kchat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span>Ask Kadua</span></button>');
+  // Gaby, the guide's mascot: a shaded SVG (gradients give the 3D, clay look) animated with CSS in
+  // css/extras.css. The gradients live once in a hidden sprite: a gradient inside an SVG that is
+  // display:none stops painting everywhere, and the launcher is hidden on phones.
+  var GABY_DEFS = '<svg class="gaby-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs>' +
+    '<radialGradient id="gb-body" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#dcedff"/><stop offset=".5" stop-color="#8dc2ff"/><stop offset="1" stop-color="#5a95e2"/></radialGradient>' +
+    '<linearGradient id="gb-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dc2ff"/><stop offset="1" stop-color="#5a95e2"/></linearGradient>' +
+    '<radialGradient id="gb-face" cx=".42" cy=".3" r=".8"><stop offset="0" stop-color="#5592de"/><stop offset=".55" stop-color="#3770bf"/><stop offset="1" stop-color="#244f8f"/></radialGradient>' +
+    '<radialGradient id="gb-eye" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#f7ffd9"/><stop offset=".5" stop-color="#cef26d"/><stop offset="1" stop-color="#a3ca38"/></radialGradient>' +
+    '<radialGradient id="gb-cheek"><stop offset=".7" stop-color="#ffb7df"/><stop offset="1" stop-color="#ffb7df" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="gb-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#edff9c"/><stop offset="1" stop-color="#b2da30"/></linearGradient>' +
+    '<radialGradient id="gb-shadow"><stop offset="0" stop-color="#1f4f8f" stop-opacity=".38"/><stop offset="1" stop-color="#1f4f8f" stop-opacity="0"/></radialGradient>' +
+    '</defs></svg>';
+  var GABY_EAR = '<path d="M29 35 L46 41 L30.5 50 Z" fill="url(#gb-body)" stroke="url(#gb-body)" stroke-width="8" stroke-linejoin="round"/>' +
+    '<path d="M30.8 37.8 L41.5 42 L32.6 47 Z" fill="#3770bf" stroke="#3770bf" stroke-width="4" stroke-linejoin="round"/>';
+  var GABY_BODY = '<ellipse class="g-shadow" cx="60" cy="108" rx="30" ry="4.5" fill="url(#gb-shadow)"/><g class="g-hop"><g class="g-bob">' +
+    '<g class="g-sprout"><path d="M60 41C60 36.5 59.6 33.5 60.2 29.5" fill="none" stroke="#b5db3a" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M59.2 35.6C57.6 28.6 52.6 24.6 46.6 24.4C46.4 30.8 50.8 35.4 59.2 35.6Z" fill="url(#gb-leaf)"/>' +
+    '<path d="M60.6 32.6C61.8 25.6 66.4 21.8 74.6 21.9C75 28.8 70.2 33.4 60.6 32.6Z" fill="url(#gb-leaf)"/>' +
+    '<path d="M57.6 34.4C55 30.4 52 27.6 48.6 26.2M62.2 31.4C65 27.6 68.4 25 72.6 23.8" fill="none" stroke="#f6ffd6" stroke-width=".9" stroke-linecap="round" opacity=".8"/></g>' +
+    '<g class="g-ear">' + GABY_EAR + '</g><g transform="translate(120 0) scale(-1 1)"><g class="g-ear g-ear--r">' + GABY_EAR + '</g></g>' +
+    '<rect x="33" y="86" width="15" height="19" rx="7.5" fill="url(#gb-foot)"/><rect x="72" y="86" width="15" height="19" rx="7.5" fill="url(#gb-foot)"/>' +
+    '<ellipse cx="60" cy="70" rx="37" ry="31" fill="url(#gb-body)"/>' +
+    '<ellipse cx="44" cy="50" rx="11" ry="4.6" fill="#fff" opacity=".5" transform="rotate(-28 44 50)"/>' +
+    '<ellipse cx="60" cy="68" rx="28" ry="23.5" fill="url(#gb-face)"/>' +
+    '<ellipse cx="60" cy="68" rx="28" ry="23.5" fill="none" stroke="#1d4480" stroke-opacity=".35" stroke-width="1.2"/>' +
+    '<g class="g-look"><g class="g-eyes"><ellipse cx="48" cy="63" rx="7.3" ry="9.5" fill="url(#gb-eye)"/><ellipse cx="72" cy="63" rx="7.3" ry="9.5" fill="url(#gb-eye)"/>' +
+    '<circle cx="45.6" cy="59" r="2.2" fill="#fff"/><circle cx="69.6" cy="59" r="2.2" fill="#fff"/>' +
+    '<circle cx="50.2" cy="67.6" r="1" fill="#fff" opacity=".8"/><circle cx="74.2" cy="67.6" r="1" fill="#fff" opacity=".8"/></g></g>' +
+    '<ellipse cx="36.5" cy="77" rx="6.4" ry="5" fill="url(#gb-cheek)"/><ellipse cx="83.5" cy="77" rx="6.4" ry="5" fill="url(#gb-cheek)"/>' +
+    '</g></g>';
+  function gaby(cls) { return '<svg class="gaby ' + (cls || "") + '" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + GABY_BODY + "</svg>"; }
+  document.body.appendChild(el(GABY_DEFS));
+  var launcher = el('<button class="chat-launch" type="button" aria-haspopup="dialog" aria-controls="kchat">' + gaby("gaby--btn") + '<span>Ask Gaby</span></button>');
   document.body.appendChild(launcher);
   var panel = null, bot = null, log, input, chips;
   function bold(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
@@ -345,7 +377,7 @@
     (ids || []).forEach(function (id) {
       var it = bot && bot.byId[id]; if (!it) return;
       var b = el('<button type="button" class="chip">' + esc(it.chip || it.q[0]) + "</button>");
-      b.addEventListener("click", function () { say("me", esc(it.chip || it.q[0])); chips.innerHTML = ""; typeThen(lenOf(it, lastLang), function () { answerIntent(it, lastLang); }); });
+      b.addEventListener("click", function () { say("me", esc(it.chip || it.q[0])); chips.innerHTML = ""; calm = false; typeThen(lenOf(it, lastLang), function () { answerIntent(it, lastLang); }); afterReply({ type: "intent", intent: it }); });
       chips.appendChild(b);
     });
   }
@@ -359,7 +391,17 @@
     c.appendChild(el('<a class="btn btn--sm" href="' + ROOT + 'immediate-help.html">Open Immediate Help</a>'));
     return c;
   }
+  // Gaby's moods: thinking while a reply is on its way, happy on friendly moments, calm (slow
+  // breathing, no bouncing) after a crisis card. All motion stops under reduced motion.
+  var HAPPY = ["greeting", "thanks", "feel-better", "gaby-name", "gaby-what", "gaby-love", "hug", "bye"], moodTimer = 0, calm = false;
+  function setMood(m) {
+    if (!panel) return;
+    clearTimeout(moodTimer);
+    panel.querySelectorAll(".gaby").forEach(function (g) { g.classList.remove("is-thinking", "is-happy", "is-calm", "is-listening"); if (m) g.classList.add("is-" + m); });
+    if (m === "happy") moodTimer = setTimeout(function () { setMood(calm ? "calm" : null); }, 1600);
+  }
   function crisis(lang) {
+    calm = true; setMood("calm");
     var t = lang === "fil"
       ? "Salamat at sinabi mo ito. Hindi ako tao at hindi kita masasamahan sa tawag, pero may mga taong sasagot ngayon mismo, 24/7. <strong>Tumawag ka sa isa sa mga ito.</strong> Kung may panganib na ngayon, 911."
       : "Thank you for telling me. I'm an automated helper, not a person, so I can't stay with you, but these lines have real people answering right now, 24/7. <strong>Please call one of them.</strong> If you're in danger this minute, call 911.";
@@ -440,7 +482,30 @@
     else extra = linkRow(it.links);
     say("bot", bold(a), extra);
     setChips(it.next && it.next.length ? it.next : bot.kb.welcome.next);
+    setMood(HAPPY.indexOf(it.id) >= 0 ? "happy" : (calm ? "calm" : null));
   }
+  // Long chat: Gaby is a program, so after a long or heavy talk she hands off to real places from
+  // the checked list (data/clinics.js, chosen in js/guide-bot.js) and the hotlines. Never invents one.
+  function handoff() {
+    var lc = bot.kb.longChat, fil = lastLang === "fil", place = bot.s && bot.s.place;
+    var pick = bot.facilitiesFor(window.KADUA_CLINICS || [], place, 3);
+    var card = el('<div class="msg__places"></div>');
+    if (pick.near) card.appendChild(el('<p class="pl__head">' + esc((fil ? lc.near_fil : lc.near).replace("{place}", place.n)) + "</p>"));
+    pick.list.forEach(function (x) {
+      var c = x.c, free = c.free === "residents" ? (fil ? "libre para sa taga-" : "free for residents of ") + c.city : c.free === "referral" ? (fil ? "libre, may referral" : "free, by referral") : (fil ? "libre" : "free");
+      var where = c.city === "Online" ? "Online" : c.city;
+      var p = el('<div class="pl"><b>' + esc(c.name) + '</b><span>' + esc(where + " · " + free + (x.km ? " · ~" + Math.round(x.km) + " km" : "")) + '</span><div class="pl__acts"></div></div>');
+      var acts = p.querySelector(".pl__acts");
+      if (c.phones && c.phones[0]) acts.appendChild(el('<a class="btn btn--sm" href="tel:' + esc(c.phones[0].tel) + '">' + (fil ? "Tumawag" : "Call") + "</a>"));
+      if (c.link) acts.appendChild(el('<a class="btn btn--ghost btn--sm" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.linkLabel || (fil ? "Paano mag-book" : "How to book")) + "</a>"));
+      card.appendChild(p);
+    });
+    card.appendChild(el('<a class="btn btn--sm" href="' + ROOT + 'free-consult.html">' + (fil ? "Lahat ng libreng konsulta" : "All free consults") + "</a>"));
+    say("bot", bold(fil ? lc.a_fil : lc.a), card);
+    say("bot", bold(fil ? lc.after_a_fil : lc.after_a));
+    setChips(lc.next);
+  }
+  function afterReply(r) { if (bot.note(r)) typeThen(400, handoff); }
   // A short typing pause so replies read like a conversation, not a flash. The header still says
   // plainly that this is an automated helper. Crisis replies never wait: they show at once.
   var lastLang = "en", gen = 0, queue = Promise.resolve(), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -451,9 +516,10 @@
     queue = queue.then(function () {
       if (g !== gen) return;
       return new Promise(function (res) {
-        var dots = el('<div class="msg msg--bot msg--typing" role="status" aria-label="Kadua Guide is typing"><div class="msg__b"><span></span><span></span><span></span></div></div>');
+        setMood("thinking");
+        var dots = el('<div class="msg msg--bot msg--typing" role="status" aria-label="Gaby is typing"><div class="msg__b"><span></span><span></span><span></span></div></div>');
         log.appendChild(dots); scrollLog();
-        setTimeout(function () { dots.remove(); if (g === gen) fn(); res(); }, reduce ? Math.min(ms, 500) : ms);
+        setTimeout(function () { dots.remove(); setMood(calm ? "calm" : null); if (g === gen) fn(); res(); }, reduce ? Math.min(ms, 500) : ms);
       });
     });
   }
@@ -461,20 +527,23 @@
     say("me", esc(text));
     var r = bot.reply(text);
     if (r.lang) lastLang = r.lang;
-    if (r.type === "crisis") { gen++; queue = Promise.resolve(); log.querySelectorAll(".msg--typing").forEach(function (d) { d.remove(); }); return crisis(r.lang); }
-    chips.innerHTML = "";
-    if (r.type === "intent") return typeThen(lenOf(r.intent, r.lang), function () { answerIntent(r.intent, r.lang); });
-    if (r.type === "place") return typeThen(500, function () { placeAnswer(r); });
-    if (r.type === "feelings") { var fe = bot.kb.feelings; return typeThen(lenOf(fe, r.lang), function () { say("bot", bold(r.lang === "fil" && fe.a_fil ? fe.a_fil : fe.a)); setChips(fe.next); }); }
-    var fb = bot.kb.fallback;
-    typeThen(lenOf(fb, r.lang), function () {
-      say("bot", bold(r.lang === "fil" && fb.a_fil ? fb.a_fil : fb.a));
-      setChips((r.alts && r.alts.length ? r.alts : []).concat(fb.next || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4));
-    });
+    if (r.type === "crisis") { bot.note(r); gen++; queue = Promise.resolve(); log.querySelectorAll(".msg--typing").forEach(function (d) { d.remove(); }); return crisis(r.lang); }
+    chips.innerHTML = ""; calm = false;
+    if (r.type === "intent") typeThen(lenOf(r.intent, r.lang), function () { answerIntent(r.intent, r.lang); });
+    else if (r.type === "place") typeThen(500, function () { placeAnswer(r); });
+    else if (r.type === "feelings") { var fe = bot.kb.feelings; typeThen(lenOf(fe, r.lang), function () { say("bot", bold(r.lang === "fil" && fe.a_fil ? fe.a_fil : fe.a)); setChips(fe.next); }); }
+    else {
+      var fb = bot.kb.fallback;
+      typeThen(lenOf(fb, r.lang), function () {
+        say("bot", bold(r.lang === "fil" && fb.a_fil ? fb.a_fil : fb.a));
+        setChips((r.alts && r.alts.length ? r.alts : []).concat(fb.next || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4));
+      });
+    }
+    afterReply(r);
   }
   function build() {
     panel = el('<div class="kchat" id="kchat" role="dialog" aria-modal="false" aria-labelledby="kchat-t">' +
-      '<div class="kchat__head"><div><h2 id="kchat-t">Kadua Guide</h2><p>Automated, not a person. Nothing you type is saved.</p></div><button class="kx" type="button" aria-label="Close chat">&times;</button></div>' +
+      '<div class="kchat__head"><div class="kchat__who">' + gaby("gaby--head") + '<div><h2 id="kchat-t">Gaby</h2><p>Kadua\'s guide. A program, not a person. Nothing you type is saved.</p></div></div><button class="kx" type="button" aria-label="Close chat">&times;</button></div>' +
       '<div class="kchat__log" aria-live="polite"></div><div class="kchat__chips"></div>' +
       '<form class="kchat__form"><label for="kchat-in" class="visually-hidden">Your message</label><input id="kchat-in" type="text" autocomplete="off" maxlength="300" placeholder="Type a question, English or Filipino"><button class="btn btn--sm" type="submit">Send</button></form>' +
       '<a class="kchat__urgent" href="' + ROOT + 'immediate-help.html">In danger or need a person now? Call 911 or 1553</a></div>');
@@ -482,12 +551,14 @@
     log = panel.querySelector(".kchat__log"); chips = panel.querySelector(".kchat__chips"); input = panel.querySelector("input");
     panel.querySelector(".kx").addEventListener("click", closeChat);
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") closeChat(); });
+    input.addEventListener("input", function () { if (!calm) setMood(input.value ? "listening" : null); });
     panel.querySelector("form").addEventListener("submit", function (e) {
       e.preventDefault(); var v = input.value.trim(); if (!v || !bot) return; input.value = ""; handle(v);
     });
     say("bot", "Loading...");
     Promise.all([loadScript("data/hotlines.js"), loadScript("data/clinics.js"), loadScript("data/guide-kb.js"), loadScript("js/guide-bot.js")]).then(function () {
-      log.innerHTML = ""; bot = new window.KaduaBot(window.KADUA_KB);
+      log.innerHTML = ""; bot = new window.KaduaBot(window.KADUA_KB); bot.newSession();
+      log.appendChild(el('<div class="gaby-hello">' + gaby("gaby--hello is-happy") + "</div>"));
       say("bot", bold(bot.kb.welcome.a)); setChips(bot.kb.welcome.next);
     }).catch(function () { log.innerHTML = ""; say("bot", 'The guide couldn\'t load. You can still <a href="' + ROOT + 'find-support.html">find support</a> or <a href="' + ROOT + 'immediate-help.html">get help now</a>.'); });
   }
@@ -502,10 +573,10 @@
   function closeChat() { panel.classList.remove("is-open"); body.classList.remove("chat-open"); launcher.setAttribute("aria-expanded", "false"); (opener.offsetParent ? opener : launcher).focus(); }
   launcher.setAttribute("aria-expanded", "false");
   launcher.addEventListener("click", function () { opener = launcher; panel && panel.classList.contains("is-open") ? closeChat() : openChat(); });
-  // Phones: Ask Kadua sits in the help bar beside Need help now instead of floating over the page.
+  // Phones: Ask Gaby sits in the help bar beside Need help now instead of floating over the page.
   var helpBar = document.querySelector(".cta-sticky");
   if (helpBar) {
-    helpBar.insertBefore(el('<button class="btn btn--ghost chat-bar" type="button" data-open-chat aria-haspopup="dialog" aria-controls="kchat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg> Ask Kadua</button>'), helpBar.firstChild);
+    helpBar.insertBefore(el('<button class="btn btn--ghost chat-bar" type="button" data-open-chat aria-haspopup="dialog" aria-controls="kchat">' + gaby("gaby--bar") + ' Ask Gaby</button>'), helpBar.firstChild);
     body.classList.add("has-chat-bar");
   }
   document.querySelectorAll("[data-open-chat]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); opener = b; openChat(); }); });

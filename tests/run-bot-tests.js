@@ -33,4 +33,25 @@ console.log(`intents: ${right}/${cases.intent_cases.length} (${pct}%)`);
 if (process.argv.includes("-v")) wrong.forEach((w) => console.log("  WRONG:", w));
 else if (wrong.length) console.log("  (run with -v to list misses)");
 if (pct < 90) fail++;
+
+// Long-chat hand-off: Gaby sends people to real places once a chat runs long or heavy.
+const lc = kb.longChat, clinics = (() => { const sb = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(root, "data/clinics.js"), "utf8"), sb); return sb.window.KADUA_CLINICS; })();
+const names = new Set(clinics.map((c) => c.name));
+(lc.defaults || []).forEach((n) => { if (!names.has(n)) { console.log("BAD longChat default (not in data/clinics.js):", n); fail++; } });
+(lc.heavy || []).forEach((n) => { if (!ids.has(n)) { console.log("BAD longChat heavy id", n); fail++; } });
+(lc.next || []).forEach((n) => { if (!ids.has(n)) { console.log("BAD longChat next id", n); fail++; } });
+function run(msgs) { bot.newSession(); return msgs.map((t) => bot.note(bot.reply(t))); }
+const checks = [
+  ["light chat hands off at message " + lc.after, run(Array(lc.after).fill("magkano po")).indexOf(true) === lc.after - 1],
+  ["heavy chat hands off after " + lc.heavyAfter + " heavy messages", run(["malungkot ako", "nag iisa ako", "pagod na pagod ako"]).indexOf(true) === lc.heavyAfter - 1],
+  ["no hand-off right after a crisis card", run(["malungkot ako", "nag iisa ako", "i want to die", "malungkot ako"]).every((x) => !x)],
+  ["hands off again after " + lc.every + " more", (() => { const r = run(Array(lc.after + lc.every).fill("magkano po")); return r.filter(Boolean).length === 2; })()],
+];
+const bac = bot.placeByName("Bacoor"), far = bot.placeByName("Visayas");
+const fBac = bot.facilitiesFor(clinics, bac), fNone = bot.facilitiesFor(clinics, null), fFar = bot.facilitiesFor(clinics, far);
+checks.push(["Bacoor gets nearby checked clinics first", fBac.near > 0 && fBac.list.every((x) => names.has(x.c.name))]);
+checks.push(["Bacoor never gets a residents-only clinic from another city", fBac.list.every((x) => x.c.free !== "residents" || x.c.city === "Bacoor")]);
+checks.push(["unknown place gets the defaults", fNone.near === 0 && fNone.list.map((x) => x.c.name).join() === lc.defaults.join()]);
+checks.push(["far province falls back to the defaults", fFar.near === 0 && fFar.list.length === lc.defaults.length]);
+checks.forEach(([n, ok]) => { console.log((ok ? "ok   " : "FAIL ") + n); if (!ok) fail++; });
 process.exit(fail ? 1 : 0);
