@@ -352,7 +352,7 @@
     '<g class="g-look"><g class="g-eyes"><ellipse cx="48" cy="63" rx="7.3" ry="9.5" fill="url(#gb-eye)"/><ellipse cx="72" cy="63" rx="7.3" ry="9.5" fill="url(#gb-eye)"/>' +
     '<circle cx="45.6" cy="59" r="2.2" fill="#fff"/><circle cx="69.6" cy="59" r="2.2" fill="#fff"/>' +
     '<circle cx="50.2" cy="67.6" r="1" fill="#fff" opacity=".8"/><circle cx="74.2" cy="67.6" r="1" fill="#fff" opacity=".8"/></g></g>' +
-    '<ellipse cx="36.5" cy="77" rx="6.4" ry="5" fill="url(#gb-cheek)"/><ellipse cx="83.5" cy="77" rx="6.4" ry="5" fill="url(#gb-cheek)"/>' +
+    '<ellipse class="g-cheek" cx="36.5" cy="77" rx="6.4" ry="5" fill="url(#gb-cheek)"/><ellipse class="g-cheek" cx="83.5" cy="77" rx="6.4" ry="5" fill="url(#gb-cheek)"/>' +
     '</g></g>';
   function gaby(cls) { return '<svg class="gaby ' + (cls || "") + '" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + GABY_BODY + "</svg>"; }
   document.body.appendChild(el(GABY_DEFS));
@@ -361,8 +361,33 @@
   var panel = null, bot = null, log, input, chips;
   function bold(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
   function scrollLog() { log.scrollTop = log.scrollHeight; }
+  // Gaby's avatar sits beside her messages like a profile picture. CSS shows it only on the last
+  // message of each run, and only the newest one animates, so a long chat never has dozens moving.
+  function avatar(cls) { return '<span class="msg__av" aria-hidden="true">' + gaby("gaby--av is-live " + (cls || "")) + "</span>"; }
+  function liveAvatar(m) { log.querySelectorAll(".msg__av .gaby.is-live").forEach(function (g) { if (!m.contains(g)) g.classList.remove("is-live"); }); }
+  // Tap Gaby (the big one on the first message, or the header one) and she reacts: a jump, a 3D
+  // spin, a wiggle, the sprout blooming, a blush with hearts, in turn. Nothing under reduced motion.
+  var REACT = ["jump", "spin", "wiggle", "bloom", "love"], reactN = 0;
+  function react(btn) {
+    var g = btn.querySelector(".gaby"); if (!g || reduce) return;
+    var name = REACT[reactN++ % REACT.length];
+    g.classList.remove("is-happy"); REACT.forEach(function (x) { g.classList.remove("do-" + x); });
+    void g.getBoundingClientRect();
+    g.classList.add("do-" + name);
+    clearTimeout(btn._t); btn._t = setTimeout(function () { g.classList.remove("do-" + name); }, 1200);
+    var glyph = name === "love" ? "\u2665" : "\u2726", colors = ["#ff8fc8", "#8dc2ff", "#3770bf", "#b5db3a"];
+    for (var i = 0; i < 7; i++) {
+      var sp = document.createElement("span"); sp.className = "gaby-spark"; sp.setAttribute("aria-hidden", "true"); sp.textContent = glyph;
+      sp.style.setProperty("--dx", Math.round(Math.random() * 110 - 55) + "px");
+      sp.style.setProperty("--dy", Math.round(-30 - Math.random() * 60) + "px");
+      sp.style.setProperty("--rot", Math.round(Math.random() * 80 - 40) + "deg");
+      sp.style.color = colors[i % colors.length];
+      btn.appendChild(sp); setTimeout(function (n) { return function () { n.remove(); }; }(sp), 1100);
+    }
+  }
   function say(who, html, extra) {
-    var m = el('<div class="msg msg--' + who + '"><div class="msg__b">' + html + "</div></div>");
+    var m = el('<div class="msg msg--' + who + '">' + (who === "bot" ? avatar() : "") + '<div class="msg__b">' + html + "</div></div>");
+    if (who === "bot") liveAvatar(m);
     if (extra) m.appendChild(extra);
     log.appendChild(m); scrollLog(); return m;
   }
@@ -517,8 +542,8 @@
       if (g !== gen) return;
       return new Promise(function (res) {
         setMood("thinking");
-        var dots = el('<div class="msg msg--bot msg--typing" role="status" aria-label="Gaby is typing"><div class="msg__b"><span></span><span></span><span></span></div></div>');
-        log.appendChild(dots); scrollLog();
+        var dots = el('<div class="msg msg--bot msg--typing" role="status" aria-label="Gaby is typing">' + avatar("is-thinking") + '<div class="msg__b"><span></span><span></span><span></span></div></div>');
+        log.appendChild(dots); liveAvatar(dots); scrollLog();
         setTimeout(function () { dots.remove(); setMood(calm ? "calm" : null); if (g === gen) fn(); res(); }, reduce ? Math.min(ms, 500) : ms);
       });
     });
@@ -543,13 +568,14 @@
   }
   function build() {
     panel = el('<div class="kchat" id="kchat" role="dialog" aria-modal="false" aria-labelledby="kchat-t">' +
-      '<div class="kchat__head"><div class="kchat__who">' + gaby("gaby--head") + '<div><h2 id="kchat-t">Gaby</h2><p>Kadua\'s guide. A program, not a person. Nothing you type is saved.</p></div></div><button class="kx" type="button" aria-label="Close chat">&times;</button></div>' +
+      '<div class="kchat__head"><div class="kchat__who"><button type="button" class="gaby-tap gaby-tap--head" aria-label="Tap Gaby">' + gaby("gaby--head") + '</button><div><h2 id="kchat-t">Gaby</h2><p>Kadua\'s guide. A program, not a person. Nothing you type is saved.</p></div></div><button class="kx" type="button" aria-label="Close chat">&times;</button></div>' +
       '<div class="kchat__log" aria-live="polite"></div><div class="kchat__chips"></div>' +
       '<form class="kchat__form"><label for="kchat-in" class="visually-hidden">Your message</label><input id="kchat-in" type="text" autocomplete="off" maxlength="300" placeholder="Type a question, English or Filipino"><button class="btn btn--sm" type="submit">Send</button></form>' +
       '<a class="kchat__urgent" href="' + ROOT + 'immediate-help.html">In danger or need a person now? Call 911 or 1553</a></div>');
     document.body.appendChild(panel);
     log = panel.querySelector(".kchat__log"); chips = panel.querySelector(".kchat__chips"); input = panel.querySelector("input");
     panel.querySelector(".kx").addEventListener("click", closeChat);
+    var headTap = panel.querySelector(".gaby-tap--head"); headTap.addEventListener("click", function () { react(headTap); });
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") closeChat(); });
     input.addEventListener("input", function () { if (!calm) setMood(input.value ? "listening" : null); });
     panel.querySelector("form").addEventListener("submit", function (e) {
@@ -558,7 +584,9 @@
     say("bot", "Loading...");
     Promise.all([loadScript("data/hotlines.js"), loadScript("data/clinics.js"), loadScript("data/guide-kb.js"), loadScript("js/guide-bot.js")]).then(function () {
       log.innerHTML = ""; bot = new window.KaduaBot(window.KADUA_KB); bot.newSession();
-      log.appendChild(el('<div class="gaby-hello">' + gaby("gaby--hello is-happy") + "</div>"));
+      var hello = el('<button type="button" class="gaby-hello gaby-tap" aria-label="Tap Gaby to say hi" title="Tap me">' + gaby("gaby--hello is-happy") + "</button>");
+      hello.addEventListener("click", function () { react(hello); });
+      log.appendChild(hello);
       say("bot", bold(bot.kb.welcome.a)); setChips(bot.kb.welcome.next);
     }).catch(function () { log.innerHTML = ""; say("bot", 'The guide couldn\'t load. You can still <a href="' + ROOT + 'find-support.html">find support</a> or <a href="' + ROOT + 'immediate-help.html">get help now</a>.'); });
   }
