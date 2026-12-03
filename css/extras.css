@@ -96,7 +96,9 @@ body.chat-open .chat-launch { display: none; }
 .msg__av { position: absolute; left: 0; bottom: 0; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--color-paper-2); }
 .msg__av .gaby { width: 1.8rem; height: 1.8rem; }
 .msg--bot:has(+ .msg--bot) > .msg__av { visibility: hidden; }
-.msg__av .gaby:not(.is-live) * { animation: none !important; }
+.msg__av { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.msg__av .gaby .g-eyes, .msg__av .gaby .g-bob, .msg__av .gaby .g-shadow, .msg__av .gaby .g-sprout, .msg__av .gaby .g-ear { animation-delay: var(--d, 0s); }
+.msg__av .gaby-spark { font-size: .7rem; }
 .msg--bot .msg__b { background: var(--color-surface); border-bottom-left-radius: 0.3rem; box-shadow: 0 4px 14px -10px rgba(20, 40, 80, .4); }
 .msg--me { align-self: flex-end; }
 .msg--me .msg__b { background: var(--color-accent); color: var(--brand-paper); border-bottom-right-radius: 0.3rem; }

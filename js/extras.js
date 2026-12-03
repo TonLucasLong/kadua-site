@@ -362,8 +362,10 @@
   function bold(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
   function scrollLog() { log.scrollTop = log.scrollHeight; }
   // Gaby's avatar sits beside her messages like a profile picture. CSS shows it only on the last
-  // message of each run, and only the newest one animates, so a long chat never has dozens moving.
-  function avatar(cls) { return '<span class="msg__av" aria-hidden="true">' + gaby("gaby--av is-live " + (cls || "")) + "</span>"; }
+  // message of each run. Every avatar blinks and bobs on its own random timing (so they never move
+  // in sync) and reacts when tapped. It is a mouse/touch extra: keyboard users get the same
+  // reactions on the header and first-message Gaby, which are real buttons.
+  function avatar(cls) { return '<span class="msg__av" aria-hidden="true" style="--d:-' + (Math.random() * 5).toFixed(2) + 's">' + gaby("gaby--av is-live " + (cls || "")) + "</span>"; }
   function liveAvatar(m) { log.querySelectorAll(".msg__av .gaby.is-live").forEach(function (g) { if (!m.contains(g)) g.classList.remove("is-live"); }); }
   // Tap Gaby (the big one on the first message, or the header one) and she reacts: a jump, a 3D
   // spin, a wiggle, the sprout blooming, a blush with hearts, in turn. Nothing under reduced motion.
@@ -575,6 +577,7 @@
     document.body.appendChild(panel);
     log = panel.querySelector(".kchat__log"); chips = panel.querySelector(".kchat__chips"); input = panel.querySelector("input");
     panel.querySelector(".kx").addEventListener("click", closeChat);
+    log.addEventListener("click", function (e) { var av = e.target.closest && e.target.closest(".msg__av"); if (av) react(av); });
     var headTap = panel.querySelector(".gaby-tap--head"); headTap.addEventListener("click", function () { react(headTap); });
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") closeChat(); });
     input.addEventListener("input", function () { if (!calm) setMood(input.value ? "listening" : null); });
