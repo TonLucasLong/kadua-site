@@ -13,7 +13,8 @@
     mgkno: "magkano", tnx: "thanks", thx: "thanks", ty: "thanks", salamat: "thanks", plz: "please", pls: "please",
     therapist: "therapist", sikolohista: "psychologist", psych: "psychologist" };
   var FIL = ("ako ko ba po ng na mo ang sa hindi di gusto kasi lang naman yung mga paano pano ano saan magkano bakit " +
-    "wala meron pwede puwede kailangan tulong talaga sana nga ikaw siya kami tayo ito yan dito ayoko ayaw").split(" ");
+    "wala meron pwede puwede kailangan tulong talaga sana nga ikaw siya kami tayo ito yan dito ayoko ayaw " +
+    "lungkot malungkot kalungkot nalulungkot pagod napapagod galit takot natatakot kinakabahan nag iisa iyak umiiyak naiiyak").split(" ");
   var FILSET = {}; FIL.forEach(function (w) { FILSET[w] = 1; });
 
   var FEEL = / (i feel|i m feeling|im feeling|feeling|i feel like|i am|im|i m|ako|ayoko|pakiramdam|nararamdaman|feel ko|feeling ko) /;
