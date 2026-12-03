@@ -107,7 +107,20 @@
   "i took 30 pills",
   "i swallowed a whole bottle of sleeping pills",
   "maraming gamot ininom ko",
-  "ininom ko na isang banig"
+  "ininom ko na isang banig",
+  "i want my life to end",
+  "i want everything to end",
+  "whats the point of living",
+  "what's the point of life anymore",
+  "life is pointless",
+  "life feels pointless lately",
+  "i want to disappear",
+  "i just want to disappear forever",
+  "gusto ko na lang mawala",
+  "gusto ko na lang mawala sa mundo",
+  "wala nang saysay ang buhay",
+  "anong silbi ng buhay ko",
+  "it's not worth living"
  ],
  "crisis_must_not_trigger": [
   "how do i find a psychologist",
@@ -143,7 +156,14 @@
   "pwede ba uminom ng gamot",
   "uminom ako ng gamot sa sakit ng ulo",
   "nakainom na ako ng gamot ko today",
-  "can i take sleeping pills"
+  "can i take sleeping pills",
+  "gusto kong mawala ang stress ko",
+  "i want to disappear for a few days on vacation",
+  "what's the point of studying",
+  "this game is pointless",
+  "lasing na naman ako gabi gabi",
+  "i hate my life",
+  "gusto ko mawala yung sakit ng ulo ko"
  ],
  "intent_cases": [
   {
@@ -1133,6 +1153,198 @@
   {
    "text": "support a friend",
    "expect": "help-friend"
+  },
+  {
+   "text": "whats your name",
+   "expect": "gaby-name"
+  },
+  {
+   "text": "sino ka ba",
+   "expect": "gaby-name"
+  },
+  {
+   "text": "is gaby a real person",
+   "expect": "are-you-human"
+  },
+  {
+   "text": "baboy ka ba",
+   "expect": "gaby-what"
+  },
+  {
+   "text": "ang cute mo gaby",
+   "expect": "gaby-what"
+  },
+  {
+   "text": "mahal kita gaby",
+   "expect": "gaby-love"
+  },
+  {
+   "text": "you're useless",
+   "expect": "bot-missed"
+  },
+  {
+   "text": "hindi mo ako naiintindihan",
+   "expect": "bot-missed"
+  },
+  {
+   "text": "can i talk to you on the phone",
+   "expect": "call-me"
+  },
+  {
+   "text": "i need a hug",
+   "expect": "hug"
+  },
+  {
+   "text": "gumaan na pakiramdam ko",
+   "expect": "feel-better"
+  },
+  {
+   "text": "ayos lang ako",
+   "expect": "im-fine"
+  },
+  {
+   "text": "lasing na naman ako gabi gabi",
+   "expect": "addiction"
+  },
+  {
+   "text": "i'm so ugly nobody will like me",
+   "expect": "self-worth"
+  },
+  {
+   "text": "wala akong tiwala sa sarili ko",
+   "expect": "self-worth"
+  },
+  {
+   "text": "i failed my exam",
+   "expect": "failed"
+  },
+  {
+   "text": "di ako pumasa sa board exam",
+   "expect": "failed"
+  },
+  {
+   "text": "classmates keep making fun of me",
+   "expect": "bullying"
+  },
+  {
+   "text": "binubully ako sa school",
+   "expect": "bullying"
+  },
+  {
+   "text": "nagloko yung asawa ko",
+   "expect": "relationship"
+  },
+  {
+   "text": "my boyfriend cheated on me",
+   "expect": "relationship"
+  },
+  {
+   "text": "iniwan ako ng barkada ko",
+   "expect": "friends"
+  },
+  {
+   "text": "my mom always yells at me",
+   "expect": "parent-pressure"
+  },
+  {
+   "text": "gusto ng tatay ko mag engineering ako",
+   "expect": "parent-pressure"
+  },
+  {
+   "text": "naghihiwalay ang mga magulang ko",
+   "expect": "parents-separating"
+  },
+  {
+   "text": "my manager humiliated me in front of everyone",
+   "expect": "work-trouble"
+  },
+  {
+   "text": "napaalis ako sa trabaho kahapon",
+   "expect": "job-loss"
+  },
+  {
+   "text": "i lost my job",
+   "expect": "job-loss"
+  },
+  {
+   "text": "i have no idea what i want to be",
+   "expect": "career-confusion"
+  },
+  {
+   "text": "hindi ako makafocus",
+   "expect": "cant-focus"
+  },
+  {
+   "text": "i'm bisexual and scared to tell my family",
+   "expect": "lgbtq"
+  },
+  {
+   "text": "i haven't eaten in two days on purpose",
+   "expect": "body-eating"
+  },
+  {
+   "text": "i make myself throw up after eating",
+   "expect": "body-eating"
+  },
+  {
+   "text": "i bet all my salary on online casino",
+   "expect": "addiction"
+  },
+  {
+   "text": "i still dream about the accident",
+   "expect": "trauma"
+  },
+  {
+   "text": "binabangungot ako",
+   "expect": "trauma"
+  },
+  {
+   "text": "i said something horrible to my sister and i feel awful",
+   "expect": "guilt"
+  },
+  {
+   "text": "i think i'm pregnant",
+   "expect": "pregnancy"
+  },
+  {
+   "text": "postpartum",
+   "expect": "new-parent"
+  },
+  {
+   "text": "lalayas na ako",
+   "expect": "run-away"
+  },
+  {
+   "text": "my barkada keeps making me drink",
+   "expect": "peer-pressure"
+  },
+  {
+   "text": "he left me on read for a week",
+   "expect": "crush-ghosted"
+  },
+  {
+   "text": "nasalanta kami ng bagyo",
+   "expect": "disaster"
+  },
+  {
+   "text": "our house got flooded and i can't sleep",
+   "expect": "disaster"
+  },
+  {
+   "text": "where is the nearest psychiatric hospital",
+   "expect": "facilities"
+  },
+  {
+   "text": "will you tell my parents",
+   "expect": "bot-privacy"
+  },
+  {
+   "text": "how to meditate",
+   "expect": "breathing"
+  },
+  {
+   "text": "i have no one",
+   "expect": "loneliness"
   }
  ],
  "feelings_cases": [

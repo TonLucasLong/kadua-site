@@ -56,7 +56,8 @@
   min-height: 52px; padding: 0 1.1rem 0 0.95rem; border-radius: var(--radius-pill); border: 2px solid var(--color-surface); background: var(--color-accent); color: var(--brand-paper);
   font: inherit; font-weight: 700; font-size: var(--text-sm); cursor: pointer; box-shadow: 0 12px 30px -10px rgba(20, 40, 80, .55); transition: transform var(--dur-micro) var(--ease-out); }
 .chat-launch:hover { transform: translateY(-2px); }
-.chat-launch svg { width: 1.35rem; height: 1.35rem; }
+.chat-launch .gaby { width: 2.6rem; height: 2.6rem; margin: -0.55rem -0.1rem -0.45rem -0.45rem; }
+.chat-launch:hover .gaby { transform: perspective(240px) rotateY(-14deg) rotateX(6deg); }
 @media (min-width: 56rem) { .chat-launch { bottom: var(--space-lg); right: var(--space-lg); } }
 body.chat-open .chat-launch { display: none; }
 /* Phones: Ask Kadua moves into the help bar (js/extras.js), so nothing floats over the page.
@@ -66,7 +67,7 @@ body.chat-open .chat-launch { display: none; }
   body.has-chat-bar .cta-sticky > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   body.has-chat-bar .cta-sticky .btn { flex: 1 1 0; justify-content: center; min-height: 48px; }
   .cta-sticky .chat-bar { border: 1.5px solid var(--color-accent-ink); }
-  .cta-sticky .chat-bar svg { width: 1.15rem; height: 1.15rem; }
+  .cta-sticky .chat-bar .gaby { width: 1.9rem; height: 1.9rem; margin: -0.4rem 0; }
 }
 .kchat { position: fixed; z-index: 35; left: 0; right: 0; bottom: 0; height: min(88vh, 46rem); display: none; flex-direction: column; background: var(--color-paper);
   border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -20px 60px -20px rgba(20, 40, 80, .5); overflow: hidden; }
@@ -75,6 +76,15 @@ body.chat-open .chat-launch { display: none; }
 .kchat__head { display: flex; gap: var(--space-sm); justify-content: space-between; align-items: center; padding: var(--space-sm) var(--space-md); background: var(--brand-blue); color: var(--brand-paper); }
 .kchat__head h2 { color: var(--brand-paper); font-size: var(--text-md); margin: 0 0 2px; }
 .kchat__head p { margin: 0; font-size: var(--text-xs); opacity: .92; line-height: 1.4; }
+.kchat__who { display: flex; align-items: center; gap: var(--space-sm); }
+.kchat__who .gaby { width: 3.1rem; height: 3.1rem; flex: none; background: rgba(243, 246, 255, .14); border-radius: 50%; }
+.gaby-hello { display: grid; place-items: center; padding: var(--space-xs) 0 0; }
+.gaby-hello .gaby { width: 6.5rem; height: 6.5rem; }
+.msg__places { display: grid; gap: var(--space-xs); background: var(--color-surface); border: 1.5px solid var(--color-rule); border-radius: var(--radius-sm); padding: var(--space-sm); }
+.pl__head { margin: 0; font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-2); }
+.pl { display: grid; gap: 2px; font-size: var(--text-xs); color: var(--color-ink-2); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-rule); }
+.pl b { font-size: var(--text-sm); color: var(--color-ink); }
+.pl__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .kchat__head .kx { background: transparent; color: var(--brand-paper); border-color: rgba(243, 246, 255, .5); }
 .kchat__log { flex: 1; overflow-y: auto; padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); overscroll-behavior: contain; }
 .msg { display: flex; flex-direction: column; gap: var(--space-xs); max-width: 88%; }
@@ -604,3 +614,38 @@ html[data-theme="dark"] .wordmark .logo-night { display: block; }
 .amounts__row .chip[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--brand-blue-deep); border-color: var(--brand-blue-deep); }
 .film__play, .helpband { background: var(--brand-blue-deep); }
 .demo-banner { color: var(--color-ink-2); }
+
+/* Gaby, the guide's mascot (js/extras.js). Shaded SVG, animated here: a slow bob with a little
+   squash, blinks, a swaying sprout, an ear twitch. Moods: thinking (looks up, quicker bob),
+   listening (looks down at what you type), happy (a hop), calm (slow breathing, nothing bouncy,
+   used after a crisis card). Everything stops under reduced motion. */
+.gaby-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.gaby { display: block; overflow: visible; transition: transform var(--dur-long) var(--ease-out); }
+.gaby .g-bob, .gaby .g-shadow, .gaby .g-sprout, .gaby .g-eyes, .gaby .g-ear, .gaby .g-look, .gaby .g-hop { transform-box: fill-box; }
+.gaby .g-bob { transform-origin: 50% 100%; animation: gaby-bob 3.2s ease-in-out infinite; }
+.gaby .g-shadow { transform-origin: 50% 50%; animation: gaby-shadow 3.2s ease-in-out infinite; }
+.gaby .g-sprout { transform-origin: 50% 100%; animation: gaby-sway 3.8s ease-in-out infinite; }
+.gaby .g-eyes { transform-origin: 50% 50%; animation: gaby-blink 5.2s infinite; }
+.gaby .g-ear { transform-origin: 80% 80%; animation: gaby-ear 7s ease-in-out infinite; }
+.gaby .g-ear--r { animation-delay: .25s; }
+.gaby .g-look { transition: transform var(--dur-long) var(--ease-out); }
+.gaby.is-thinking .g-look { transform: translate(2.5px, -2.5px); }
+.gaby.is-thinking .g-bob { animation-duration: 1.3s; }
+.gaby.is-listening .g-look { transform: translate(-1px, 2.5px); }
+.gaby.is-happy .g-hop { transform-origin: 50% 100%; animation: gaby-hop .7s var(--ease-out) 2; }
+.gaby.is-happy .g-eyes { animation: gaby-smile .7s ease-in-out 2; }
+.gaby.is-calm .g-bob { animation: gaby-breathe 8s ease-in-out infinite; }
+.gaby.is-calm .g-shadow { animation: none; }
+.gaby.is-calm .g-sprout { animation-duration: 8s; }
+@keyframes gaby-bob { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3px) scale(1.012, .988); } }
+@keyframes gaby-shadow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.86); opacity: .7; } }
+@keyframes gaby-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes gaby-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes gaby-ear { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-9deg); } 94% { transform: rotate(5deg); } }
+@keyframes gaby-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 25% { transform: translateY(0) scale(1.06, .92); } 55% { transform: translateY(-9px) scale(.97, 1.04); } 80% { transform: translateY(0) scale(1.03, .97); } }
+@keyframes gaby-smile { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.55); } }
+@keyframes gaby-breathe { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.045); } 55% { transform: scale(1.045); } }
+@media (prefers-reduced-motion: reduce) {
+  .gaby, .gaby * { animation: none !important; transition: none !important; }
+  .chat-launch:hover .gaby { transform: none; }
+}

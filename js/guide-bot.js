@@ -80,8 +80,12 @@
     return false;
   }
   // How well query token q matches sample token s: 1 exact, 0.9 same Filipino root, 0.8 near-typo, 0.7 shared stem.
+  // Words that only count when spelled exactly. "gabi" (night) is one letter from "gaby", the
+  // guide's name, so "lasing ako gabi gabi" must never read as a question about Gaby.
+  var EXACT = { gaby: 1, gabi: 1 };
   function tokSim(q, s) {
     if (q === s) return 1;
+    if (EXACT[q] || EXACT[s]) return 0;
     if (q.length >= 5 || s.length >= 5) { if (sameRoot(q, s)) return 0.9; }
     if (q.length >= 4 && s.length >= 4) {
       var max = Math.min(q.length, s.length) >= 7 ? 2 : 1;
@@ -185,6 +189,51 @@
       return { type: "fallback", lang: lang, alts: ranked.slice(0, 3).filter(function (r) { return r.s >= 0.2; }).map(function (r) { return r.id; }), scores: ranked.slice(0, 3) };
     }
     return { type: "intent", lang: lang, intent: this.byId[top.id], score: top.s, scores: ranked.slice(0, 3) };
+  };
+  // Long-chat hand-off. Gaby is a program, so a long or heavy conversation means the person needs
+  // a real person. note() is called once per message (typed or chip) with the reply it got, and
+  // returns true when it's time to hand off (rules and thresholds live in kb.longChat).
+  Bot.prototype.newSession = function () { this.s = { turns: 0, heavy: 0, since: 0, handoffs: 0, place: null }; };
+  Bot.prototype.note = function (r) {
+    var lc = this.kb.longChat; if (!lc || !r) return false;
+    if (!this.s) this.newSession();
+    var s = this.s; s.turns++; s.since++;
+    if (r.type === "place") s.place = r.place;
+    // The crisis card already shows the hotlines: count from zero again after it.
+    if (r.type === "crisis") { s.since = 0; s.heavy = 0; return false; }
+    if (r.type === "feelings" || (r.type === "intent" && (lc.heavy || []).indexOf(r.intent.id) >= 0)) s.heavy++;
+    var due = s.handoffs === 0 ? (s.turns >= lc.after || s.heavy >= lc.heavyAfter) : (s.since >= lc.every || s.heavy >= lc.heavyAfter);
+    if (!due) return false;
+    s.handoffs++; s.since = 0; s.heavy = 0;
+    return true;
+  };
+  // Which checked clinics to name in a hand-off. Known place with coordinates: the clinics in that
+  // city, then the nearest open-to-all ones within kb.longChat.nearKm. Otherwise kb.longChat.defaults.
+  // Only ever returns entries from the clinics list passed in; never invents one.
+  function km(a, b) {
+    var r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+  Bot.prototype.facilitiesFor = function (clinics, place, max) {
+    var lc = this.kb.longChat || {}, self = this, out = [], seen = {};
+    max = max || 3; clinics = clinics || [];
+    function add(c, d) { if (c && !seen[c.name] && out.length < max) { seen[c.name] = 1; out.push({ c: c, km: d }); } }
+    if (place) {
+      clinics.filter(function (c) { return c.city === place.n; }).forEach(function (c) { add(c); });
+      if (place.lat != null) {
+        clinics.filter(function (c) { return c.free !== "residents" && c.city !== "Online"; })
+          .map(function (c) { var p = c.lat != null ? c : self.placeByName(c.city); return p && p.lat != null ? { c: c, d: km(place, p) } : null; })
+          .filter(function (x) { return x && x.d <= (lc.nearKm || 45); })
+          .sort(function (a, b) { return a.d - b.d; })
+          .forEach(function (x) { add(x.c, x.d); });
+      } else if (place.prov && !place.far) {
+        clinics.filter(function (c) { return c.province === place.p && c.free !== "residents"; }).forEach(function (c) { add(c); });
+      }
+    }
+    var near = out.length;
+    (lc.defaults || []).forEach(function (n) { add(clinics.filter(function (c) { return c.name === n; })[0]); });
+    return { list: out, near: near };
   };
   Bot.normalize = normalize;
 

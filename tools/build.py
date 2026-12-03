@@ -25,7 +25,7 @@ import article as A
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203s"                                              # cache-busting version for css/js
+V = "20261203g"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 THEME_OLD = '<meta name="theme-color" content="#f3f6ff">'
 THEME_NEW = ('<meta name="theme-color" content="#f3f6ff" media="(prefers-color-scheme: light)">\n'
@@ -519,7 +519,7 @@ def build_plans(paid):
     <p class="demo-banner">Payments are a demo during the study. Nothing is charged and no payment details are asked for.</p>
     <ul class="plans">
       <li data-reveal><div class="plan"><h3>Free</h3><p class="plan__price">&#8369;0</p>
-        <ul class="checks"><li>Verified hotlines and Immediate Help</li><li>Directory and free-consult finder</li><li>The free self-care kit and every guide</li><li>The weekly blog and letter</li><li>Kadua Guide chat</li></ul>
+        <ul class="checks"><li>Verified hotlines and Immediate Help</li><li>Directory and free-consult finder</li><li>The free self-care kit and every guide</li><li>The weekly blog and letter</li><li>Gaby, the Kadua Guide chat</li></ul>
         <a class="btn btn--ghost" href="self-care.html#free">Start free</a></div></li>
       <li class="d1" data-reveal><div class="plan plan--main" data-billing="month"><span class="pill pill--paid">Most value</span><h3>Kadua Plus</h3>
         <div class="billing" role="group" aria-label="Billing"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly <span>2 months free</span></button></div>
