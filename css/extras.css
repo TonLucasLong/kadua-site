@@ -564,3 +564,10 @@ button.cat-card { font: inherit; text-align: left; border: 0; cursor: pointer; w
   /* Photos: take the glare off at night without changing them */
   img:not([src$=".svg"]) { filter: brightness(.92); }
 }
+
+/* Text-only mode (Get the app page, or the phone's data saver): photos and the film step aside so
+   nothing heavy downloads. The service worker also refuses unsaved photos in this mode. */
+.lite [data-photo], .lite .film__frame, .lite picture:has([data-photo]) { display: none !important; }
+.lite .film .wrap { grid-template-columns: 1fr; }
+.lowdata .kcheck { margin-top: var(--space-sm, 0.75rem); }
+.msg__links--call { margin-top: 0.4rem; }

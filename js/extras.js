@@ -297,9 +297,53 @@
   // ---------- Installable app ----------
   var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   if (standalone) body.classList.add("is-app");
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener("load", function () { navigator.serviceWorker.register(ROOT + "sw.js").catch(function () {}); });
+  // ---------- Low data: offline saving and text-only mode ----------
+  // The service worker saves the crisis basics on the first visit. The rest of the guides are saved
+  // only on a fast connection that isn't in data-saver mode, or when the person asks on Get the app.
+  var conn = navigator.connection || {}, lite = store.get("lite", false) || !!conn.saveData;
+  function setLite(on) {
+    lite = on; document.documentElement.classList.toggle("lite", on);
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: "lite", on: on });
   }
+  setLite(lite);
+  function saveAll(onProgress) {
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return new Promise(function (res) {
+        var ch = new MessageChannel();
+        ch.port1.onmessage = function (e) { if (e.data.type === "progress" && onProgress) onProgress(e.data.done, e.data.total); if (e.data.type === "saved") res(); };
+        (reg.active || navigator.serviceWorker.controller).postMessage({ type: "save-all" }, [ch.port2]);
+      });
+    });
+  }
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register(ROOT + "sw.js").then(function () {
+        setLite(lite);
+        var fast = !/2g/.test(conn.effectiveType || "") && !conn.saveData && !lite;
+        if (fast && store.get("savedAll", "") !== VER) setTimeout(function () { saveAll().then(function () { store.set("savedAll", VER); }); }, 4000);
+      }).catch(function () {});
+    });
+  }
+  var saveBtn = document.querySelector("[data-save-all]");
+  if (saveBtn) {
+    var status = document.querySelector("[data-save-status]"), kb = function (n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.round(n / 1024) + " KB"; };
+    loadScript("data/offline-size.js").then(function () {
+      var z = window.KADUA_OFFLINE || {};
+      document.querySelectorAll("[data-offline-size]").forEach(function (n) { var v = z[n.getAttribute("data-offline-size")]; if (v) n.textContent = kb(v); });
+    }).catch(function () {});
+    if (store.get("savedAll", "") === VER) { saveBtn.disabled = true; saveBtn.textContent = "Every guide is saved on this phone"; }
+    saveBtn.addEventListener("click", function () {
+      if (!("serviceWorker" in navigator)) { status.textContent = "This browser can't save pages for offline use. The hotlines on Immediate Help still work with phone signal."; return; }
+      saveBtn.disabled = true; status.textContent = "Saving...";
+      saveAll(function (d, t) { status.textContent = "Saving " + d + " of " + t + "..."; }).then(function () {
+        store.set("savedAll", VER); saveBtn.textContent = "Every guide is saved on this phone"; status.textContent = "Done. The guides now open without signal.";
+      });
+    });
+  }
+  document.querySelectorAll("[data-lite]").forEach(function (b) {
+    b.checked = lite;
+    b.addEventListener("change", function () { store.set("lite", b.checked); setLite(b.checked); });
+  });
   var deferred = null, ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; document.querySelectorAll("[data-install]").forEach(function (b) { b.hidden = false; }); });
   document.querySelectorAll("[data-install]").forEach(function (b) {

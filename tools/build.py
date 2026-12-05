@@ -22,10 +22,12 @@ import qrcode.image.svg
 import yaml
 
 import article as A
+import lowdata
+import gzip
 
 SITE = Path(__file__).resolve().parent.parent
 SITE_URL = "https://tonlucaslong.github.io/kadua-site/"   # change to the Kadua domain, then rebuild
-V = "20261203m"                                              # cache-busting version for css/js
+V = "20261205a"                                              # cache-busting version for css/js
 TODAY = dt.date.today()
 THEME_OLD = '<meta name="theme-color" content="#f3f6ff">'
 THEME_NEW = ('<meta name="theme-color" content="#f3f6ff" media="(prefers-color-scheme: light)">\n'
@@ -111,8 +113,7 @@ def footer(p):
 
 
 def head_extra(p):
-    return (f'<link rel="stylesheet" href="{p}css/extras.css?v={V}">\n'
-            f'<link rel="manifest" href="{p}manifest.webmanifest">\n'
+    return (f'<link rel="manifest" href="{p}manifest.webmanifest">\n'
             f'<link rel="apple-touch-icon" href="{p}img/app/icon-180.png">\n'
             f'<meta name="apple-mobile-web-app-title" content="Kadua">\n')
 
@@ -140,7 +141,7 @@ def page(path, title, desc, body_html, cur="", body_class="has-sticky", extra_he
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE_URL}img/app/icon-512.png">
-<link rel="stylesheet" href="{p}css/site.css?v={V}">
+<link rel="stylesheet" href="{p}css/kadua.css?v={V}">
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f3f6ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1828" media="(prefers-color-scheme: dark)">
@@ -171,9 +172,9 @@ def rechrome():
         t = f.read_text(encoding="utf-8")
         t = re.sub(r'<header class="site-header">.*?</header>', lambda m: header(p, cur), t, count=1, flags=re.S)
         t = re.sub(r'<footer class="foot">.*?</footer>\s*<aside class="cta-sticky".*?</aside>', lambda m: footer(p), t, count=1, flags=re.S)
-        t = re.sub(r'(site\.css|extras\.css|extras\.js|config\.js|site\.js|clinics\.js|qc-health-centers\.js|providers\.js|directory\.js|communities\.js|community\.js)\?v=\w+', lambda m: f"{m.group(1)}?v={V}", t)
+        t = re.sub(r'(kadua\.css|site\.css|extras\.css|extras\.js|config\.js|site\.js|clinics\.js|qc-health-centers\.js|providers\.js|directory\.js|communities\.js|community\.js)\?v=\w+', lambda m: f"{m.group(1)}?v={V}", t)
         t = t.replace(THEME_OLD, THEME_NEW)
-        if 'css/extras.css' not in t:
+        if 'rel="manifest"' not in t:
             t = re.sub(r'<link rel="manifest"[^\n]*\n<link rel="apple-touch-icon"[^\n]*\n<meta name="apple-mobile-web-app-title"[^\n]*\n', '', t)
             t = t.replace("</head>", head_extra(p) + "</head>", 1)
         if "js/extras.js" not in t:
@@ -632,6 +633,13 @@ def build_app():
       <ul class="checks"><li>The Immediate Help page and every verified hotline number</li><li>Pages and guides you've opened before</li><li>The free self-care kit once you've opened it</li></ul>
       <p class="muted">Calling still needs a phone signal. The directory map and forms need internet.</p>
     </div>
+    <div class="d2 lowdata" data-reveal id="save-data">
+      <h2>Low on data?</h2>
+      <p>Kadua saves the hotlines, the chat, and the free consult list on your phone the first time you open it. That's about <b data-offline-size="shell">a small download</b>.</p>
+      <p><button class="btn" type="button" data-save-all>Save every guide for offline use</button> <span class="muted small" data-offline-note>About <span data-offline-size="kit">a few hundred KB</span>, one time.</span></p>
+      <p class="form-note" role="status" data-save-status></p>
+      <label class="kcheck"><input type="checkbox" data-lite><span><b>Text-only mode.</b> Skip photos and the video to save data. You can turn it off any time.</span></label>
+    </div>
     <div class="d2" data-reveal>
       <h2>App stores</h2>
       <p>Kadua installs straight from this page on Android and iPhone, so there's nothing to wait for. Listings on Google Play and the App Store come in a later phase, after store review.</p>
@@ -682,33 +690,108 @@ def app_files(kit, posts):
                       {"name": "Free consult near me", "url": "./free-consult.html"}, {"name": "Self-care kit", "url": "./self-care.html"}]}
     (SITE / "manifest.webmanifest").write_text(json.dumps(manifest, indent=1), encoding="utf-8", newline="\n")
     pages = sorted(x.relative_to(SITE).as_posix() for x in SITE.rglob("*.html") if ".git" not in x.parts and "content" not in x.parts and "worker" not in x.parts)
-    assets = ["css/site.css?v=" + V, "css/tokens.css", "css/fonts.css", "css/extras.css?v=" + V,"fonts/Coda-800-latin.woff2",
-              "js/config.js?v=" + V, "js/site.js?v=" + V, "js/motion.js", "js/extras.js?v=" + V, "js/guide-bot.js?v=" + V,
-              "data/guide-kb.js?v=" + V, "data/hotlines.js?v=" + V, "data/catalog.js?v=" + V, "data/providers.js?v=" + V, "js/directory.js?v=" + V, "data/communities.js?v=" + V, "js/community.js?v=" + V,
-              "img/brand/kadua-logo-blue-notag.svg", "img/brand/kadua-logo-light-notag.svg", "img/brand/kadua-logo-lime.svg", "favicon.svg", "manifest.webmanifest",
-              "img/app/icon-192.png", "img/demo-pay-qr.svg", "img/app-qr.svg"]
-    sw = f'''// Kadua service worker, generated by tools/build.py (version {V}).
-// Pages: network first, then the saved copy, then offline.html. Everything else: saved copy first.
-const CACHE = "kadua-{V}";
-const CORE = {json.dumps(pages + assets)};
+    # SHELL is saved on the first visit, on any connection: everything a person in trouble needs
+    # with no signal (hotlines, the chat, the free-consult list). The rest of the site (KIT) is
+    # saved only on a fast connection, or when the person taps "Save every guide" on the app page,
+    # because on prepaid data every megabyte is someone's money.
+    shell_pages = ["index.html", "immediate-help.html", "offline.html", "free-consult.html", "self-care.html", "get-the-app.html"]
+    shell_assets = ["css/kadua.css?v=" + V, "fonts/Coda-800-latin.woff2",
+                    "js/config.js?v=" + V, "js/site.js?v=" + V, "js/motion.js", "js/extras.js?v=" + V, "js/guide-bot.js?v=" + V,
+                    "data/guide-kb.js?v=" + V, "data/hotlines.js?v=" + V, "data/clinics.js?v=" + V, "data/qc-health-centers.js?v=" + V,
+                    "data/providers.js", "data/communities.js", "data/catalog.js?v=" + V,
+                    "img/brand/kadua-logo-blue-notag.svg", "img/brand/kadua-logo-light-notag.svg", "img/brand/kadua-logo-lime.svg",
+                    "favicon.svg", "manifest.webmanifest", "img/app/icon-192.png"]
+    kit_files = [u for u in pages if u not in shell_pages] + ["data/providers.js?v=" + V, "js/directory.js?v=" + V, "data/communities.js?v=" + V,
+                 "js/community.js?v=" + V, "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "img/demo-pay-qr.svg", "img/app-qr.svg"]
+
+    def gz(urls):
+        return sum(len(gzip.compress((SITE / u.split("?")[0]).read_bytes())) for u in urls if (SITE / u.split("?")[0]).exists())
+    sizes = {"shell": gz(shell_pages + shell_assets), "kit": gz(kit_files)}
+    (SITE / "data" / "offline-size.js").write_text(
+        "// Generated by tools/build.py: compressed size of the saved-for-offline parts, for the app page.\n"
+        f"window.KADUA_OFFLINE = {json.dumps(sizes)};\n", encoding="utf-8", newline="\n")
+    sw = rf'''// Kadua service worker, generated by tools/build.py (version {V}). Built for slow, costly data.
+//  - First visit saves only SHELL: hotlines, the chat, the free-consult list ({sizes["shell"] // 1024} KB compressed).
+//  - The rest (KIT, {sizes["kit"] // 1024} KB) is saved when the page asks: on a fast connection, or when the
+//    person taps "Save every guide" on Get the app.
+//  - Immediate Help opens from the phone first, always, then refreshes quietly.
+//  - Other pages try the network for 4 seconds, then show the saved copy, then offline.html.
+//  - Text-only mode (or the phone's data saver) skips photos it hasn't saved yet.
+const V = "{V}";
+const CORE = "kadua-core-" + V, PAGES = "kadua-pages-" + V, IMG = "kadua-img", SETTINGS = "kadua-settings";
+const SHELL = {json.dumps(shell_pages + shell_assets)};
+const KIT = {json.dumps(kit_files)};
+const IMG_MAX = 60, WAIT_MS = 4000;
+const BLANK = '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#e6ecf7"/></svg>';
+let lite = null;
+
+function getLite() {{
+  if (lite !== null) return Promise.resolve(lite);
+  return caches.open(SETTINGS).then(c => c.match("/__lite")).then(r => r ? r.text() : "0").then(t => (lite = t === "1"));
+}}
+function saveAll(list, port) {{
+  return caches.open(PAGES).then(c => {{
+    let done = 0;
+    return Promise.all(list.map(u => caches.match(u).then(m => m || c.add(u)).catch(() => null)
+      .then(() => {{ done++; if (port) port.postMessage({{ type: "progress", done, total: list.length }}); }})));
+  }}).then(() => {{ if (port) port.postMessage({{ type: "saved" }}); }});
+}}
+function trimImages() {{
+  return caches.open(IMG).then(c => c.keys().then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - IMG_MAX)).map(k => c.delete(k)))));
+}}
+
 self.addEventListener("install", e => {{
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CORE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
 }});
 self.addEventListener("activate", e => {{
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^kadua-(core|pages)-/.test(k) && k !== CORE && k !== PAGES)
+    .map(k => caches.delete(k)))).then(() => self.clients.claim()));
 }});
+self.addEventListener("message", e => {{
+  const d = e.data || {{}}, port = e.ports && e.ports[0];
+  if (d.type === "save-all") e.waitUntil(saveAll(KIT, port));
+  if (d.type === "lite") {{ lite = !!d.on; e.waitUntil(caches.open(SETTINGS).then(c => c.put("/__lite", new Response(lite ? "1" : "0")))); }}
+}});
+
 self.addEventListener("fetch", e => {{
-  const r = e.request;
-  if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+  const r = e.request, url = new URL(r.url);
+  if (r.method !== "GET" || url.origin !== location.origin) return;
   // Video streams in pieces (range requests): let the browser fetch it directly, never cache it.
-  if (r.headers.has("range") || new URL(r.url).pathname.indexOf("/video/") >= 0) return;
+  if (r.headers.has("range") || url.pathname.indexOf("/video/") >= 0) return;
+
   if (r.mode === "navigate") {{
-    e.respondWith(fetch(r).then(res => {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); return res; }})
-      .catch(() => caches.match(r, {{ ignoreSearch: true }}).then(m => m || caches.match("offline.html"))));
+    const page = url.pathname.split("/").pop();
+    // The crisis page never waits for the network.
+    if (page === "immediate-help.html" || page === "offline.html") {{
+      const fresh = fetch(r).then(res => {{ if (res.ok) caches.open(CORE).then(c => c.put(r, res.clone())); return res; }});
+      e.respondWith(caches.match(r, {{ ignoreSearch: true }}).then(m => m || fresh.catch(() => caches.match("offline.html"))));
+      e.waitUntil(fresh.catch(() => null));
+      return;
+    }}
+    const net = fetch(r).then(res => {{ if (res.ok) {{ const copy = res.clone(); caches.open(PAGES).then(c => c.put(r, copy)); }} return res; }});
+    const saved = () => caches.match(r, {{ ignoreSearch: true }});
+    const slow = new Promise(res => setTimeout(res, WAIT_MS)).then(saved);
+    e.respondWith(Promise.race([net.catch(() => null), slow]).then(x => x || net)
+      .catch(() => saved().then(m => m || caches.match("offline.html"))));
+    e.waitUntil(net.catch(() => null));
     return;
   }}
+
+  if (/\.(jpe?g|webp|png)$/.test(url.pathname) && url.pathname.indexOf("/img/") >= 0) {{
+    const saveData = r.headers.get("save-data") === "on" || (self.navigator.connection && /2g/.test(self.navigator.connection.effectiveType || ""));
+    e.respondWith(caches.match(r).then(m => m || getLite().then(on => {{
+      if ((on || saveData) && /-(480|800|1600)\.(jpe?g|webp)$/.test(url.pathname))
+        return new Response(BLANK, {{ headers: {{ "Content-Type": "image/svg+xml" }} }});
+      return fetch(r).then(res => {{
+        if (res.ok) {{ const copy = res.clone(); e.waitUntil(caches.open(IMG).then(c => c.put(r, copy)).then(trimImages)); }}
+        return res;
+      }});
+    }})));
+    return;
+  }}
+
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {{
-    if (res.ok) {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(r, copy)); }} return res; }})));
+    if (res.ok) {{ const copy = res.clone(); caches.open(PAGES).then(c => c.put(r, copy)); }} return res; }})));
 }});
 '''
     (SITE / "sw.js").write_text(sw, encoding="utf-8", newline="\n")
@@ -809,6 +892,10 @@ def main():
     build_group()
     build_app()
     build_offline()
+    lowdata.bundle_css(SITE)
+    print("webp files written:", lowdata.make_webp(SITE), " pages given webp photos:", lowdata.apply_pictures(SITE),
+          " pages relinked to kadua.css:", lowdata.relink_css(SITE, V))
+    lowdata.inline_css(SITE, ["immediate-help.html", "offline.html"], V)
     app_files(kit, posts)
     print("built. live posts:", sum(1 for x in posts if dt.date.fromisoformat(str(x["date"])) <= TODAY))
 

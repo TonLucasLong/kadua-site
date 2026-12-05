@@ -43,6 +43,10 @@
         cEmpty = document.getElementById("clinics-empty"), cStatus = document.getElementById("clinic-status"),
         nearBtn = document.getElementById("clinic-near"), detail = document.getElementById("clinic-detail"),
         mapBox = document.getElementById("loc-map"), here = null, qc = window.KADUA_QC_CENTERS || [], view = "map";
+    // Low data or no signal: open on the list, and fetch map pictures only if the map is opened.
+    var cn = navigator.connection || {}, liteOn = false;
+    try { liteOn = JSON.parse(localStorage.getItem("kadua.lite") || "false"); } catch (e) {}
+    if (liteOn || cn.saveData || /2g/.test(cn.effectiveType || "") || navigator.onLine === false) view = "list";
     var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     var provSel = document.getElementById("clinic-province");
     function fillCities() {
@@ -88,8 +92,9 @@
     var map = null, layer = null, meDot = null, mapEl = document.getElementById("clinic-map"), activeMarker = null;
     if (mapEl && window.L) {
       map = L.map(mapEl, { scrollWheelZoom: false, tap: true }).setView([14.6, 121.03], 11);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
+      map._kTiles = tiles;
       layer = L.layerGroup().addTo(map);
       map.on("focus", function () { map.scrollWheelZoom.enable(); });
       map.on("blur", function () { map.scrollWheelZoom.disable(); });
@@ -139,7 +144,7 @@
       view = v;
       document.querySelectorAll(".seg [data-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === v)); });
       if (mapBox) mapBox.hidden = v !== "map"; cl.hidden = v !== "list";
-      if (v === "map" && map) setTimeout(function () { map.invalidateSize(); }, 0);
+      if (v === "map" && map) { if (!map.hasLayer(map._kTiles)) map._kTiles.addTo(map); setTimeout(function () { map.invalidateSize(); }, 0); }
       renderClinics(v === "map" ? undefined : false);
     }
     document.querySelectorAll(".seg [data-view]").forEach(function (b) { b.addEventListener("click", function () { setView(b.getAttribute("data-view")); }); });
