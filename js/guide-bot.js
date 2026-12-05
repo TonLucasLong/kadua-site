@@ -50,7 +50,9 @@
     ["\uD83D\uDE21|\uD83E\uDD2C|\uD83D\uDE20|\uD83D\uDE24", " galit "],
     ["\uD83D\uDE30|\uD83D\uDE28|\uD83D\uDE1F|\uD83D\uDE27|\uD83D\uDE31", " kinakabahan "],
     ["\uD83D\uDE34|\uD83E\uDD71|\uD83D\uDE2A", " pagod "],
-    ["\uD83D\uDE36|\uD83D\uDE10|\uD83D\uDE11", " numb "], ["\uD83D\uDC8A", " pills "], ["\uD83D\uDD2A", " kutsilyo "], ["\uD83E\uDE78", " dugo "], ["\uD83E\uDD79|\uD83D\uDE43|\uD83D\uDE1E", " sad "]].map(function (e) { return [new RegExp(e[0], "g"), e[1]]; });
+    ["\uD83D\uDE36|\uD83D\uDE10|\uD83D\uDE11", " numb "], ["\uD83D\uDC8A", " pills "], ["\uD83D\uDD2A", " kutsilyo "], ["\uD83E\uDE78", " dugo "], ["\uD83E\uDD79|\uD83D\uDE43|\uD83D\uDE1E", " sad "],
+    ["\uD83D\uDE02|\uD83E\uDD23|\uD83D\uDE06|\uD83D\uDE39", " haha "], ["\uD83D\uDC4D|\uD83D\uDC4C|\uD83D\uDE42|\uD83D\uDE0A|\uD83D\uDC4F", " ok "],
+    ["\u2764|\uD83D\uDC99|\uD83D\uDC9A|\uD83D\uDC9B|\uD83D\uDC9C|\uD83E\uDEF6|\uD83E\uDD70", " thanks "], ["\uD83D\uDC4B", " hi "]].map(function (e) { return [new RegExp(e[0], "g"), e[1]]; });
   function emojiWords(s) { s = String(s || ""); EMOJI.forEach(function (e) { s = s.replace(e[0], e[1]); }); return s; }
   function tokens(norm) {
     return norm.split(" ").filter(Boolean).map(function (t) { return ALIAS[t] || t; });
@@ -121,6 +123,93 @@
     return 0;
   }
 
+  // ---- Which language did they type in? -------------------------------------------------------
+  // Count Filipino marker words and English marker words. Both present = Taglish. Loanwords that
+  // both languages use (therapy, app, okay, stress) count for neither. Bisaya and Ilocano markers
+  // count as Filipino, so those users get Filipino replies rather than English.
+  var LANG_FIL = ("ako ko ka mo siya niya kami namin natin tayo kayo niyo ninyo sila nila akin amin atin iyo inyo kanila ang ng nang mga " +
+    "sa si ni ay at pero kasi para kung kapag pag hindi wala walang meron may mayroon pwede puwede gusto gustong ayaw ayoko kailangan " +
+    "paano ano anong saan kailan bakit sino magkano ilan ba po opo naman lang talaga yung yun iyon ito iyan yan dito diyan doon nga pala " +
+    "daw raw din rin sana tulong salamat oo ganito ganyan sobra sobrang medyo parang tapos lahat wag huwag sakin kanina bukas ngayon mamaya " +
+    "nasa nung noong dati lagi palagi minsan siguro baka kaya di dapat pa na nako naku grabe sige ayos tama mali kahit lalo mas pinaka " +
+    "kumusta kamusta ganun ganon libre libreng malapit klinika gamot pera trabaho bahay magulang nanay tatay mama papa kapatid kaibigan anak " +
+    "asawa jowa buhay sarili pagod malungkot lungkot masaya galit takot kaba kinakabahan iyak umiiyak isip utak tulog antok puwedeng pwedeng " +
+    "ikaw ka nyo niyo kong akong mong yung ung nag mag eh uy huy oi hala sana ganoon kelan kailangan nakaka nakakapagod mahirap hirap " +
+    "unsa asa naa dili pila kaayo gyud jud nimo lisod tabang unsaon ania adda diak kayat sika wen " +
+    "aral eskwela skwela klase guro titser pamilya bata matanda lalaki babae tao kasama kausap usap kwento sabi sinabi tanong sagot " +
+    "maganda pangit mabait salbahe bobo tanga gago tangina putangina bwisit lungkot saya presyo bayad libre tawag kausap sasabihin " +
+    "gagawin ginagawa laman unang una kalma magkano pinagkaiba sira lumapit andyan anjan nandyan jan dyan diba talaga tlga yata " +
+    "sobrang pano panu ito iyo kayo nyo ninyo sakin samin satin dun don sila kita ingat hoy oy oyy pst charot pautang utang pede " +
+    "sinu nito skul skwela gawa gumawa sino").split(" ");
+  var LANG_EN = ("i me my mine myself you your yours we our us they them their he she him her it its is are am was were be been being " +
+    "the a an of to in on at for with from about into by and or but if so because this that these those what whats how why where when " +
+    "who which can cant could would should will wont do does did dont doesnt didnt have has had not no yes yeah yep nope im ive ill " +
+    "there here want wanna need feel feeling think know get got go going make find please really very just also too more much many some " +
+    "any anyone someone something anything everyone nothing always never sometimes today tomorrow tonight now still even only like love " +
+    "hate sad happy tired angry scared lonely alone good bad better worse life day night time people person friend friends family mom " +
+    "dad parents school work job money talk tell say said ask use book pay buy cost much where near nearby around anymore idk tho " +
+    "though cause cuz coz bcoz because u ur pls plz thx tnx wat wut hw cn wer nid abt").split(" ");
+  var LANG_FILSET = {}, LANG_ENSET = {};
+  LANG_FIL.forEach(function (w) { LANG_FILSET[w] = 1; });
+  LANG_EN.forEach(function (w) { if (!LANG_FILSET[w]) LANG_ENSET[w] = 1; });
+  // Words that are the same in both ("na" is Tagalog, "a" is English) are settled above; words like
+  // okay, hi, therapy, app are in neither list and do not count.
+  var FIL_MORPH = /^(mag|nag|nakaka|makaka|naka|maka|pinag|ipag|magpa|nagpa|pina|ipa|naki|maki|nam|nang)[a-z]{3,}$/;
+  // -um- and -in- verbs: gumagana, tumawag, sinabi, binili.
+  // A loanword counts as half an English word. Mixed messages are Taglish once the smaller side is
+  // a fifth of the larger, or two words. Set from the messy-typing tests (tests/messy-a.json).
+  var LOAN_W = 0.5, MIX_RATIO = 0.2, MIX_MIN = 2;
+  var FIL_INFIX = /^[^aeiou](um|in)[aeiou][a-z]{2,}$/;
+  // Single letters texters use for Tagalog words: b (ba), q (ko), k (ka), n (na), d (di), s (sa).
+  var FIL_LETTER = { b: 1, q: 1, k: 1, n: 1, d: 1, s: 1 };
+  function detectLang(norm, enVoc) {
+    var f = 0, e = 0, full = 0, multi = norm.indexOf(" ") > 0;
+    norm.split(" ").forEach(function (t) {
+      // "to" (English, or Tagalog "ito") and "at" (English, or Tagalog "and") give no clue either way.
+      if (!t || t === "to" || t === "at") return;
+      if (!LANG_FILSET[t] && ALIAS[t] && ALIAS[t].indexOf(" ") < 0) t = ALIAS[t];
+      if (LANG_FILSET[t] || (multi && FIL_LETTER[t])) f++;
+      else if (LANG_ENSET[t]) { e++; full++; }
+      else if (enVoc && enVoc[t]) { e += enVoc[t]; if (enVoc[t] === 1) full++; }
+      else if (FIL_MORPH.test(t) || FIL_INFIX.test(t)) f++;
+    });
+    if (!f && !e) return { lang: null, f: 0, e: 0 };
+    var lo = Math.min(f, e), hi = Math.max(f, e), lang;
+    if (!lo) lang = f ? "fil" : "en";
+    // Loanwords alone ("magkano ang therapy") keep a Tagalog sentence Filipino.
+    else if (f > e && !full) lang = "fil";
+    // Mixed: Taglish, unless one side is a single stray word against four or more ("I don't know
+    // what to do po" reads as English with a po).
+    else lang = (lo >= MIX_MIN || lo / hi >= MIX_RATIO) ? "tl" : (f > e ? "fil" : "en");
+    return { lang: lang, f: f, e: e };
+  }
+
+  // ---- Messy typing ------------------------------------------------------------------------------
+  // Jejemon and texting spellings that ALIAS does not already cover.
+  var JEJE = { poh: "po", pow: "po", powh: "po", phow: "po", phoe: "po", pfoe: "po", pfo: "po", poe: "po", powz: "po", poz: "po", pu: "po",
+    aq: "ako", aqo: "ako", aquh: "ako", akoh: "ako", aqoh: "ako", akuh: "ako", qoh: "ko", koh: "ko", xa: "siya", xia: "siya", sya: "siya",
+    kau: "kayo", eow: "hello", ello: "hello", hellow: "hello", helo: "hello", halo: "hello", hai: "hi", hii: "hi", hiii: "hi", hey: "hi",
+    ndi: "hindi", nde: "hindi", hnde: "hindi", hinde: "hindi", nd: "hindi", sge: "sige", cge: "sige", xge: "sige", sgee: "sige",
+    slamat: "salamat", slmt: "salamat", salamuch: "salamat", tenkyu: "thanks", tenks: "thanks", thankyou: "thanks", tysm: "thanks",
+    kmusta: "kumusta", musta: "kumusta", kamusta: "kumusta", kumsta: "kumusta", anu: "ano", anong: "ano", pde: "pwede", pwd: "pwede",
+    pwde: "pwede", pued: "pwede", pd: "pwede", pwdi: "pwede", mron: "meron", mern: "meron", mayron: "meron", lbre: "libre", libri: "libre",
+    wat: "what", wut: "what", hw: "how", cn: "can", wer: "where", nid: "need", bcoz: "because", coz: "because", cuz: "because", bc: "because",
+    idk: "i dont know", lyk: "like", gud: "good", nyt: "night", plss: "please", pleasee: "please", kk: "ok", oki: "ok", okie: "ok",
+    okey: "ok", oks: "ok", xana: "sana", wla: "wala", wlang: "walang", ngaun: "ngayon", tnx: "thanks", thnx: "thanks", thanx: "thanks", cnt: "cant", cant: "cant", tlk: "talk", sum1: "someone", some1: "someone", any1: "anyone", powe: "po", pouh: "po",
+    bah: "ba", bha: "ba", dprssn: "depression", adbays: "advice", adviz: "advice" };
+  // A run of laughter in any spelling ("hahaha", "HAHAHA", "hehe", "jajaja", "lol", "xD") becomes "haha".
+  var LAUGH = /^(?:(?:ha|he|hi|ah|eh|ja|wa|ka)h?){2,}$|^(?:lol+|lmao+|lmfao|rofl|xd+|hahah?a?h?)$/;
+  // Number-for-letter spellings ("h3llo", "ng4yon", "p0") are read as letters. A digit counts as a
+  // letter only between letters, or as a single 0, 3 or 4 after two letters; real numbers stay.
+  var LEET = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s" };
+  function deLeet(t) {
+    if (!/[a-z]/.test(t) || !/[0-9@$]/.test(t) || /^[0-9]/.test(t)) return t;
+    var out = t.replace(/([a-z])([0-9@$]+)(?=[a-z])/g, function (m, a, d) { return a + d.split("").map(function (c) { return LEET[c] || c; }).join(""); });
+    return out.replace(/([a-z]{2})([034])$/, function (m, a, d) { return a + LEET[d]; });
+  }
+
+  var SHORT_OK = { i: 1, a: 1, ng: 1, sa: 1, ko: 1, mo: 1, ka: 1, na: 1, ba: 1, po: 1, si: 1, ni: 1, my: 1, me: 1, to: 1, in: 1, on: 1, at: 1,
+    of: 1, is: 1, it: 1, b: 1, q: 1, u: 1, n: 1, do: 1, go: 1, so: 1, up: 1, am: 1, im: 1, ok: 1, pa: 1, ma: 1, ha: 1 };
   function Bot(kb) {
     this.kb = kb;
     var rx = function (list) { return (list || []).map(function (src) { try { return new RegExp(src, "i"); } catch (e) { return null; } }).filter(Boolean); };
@@ -139,19 +228,134 @@
     var w = this.warm = {}; (kb.warmIntents || []).forEach(function (id) { w[id] = 1; });
     this.byId = {};
     var df = {}, self = this, n = 0;
+    this.exact = {};
     this.items = (kb.intents || []).map(function (it) {
       self.byId[it.id] = it; n++;
       var samples = (it.q || []).map(function (q) { return content(tokens(normalize(q))); }).filter(function (s) { return s.length; });
+      var full = (it.q || []).map(function (q) { return tokens(normalize(q)); }).filter(function (s) { return s.length; });
+      (it.q || []).forEach(function (q) { var k = tokens(normalize(q)).join(" "); if (k && !self.exact[k]) self.exact[k] = it.id; });
       var kws = (it.keywords || []).map(function (k) { return normalize(k); }).filter(Boolean);
       var vocab = {};
       samples.forEach(function (s) { s.forEach(function (t) { vocab[t] = 1; }); });
       kws.forEach(function (k) { k.split(" ").forEach(function (t) { vocab[ALIAS[t] || t] = 1; }); });
       Object.keys(vocab).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
-      return { it: it, samples: samples, kws: kws };
+      return { it: it, samples: samples, full: full, kws: kws };
     });
     this.idf = function (t) { return Math.log(1 + n / (1 + (df[t] || 0))); };
     this.vocab = Object.keys(df);
+    // Every word the guide knows, for splitting run-together typing and spotting keyboard mash.
+    var dict = this.dict = {};
+    [this.vocab, STOP, FIL, LANG_FIL, LANG_EN, Object.keys(ALIAS), Object.keys(RISK_ALIAS), Object.keys(JEJE), Object.keys(FILLER)]
+      .forEach(function (l) { l.forEach(function (w) { if (w && w.indexOf(" ") < 0) dict[w] = 1; }); });
+    Object.keys(kb.riskLex || {}).forEach(function (g) { kb.riskLex[g].forEach(function (w) { if (/^[a-z]{3,}$/.test(w)) dict[w] = 1; }); });
+    (kb.places || []).forEach(function (pl) { (pl.a || []).concat(pl.n ? [normalize(pl.n)] : []).forEach(function (a) { a.split(" ").forEach(function (w) { if (w.length > 2) dict[w] = 1; }); }); });
+    ["b", "q", "k", "n", "d", "u", "kong", "akong", "mong", "nang", "lang", "na", "ng", "sa", "ko", "mo", "ka", "ba", "po", "mag", "nag", "pa", "ma", "i", "a"].forEach(function (w) { dict[w] = 1; });
+    // English words: every word in the guide's English answers that isn't Filipino, a place or a
+    // brand. "may app ba kayo" then reads as Taglish (Tagalog grammar, English word), which is how
+    // people who type it talk, and they get the Taglish answer.
+    var enVoc = this.enVoc = {}, neutral = { ok: 1, okay: 1, hi: 1, hello: 1, hey: 1, kadua: 1, bot: 1, gcash: 1, philhealth: 1, ncmh: 1,
+      yakap: 1, pgh: 1, prc: 1, ateneo: 1, bulatao: 1, plus: 1, opd: 1, rhu: 1, lgu: 1, ra: 1 };
+    (kb.places || []).forEach(function (pl) { (pl.a || []).concat(pl.n ? [normalize(pl.n)] : []).forEach(function (a) { a.split(" ").forEach(function (w) { neutral[w] = 1; }); }); });
+    (kb.intents || []).forEach(function (it) {
+      normalize((it.a || "") + " " + (it.chip || "")).split(" ").forEach(function (w) {
+        if (w.length >= 2 && !/[0-9]/.test(w) && !LANG_FILSET[w] && !neutral[w] && !FIL_MORPH.test(w)) enVoc[w] = 1;
+      });
+    });
+    // A word the Filipino answers use too (therapy, session, psychologist, online) is a loanword:
+    // "magkano ang therapy" is Filipino. English words the Filipino answers never use mark Taglish.
+    (kb.intents || []).forEach(function (it) {
+      normalize((it.a_fil || "") + " " + (it.chip_fil || "")).split(" ").forEach(function (w) { if (!LANG_ENSET[w] && enVoc[w]) enVoc[w] = LOAN_W; });
+    });
+    this.byLen = {};
+    var bl = this.byLen;
+    this.vocab.forEach(function (w) { (bl[w.length] = bl[w.length] || []).push(w); });
+    // Texting drops vowels: "nkkbgt" is nakakabagot, "slmt" is salamat. Index known words by their
+    // consonants; words the guide matches on (vocab) win over the general word list.
+    var sk = this.skel = {};
+    [this.vocab, Object.keys(dict)].forEach(function (list, pass) {
+      list.forEach(function (w) {
+        if (w.length < 4) return;
+        var k = skeleton(w);
+        if (k.length < 3 || k.length === w.length) return;
+        if (!sk[k] || (pass === 0 && sk[k].pass === 1)) sk[k] = { w: w, pass: pass };
+      });
+    });
   }
+  function skeleton(w) { return w.replace(/[aeiou]/g, "").replace(/([a-z])\1+/g, "$1"); }
+  Bot.prototype.fromSkeleton = function (t) {
+    if (t.length < 3 || (t.match(/[aeiou]/g) || []).length > 1) return null;
+    var hit = this.skel[skeleton(t)];
+    return hit && hit.w[0] === t[0] ? hit.w : null;
+  };
+  // Looks like keyboard mash rather than a word: no vowels in a long run, five consonants in a row,
+  // a keyboard row, or almost no vowels.
+  var ROWS = /(qwer|wert|erty|asdf|sdfg|dfgh|fghj|ghjk|hjkl|jkl|zxcv|xcvb|cvbn|vbnm|poiu|lkjh|mnbv)/;
+  function looksMash(t) {
+    var v = (t.match(/[aeiou]/g) || []).length;
+    return (t.length >= 4 && v === 0) || /[^aeiou\s]{5,}/.test(t) || ROWS.test(t) || (t.length >= 6 && v / t.length < 0.2) || /^(.)\1*$/.test(t);
+  }
+  // Is t a word the guide knows, or one typo away from one?
+  Bot.prototype.known = function (t) { return !!this.dict[t]; };
+  Bot.prototype.nearVocab = function (t) {
+    if (t.length < 4) return false;
+    var max = t.length >= 7 ? 2 : 1;
+    for (var L = t.length - max; L <= t.length + max; L++) {
+      var ws = this.byLen[L] || [];
+      for (var i = 0; i < ws.length; i++) if (edit(t, ws[i], max) <= max) return true;
+    }
+    return false;
+  };
+  // "panomagbookngsession" -> "pano mag book ng session": split a long unknown word into the fewest
+  // known words. Only when every piece is known and the word isn't just a typo of a known word.
+  Bot.prototype.segment = function (t) {
+    // Filipino words built with affixes (nakakapanghina, laslasan) are real words, not run-ons.
+    if (t.length < 7 || this.known(t) || /(an|in|han|hin)$/.test(t) && this.known(t.replace(/(han|hin|an|in)$/, "")) || this.nearVocab(t)) return t;
+    // An unknown English word ("thinking", "standing") must not be chopped into "think i ng".
+    var english = /(ing|ed|ly|tion|sion|ness|ment|ful|less|est|ers?)$/.test(t) && !FIL_MORPH.test(t);
+    var morph = FIL_MORPH.test(t);
+    var d = this.dict, best = [[]];
+    for (var i = 1; i <= t.length; i++) {
+      best[i] = null;
+      for (var j = Math.max(0, i - 16); j < i; j++) {
+        var w = t.slice(j, i);
+        if (best[j] && (w.length >= 3 || SHORT_OK[w]) && d[w] && (!best[i] || best[j].length + 1 < best[i].length)) best[i] = best[j].concat(w);
+      }
+    }
+    var parts = best[t.length];
+    if (!parts || parts.length < (morph || english ? 3 : 2) || t.length / parts.length < (english ? 3.5 : 3)) return t;
+    return parts.join(" ");
+  };
+  // One cleaned form of the message: laughter, jejemon, number-for-letter, doubled letters and
+  // run-together words fixed. Used alongside the original, never instead of it, for crisis checks.
+  Bot.prototype.tidy = function (text) {
+    var self = this;
+    var s = emojiWords(text).toLowerCase().replace(/[@$]/g, function (c) { return c === "@" ? "a" : "s"; });
+    s = s.split(/[^a-z0-9@$]+/).map(deLeet).join(" ");
+    var norm = normalize(s);
+    if (norm === "k" || norm === "g") return "ok";
+    return norm.split(" ").map(function (t) {
+      if (!t) return t;
+      if (LAUGH.test(t)) return "haha";
+      if (JEJE[t]) return JEJE[t];
+      if (self.known(t) || ALIAS[t] || RISK_ALIAS[t]) return t;
+      var z = t.replace(/z$/, "");
+      if (z !== t && (self.known(z) || JEJE[z])) return JEJE[z] || z;
+      var dd = t.replace(/([a-z])\1/g, "$1");
+      if (dd !== t && (self.known(dd) || JEJE[dd])) return JEJE[dd] || dd;
+      var sk = self.fromSkeleton(t);
+      if (sk && !self.nearVocab(t)) return sk;
+      return self.segment(t);
+    }).join(" ").replace(/\s+/g, " ").trim();
+  };
+  // Keyboard mash or an accidental send: every word unknown and not a typo of a known word.
+  Bot.prototype.isGibberish = function (norm) {
+    var self = this, ts = norm.split(" ").filter(Boolean);
+    if (!ts.length || ts.length > 5) return false;
+    return ts.every(function (t) {
+      if (/^[0-9]+$/.test(t)) return false;
+      return !self.known(t) && !self.nearVocab(t) && !ALIAS[t] && !RISK_ALIAS[t] && looksMash(t);
+    });
+  };
   // Location questions ("may specialist ba sa Bacoor?", "free clinic in Laguna"). A place name alone
   // isn't enough: the message must also ask about care (STRONG), or be a short where/near question (WEAK).
   var STRONG = / (clinic|clinics|klinik|klinika|specialist|espesyalista|psychiatrist|psychiatrists|psychologist|psychologists|psych|therapist|therapists|therapy|counselor|counsellor|counseling|counselling|doctor|doktor|duktor|consult|consultation|konsulta|checkup|check up|pacheck|magpacheck|magpatingin|patingin|hospital|ospital|health center|health office|mental health|libre|libreng|free|tulong|help|support|serbisyo|services?) /;
@@ -203,6 +407,10 @@
   };
   // Heavy but unclear ("pagod na ako sa lahat", "nobody cares about me"): not the hotline card on
   // its own, but a warm reply that asks directly whether they're thinking of hurting themselves.
+  Bot.prototype.isSafe = function (text) {
+    var norm = this.clean(normalize(emojiWords(text))), rn = riskNorm(norm);
+    return !anyHit(this.crisisStrong, norm, rn, coreNorm(rn)) && anyHit(this.safe, norm, rn, coreNorm(rn));
+  };
   Bot.prototype.isConcern = function (text) {
     var norm = normalize(emojiWords(text)), rn = riskNorm(norm);
     return anyHit(this.concern, norm, rn, coreNorm(rn));
@@ -212,11 +420,11 @@
     var norm = normalize(emojiWords(text));
     return anyHit(this.emotion, " " + norm + " ", " " + riskNorm(norm) + " ");
   };
-  Bot.prototype.score = function (q, entry) {
+  Bot.prototype.score = function (q, entry, useFull) {
     var self = this, best = 0;
     var qw = q.map(function (t) { return self.idf(t); });
     var qSum = qw.reduce(function (a, b) { return a + b; }, 0) || 1;
-    entry.samples.forEach(function (s) {
+    (useFull ? entry.full : entry.samples).forEach(function (s) {
       var hit = 0, sSum = 0;
       s.forEach(function (st) { sSum += self.idf(st); });
       q.forEach(function (qt, i) {
@@ -236,22 +444,54 @@
     });
     return best;
   };
-  Bot.prototype.reply = function (text) {
-    text = emojiWords(text);
-    var norm = normalize(text), lang = isFilipino(riskNorm(norm)) ? "fil" : "en";
-    if (!norm) return { type: this.kb.feelings && /\S/.test(text) ? "feelings" : "empty", lang: lang };
-    if (this.isCrisis(text)) return { type: "crisis", lang: lang };
-    if (this.kb.concernReply && this.isConcern(text)) return { type: "concern", lang: lang };
-    var emo = this.isEmotional(text);
-    var place = this.findPlace(norm), pn = " " + tokens(norm).join(" ") + " ";
+  // prevLang: the language of the conversation so far, used when this message gives no clue
+  // ("ok", "?", an emoji). Replies come back as "en", "fil" or "tl" (Taglish).
+  Bot.prototype.reply = function (text, prevLang) {
+    var raw = String(text || "");
+    text = emojiWords(raw);
+    var tidied = this.tidy(raw);
+    var dl = detectLang(riskNorm(tidied), this.enVoc), lang = dl.lang || prevLang || "en";
+    var norm0 = normalize(text);
+    // Crisis is checked on what they typed AND on the cleaned form, so messy typing never hides it.
+    // A harmless figure of speech in what they typed ("laslasan ng presyo") is not overruled by the cleaned form.
+    if (norm0 && this.isCrisis(text)) return { type: "crisis", lang: lang };
+    if (tidied && tidied !== norm0 && !this.isSafe(text) && this.isCrisis(tidied)) return { type: "crisis", lang: lang };
+    // Digits only, or one stray letter ("a", "nnnn", "123"): an accidental send. Hotline numbers
+    // and known short words ("ok", "hi", "oo") are not.
+    if (tidied && this.byId.gibberish && (/^[0-9 ]+$/.test(tidied) && !/^(1553|911)$/.test(tidied) || /^[a-z]$/.test(tidied)))
+      return { type: "intent", lang: lang, intent: this.byId.gibberish, score: 0, scores: [] };
+    if (!tidied) {
+      // Emoji only: a feeling. Punctuation only ("?", "..."): they're unsure what to ask.
+      var conf = this.byId.confused;
+      if (/[\uD800-\uDFFF\u2600-\u27BF]/.test(raw) && this.kb.feelings) return { type: "feelings", lang: lang };
+      if (conf && /\?/.test(raw)) return { type: "intent", lang: lang, intent: conf, score: 1, scores: [] };
+      // "..." or other trailing-off punctuation from someone mid-thought gets the warm reply.
+      if (/\.\.|\u2026/.test(raw) && this.kb.feelings) return { type: "feelings", lang: lang };
+      if (/\S/.test(raw) && this.byId.gibberish) return { type: "intent", lang: lang, intent: this.byId.gibberish, score: 0, scores: [] };
+      return { type: "empty", lang: lang };
+    }
+    if (this.kb.concernReply && (this.isConcern(text) || this.isConcern(tidied))) return { type: "concern", lang: lang };
+    // Emoji at the end of a question ("what does a psychologist do 🥺") mark the mood; they don't
+    // change the topic. With two or more real words, match the topic on the words alone.
+    var plain = this.tidy(raw.replace(/[\uD800-\uDFFF\u2600-\u27BF\uFE0F]+/g, " "));
+    if (plain.split(" ").length >= 2) tidied = plain;
+    text = tidied;
+    var norm = tidied;
+    var ex = this.exact[tokens(norm).join(" ")];
+    if (ex && !this.isEmotional(raw)) return { type: "intent", lang: lang, intent: this.byId[ex], score: 1, scores: [] };
+    var emo = this.isEmotional(text) || this.isEmotional(raw);
+    // "5-6" is the informal lending scheme, not a sum: a minus sign only counts with spaces around it.
+    if (this.byId["off-topic"] && !this.isEmotional(raw) && /\d+ ?(x|times|plus|minus|[*+\/=]) ?\d+|\d+ - \d+/.test(raw.toLowerCase())) return { type: "intent", lang: lang, intent: this.byId["off-topic"], score: 1, scores: [] };
+    var eats = /\b(kumain|kain|masarap|food|resto|restaurant|eat|mall|gala|kape|coffee|tambay|hotel|beach|swimming)\b/.test(norm);
+    var place = eats ? null : this.findPlace(norm), pn = " " + tokens(norm).join(" ") + " ";
     if (place && (STRONG.test(pn) || (WEAK.test(pn) && norm.split(" ").length <= 9) || norm.split(" ").length <= 2)) {
       return { type: "place", lang: lang, place: place, said: this.said, specialist: SPECIALIST.test(pn) };
     }
-    var q = content(tokens(norm));
-    if (!q.length) q = tokens(norm);
+    var q = content(tokens(norm)), useFull = false;
+    if (!q.length) { q = tokens(norm); useFull = true; }
     var padded = " " + tokens(norm).join(" ") + " ", self = this;
     var ranked = this.items.map(function (e) {
-      var s = self.score(q, e);
+      var s = self.score(q, e, useFull);
       e.kws.forEach(function (k) {
         var kt = k.split(" ").map(function (t) { return ALIAS[t] || t; });
         if (padded.indexOf(" " + kt.join(" ") + " ") >= 0) s += 0.22;
@@ -278,11 +518,13 @@
       // Someone describing how they feel should never get a cold "no answer". FEEL catches
       // first-person feeling talk in English and Filipino; the KB's "feelings" reply answers it.
       if (this.kb.feelings && FEEL.test(" " + norm + " ")) return { type: "feelings", lang: lang, scores: ranked.slice(0, 3) };
+      if (this.byId.gibberish && this.isGibberish(norm)) return { type: "intent", lang: lang, intent: this.byId.gibberish, score: 0, scores: ranked.slice(0, 3) };
       return { type: "fallback", lang: lang, alts: ranked.slice(0, 3).filter(function (r) { return r.s >= 0.2; }).map(function (r) { return r.id; }), scores: ranked.slice(0, 3) };
     }
     return { type: "intent", lang: lang, intent: this.byId[top.id], score: top.s, scores: ranked.slice(0, 3) };
   };
   Bot.normalize = normalize;
+  Bot.detectLang = function (text) { return detectLang(riskNorm(normalize(text))).lang; };
 
   if (typeof module !== "undefined" && module.exports) module.exports = Bot;
   else root.KaduaBot = Bot;

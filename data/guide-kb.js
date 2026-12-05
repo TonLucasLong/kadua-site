@@ -2456,3 +2456,988 @@ window.KADUA_KB = {
     next: ["talk-now", "find-professional", "free-consult", "report"]
   }
 };
+
+// ---- LANG BLOCK: Filipino and Taglish versions, typing helpers (generated; tests in tests/run-lang-tests.js) ----
+// The guide answers in the language the person typed: English (a), Filipino (a_fil), or Taglish
+// (a_tl). Each entry in L is merged into the intent with the same id. New intents for random
+// typing (laughing, keyboard mash, rude or flirty messages, "ha?") are added from NEW, and
+// extra safety rules found by the messy-typing tests are added from EXT, EXT_LEX and EXT_COMBOS.
+(function (KB) {
+  var L = {
+  "concern-yes": {
+  "a_tl": "Salamat for telling me. Ang hirap niyan. Please call one of these ngayon na. Real people ang sumasagot 24/7, at free siya. Hindi mo kailangan ng right words: puwede kang mag-start sa \"I'm not okay.\"",
+  "chip_tl": "Yes, naiisip ko"
+  },
+  "concern-no": {
+  "a_tl": "Okay, thank you for telling me. Kahit pagod ka lang, deserve mo pa rin ng care. Pick ka sa baba kung ano'ng pinaka-fit, o kuwento ka pa nang konti. Kung umabot sa thoughts na ayaw mo nang nandito, the hotlines answer 24/7.",
+  "chip_tl": "No, pagod lang ako"
+  },
+  "bullied": {
+  "a_tl": "Hindi mo fault na binubully ka, and hindi mo kailangang tiisin lang. Mag-save ka ng screenshots o isulat mo kung ano'ng nangyari at kailan. Sabihan mo ang isang tao na may magagawa: teacher, guidance office, HR, o parent. Under the Anti-Bullying Act (RA 10627), required na may anti-bullying policy ang elementary at high schools. Kung feeling mo unsafe ka o bumibigat na, the hotlines answer 24/7.",
+  "chip_tl": "Binubully ako"
+  },
+  "self-worth": {
+  "a_tl": "Malakas 'yung voice na nagsasabing not enough ka, pero hindi 'yon ang whole truth about you. Try mo 'to tonight: isulat mo ang three things na nagawa mo this week, kahit maliit, at isang bagay na pinagpasalamat sa'yo ng someone. Kausapin mo sarili mo the way you'd talk sa friend na nagsabi nito. Kung ilang weeks na 'yung feeling, good next step ang free consult.",
+  "chip_tl": "Feeling ko kulang ako"
+  },
+  "need-advice": {
+  "a_tl": "Sure. Tungkol saan? Pick ka sa baba o sabihin mo in a few words, and I'll share kung ano'ng usually nakakatulong at saan pupunta next.",
+  "chip_fil": "Kailangan ko ng payo",
+  "chip_tl": "Need ko ng advice"
+  },
+  "want-to-talk": {
+  "a_tl": "Puwede mong i-type dito, and ituturo kita sa puwedeng makatulong. Automated helper ako, hindi tao, so kung gusto mo ng someone na talagang makikinig ngayon, may real people sa hotlines 24/7, free. Puwede mo ring sabihin sa akin kung ano'ng nangyayari.",
+  "chip_fil": "Kailangan ko ng kausap",
+  "chip_tl": "Need ko ng kausap"
+  },
+  "dont-know-what-to-do": {
+  "a_tl": "Mabigat 'yung feeling na stuck ka. Try mo 'to: isulat mo ang problem in one sentence, tapos maglista ng two small next steps, kahit sobrang liit, at gawin mo 'yung mas madali today. Kung parang too much na para dalhin mag-isa, talk to someone. The hotlines answer 24/7.",
+  "chip_fil": "Hindi ko alam ang gagawin",
+  "chip_tl": "Di ko alam gagawin ko"
+  },
+  "are-you-there": {
+  "a_tl": "Nandito ako. Ako ang automated helper ng Kadua, hindi tao. Ano'ng maitutulong ko? Kung need mo ng real person ngayon, the hotlines answer 24/7.",
+  "chip_fil": "Nandiyan ka ba?",
+  "chip_tl": "Nandyan ka ba?"
+  },
+  "have-a-question": {
+  "a_tl": "Sure, ask lang. Alam ko ang about sa Kadua, paghanap ng professional, free consults, hotlines, at 'yung self-care guides.",
+  "chip_fil": "May tanong ako",
+  "chip_tl": "May question ako"
+  },
+  "help-me": {
+  "a_tl": "Nandito ako. First: **safe ka ba ngayon?** Kung nasa danger ka, call 911 o ang NCMH line 1553. Kung safe ka, sabihin mo kung ano'ng nangyayari, o pick ka sa baba.",
+  "chip_fil": "Tulong",
+  "chip_tl": "Help"
+  },
+  "ok-ack": {
+  "a_tl": "Okay. May iba ka pa bang gustong i-ask?",
+  "chip_fil": "Sige",
+  "chip_tl": "Okay"
+  },
+  "no-thanks": {
+  "a_tl": "Okay. Nandito lang ako whenever you need. Take care, ha.",
+  "chip_fil": "Wala na, 'yun lang",
+  "chip_tl": "Okay na, 'yun lang"
+  },
+  "bored": {
+  "a_tl": "Pag bored ka, good moment 'yan para sa something small: short walk, hobby, o i-message ang friend. Nasa community page ng Kadua ang groups na built around things na enjoy ng mga tao.",
+  "chip_fil": "Nababagot ako",
+  "chip_tl": "Bored ako"
+  },
+  "greeting": {
+  "a_tl": "Hi! Ako si Kadua Guide, an automated helper, hindi tao. Kaya kitang ituro sa free consults, professionals, short self-care guides, at hotlines. Ano'ng need mo ngayon?",
+  "chip_fil": "Mag-hi",
+  "chip_tl": "Say hi"
+  },
+  "how-are-you": {
+  "a_tl": "Program lang ako, so wala akong days, good man o bad. Pero thanks sa pagtanong. Ikaw, kumusta? Kung heavy ang araw mo today, may maipapakita akong small things na nakakatulong, o someone na puwede mong kausapin.",
+  "chip_fil": "Kumusta ka?",
+  "chip_tl": "Kumusta ka?"
+  },
+  "thanks": {
+  "a_tl": "Walang anuman. Balik ka lang anytime, and nasa taas ng every page 'yung Need help now button kung sakaling kailanganin mo.",
+  "chip_fil": "Salamat",
+  "chip_tl": "Thank you"
+  },
+  "bye": {
+  "a_fil": "Ingat ka. Kung bumigat ang mga bagay mamaya, isang pindot lang ang hotlines mula sa kahit anong page.",
+  "a_tl": "Ingat ka. Kung maging heavy later, one tap away lang ang hotlines from any page.",
+  "chip_fil": "Paalam muna",
+  "chip_tl": "Bye muna"
+  },
+  "are-you-human": {
+  "a_tl": "No, hindi ako tao. Ang Kadua Guide ay isang **automated helper** na may set answers, hindi counselor at hindi AI. Walang napapadala kahit saan sa tina-type mo dito. Kung gusto mong makausap ang real person ngayon, may staff ang hotlines 24/7.",
+  "chip_fil": "Totoong tao ka ba?",
+  "chip_tl": "Real person ka ba?"
+  },
+  "who-made-this": {
+  "a_fil": "Ang Kadua ay proyekto ng **student feasibility study**. Ginawa ng team ang site na ito para subukan kung gagana ang isang connection point para sa mental wellness support, simula sa Metro Manila. Hawak ng team ang project lead, content at verification kasama ang isang licensed adviser, technology, at community.",
+  "a_tl": "Ang Kadua ay isang **student feasibility study** project. Binuo ng team ang site na 'to para i-test kung puwedeng mag-work ang isang connection point para sa mental wellness support, starting sa Metro Manila. Covered ng team ang project lead, content at verification with a licensed adviser, technology, at community.",
+  "chip_fil": "Sino ang gumawa ng Kadua?",
+  "chip_tl": "Sino gumawa ng Kadua?"
+  },
+  "what-can-you-do": {
+  "a_fil": "Kaya kong sabihin kung ano ang Kadua, humanap ng **libreng konsulta**, ipaliwanag kung sino ang dapat puntahan (psychologist, psychiatrist, counselor), magbahagi ng maliliit na self-care steps, at ipakita ang **hotlines**. Hindi ako puwedeng mag-diagnose, magbigay ng medical advice, o mag-counsel sa iyo. Automated helper ako.",
+  "a_tl": "Kaya kong i-explain kung ano ang Kadua, humanap ng **free consults**, sabihin kung sino ang dapat mong puntahan (psychologist, psychiatrist, counselor), mag-share ng small self-care steps, at ipakita ang **hotlines**. Hindi ako puwedeng mag-diagnose, magbigay ng medical advice, o mag-counsel sa'yo. Automated helper ako.",
+  "chip_fil": "Saan ka makakatulong?",
+  "chip_tl": "Ano'ng kaya mong gawin?"
+  },
+  "bot-privacy": {
+  "a_fil": "Sa browser tab mo lang tumatakbo ang chat na ito. Walang ipinapadala sa Kadua o iniimbak sa mga tina-type mo, at mawawala ito pagsara mo ng tab. Ang report form lang ang nagpapadala ng kahit ano, at kung sasagutan mo lang ito.",
+  "a_tl": "Sa browser tab mo lang nagra-run 'tong chat. Walang na-se-send sa Kadua o na-i-store sa mga tina-type mo, at mawawala siya pag-close mo ng tab. 'Yung report form lang ang nagse-send ng kahit ano, at kung i-fill in mo lang siya.",
+  "chip_fil": "Sine-save ba ang chat?",
+  "chip_tl": "Naka-save ba 'tong chat?"
+  },
+  "what-is-kadua": {
+  "a_tl": "Ang meaning ng Kadua ay **someone who is with you**. Starting point siya para sa mental wellness support: checked professionals, free consults, short self-care guides, community groups, at hotlines in one place. Naglilista at nagre-refer ang Kadua. 'Yung care mo ay nangyayari with the people na naabot mo.",
+  "chip_fil": "Ano ang Kadua?",
+  "chip_tl": "Ano ang Kadua?"
+  },
+  "what-kadua-isnt": {
+  "a_fil": "**Hindi** clinic ang Kadua, hindi therapy, hindi diagnosis, at hindi emergency service. Itinuturo ka nito sa mga taong gumagawa ng mga iyon. Kung may nasa panganib ngayon, tumawag sa **911**.",
+  "a_tl": "**Hindi** clinic ang Kadua, not therapy, not a diagnosis, at hindi emergency service. Ituturo ka niya sa mga taong gumagawa ng mga 'yon. Kung may nasa danger ngayon, call **911**.",
+  "chip_fil": "Ano'ng hindi Kadua",
+  "chip_tl": "What Kadua isn't"
+  },
+  "how-it-works": {
+  "a_fil": "Tatlong hakbang. **Pumili ng pinto:** professional support, self-care, community, o immediate help. **Tingnan ang mga na-check na opsyon** (ano ito, paano gumagana, at mga magkano). **Kumonekta** sa provider, guide, group, o hotline. Doon na aatras ang Kadua.",
+  "a_tl": "Three steps. **Pick a door:** professional support, self-care, community, o immediate help. **Tingnan ang checked options** (ano siya, paano siya gumagana, mga magkano). **Connect** sa provider, guide, group, o hotline. Doon na mag-step back ang Kadua.",
+  "chip_fil": "Paano gumagana ang Kadua?",
+  "chip_tl": "Paano nagwo-work ang Kadua?"
+  },
+  "how-much": {
+  "a_tl": "**Free** ang paggamit ng Kadua: 'yung directory, free-consult list, guides, community page, at hotlines. Walang account. May mga planned na optional paid extras (paid guides at **Kadua Plus**); check mo ang Plans page para doon. 'Yung professionals na kino-contact mo ang nagse-set ng sarili nilang fees.",
+  "chip_fil": "Libre ba ang Kadua?",
+  "chip_tl": "Free ba ang Kadua?"
+  },
+  "how-kadua-earns": {
+  "a_fil": "Libre ang Kadua para sa iyo dahil nagbabayad ang mga propesyonal at partner institutions para sa listings. Bukod doon, kasama sa plano ang optional na bayad na self-care guides, **Kadua Plus** subscription, at sa susunod, Kasama Kit at guided journal. Hindi kailanman ibinebenta ng Kadua ang data mo.",
+  "a_tl": "Free ang Kadua para sa'yo kasi nagbabayad ang professionals at partner institutions para sa listings. On top of that, kasama sa plan ang optional paid self-care guides, isang **Kadua Plus** subscription, at later, Kasama Kit at guided journal. Never ibebenta ng Kadua ang data mo.",
+  "chip_fil": "Bakit libre ang Kadua",
+  "chip_tl": "Paano free ang Kadua"
+  },
+  "privacy": {
+  "a_tl": "Ang site ay **walang accounts at walang sine-store about you**. Walang analytics na nagra-run sa study build na 'to. 'Yung data lang na hawak ng Kadua ay galing sa forms na pinili mong i-fill in, under a privacy notice at consent, at dine-delete 'yon kapag ni-request mo. Sinusunod ng Kadua ang Data Privacy Act of 2012 at never nitong ibebenta ang data mo.",
+  "chip_fil": "Privacy at data ko",
+  "chip_tl": "Privacy at data ko"
+  },
+  "delete-my-data": {
+  "a_fil": "Puwede kang humiling kahit kailan. Magpadala ng privacy request sa report and contact form (piliin ang **privacy request**) at sabihin kung aling form ang sinagutan mo. Buburahin ng Kadua ang hawak nito tungkol sa iyo.",
+  "a_tl": "Puwede kang mag-ask anytime. Mag-send ng privacy request through the report and contact form (piliin ang **privacy request**) at sabihin mo kung aling form ang na-fill in mo. Ide-delete ng Kadua ang hawak niya about you.",
+  "chip_fil": "Burahin ang data ko",
+  "chip_tl": "I-delete ang data ko"
+  },
+  "analytics-cookies": {
+  "a_fil": "**Walang kahit anong analytics** sa study build na ito. Pag-launch ng pilot, bibilangin lang ng site ang mga bisita nang pangkalahatan, walang cookies at walang anumang makakakilala sa iyo, at sasabihin ito ng About page sa mismong araw na magsimula.",
+  "a_tl": "Ang study build na 'to ay **walang analytics at all**. Pag nag-launch na ang pilot, magco-count lang ang site ng visits in aggregate, walang cookies at walang kahit anong makaka-identify sa'yo, at sasabihin 'yon ng About page sa mismong araw na mag-start.",
+  "chip_fil": "Cookies at tracking",
+  "chip_tl": "Cookies at tracking"
+  },
+  "accounts-login": {
+  "a_fil": "Hindi kailangan ng account. Bukas ang lahat sa Kadua nang hindi nagsa-sign in, at walang iniimbak tungkol sa iyo.",
+  "a_tl": "No account needed. Lahat sa Kadua ay nag-o-open kahit hindi ka naka-sign in, at walang sine-store about you.",
+  "chip_fil": "Kailangan ko ba ng account?",
+  "chip_tl": "Need ko ba ng account?"
+  },
+  "the-study": {
+  "a_fil": "Oo. Ang Kadua ay **student feasibility study**, na ipinapakita ngayon sa isang school-wide event. Ang site ay ang Phase 1 build: resource center, checked directory, at Immediate Help hub. Totoo at na-check ang hotlines at free-consult entries; sample listings muna ang nasa directory sa ngayon.",
+  "a_tl": "Yes. Ang Kadua ay isang **student feasibility study**, na pinapakita na ngayon sa isang school-wide event. Ang site ay ang Phase 1 build: resource center, checked directory, at Immediate Help hub. Real at checked ang hotlines at free-consult entries; sample listings muna ang nasa directory for now.",
+  "chip_fil": "Pang-school study ba ito?",
+  "chip_tl": "School study ba 'to?"
+  },
+  "roadmap": {
+  "a_fil": "Apat na phase, at bubuksan lang ang bawat isa kapag napatunayang gumagana ang nauna: **1. Foundation** (ang site na ito, ngayon), **2. Self-Care** (maliit na product line), **3. Connect** (hobby at community partnerships), **4. Expand** (isang mobile app).",
+  "a_tl": "Four phases, at magbubukas lang ang bawat isa kapag na-prove ng nauna na nagwo-work siya: **1. Foundation** (itong site, now), **2. Self-Care** (small product line), **3. Connect** (hobby at community partnerships), **4. Expand** (isang mobile app).",
+  "chip_fil": "Ano ang susunod sa Kadua",
+  "chip_tl": "What's next sa Kadua"
+  },
+  "scope-metro-manila": {
+  "a_fil": "Nakatuon ang Phase 1 sa **Metro Manila**. May mga na-check na entries din sa free-consult list sa Cavite, Laguna, at Pampanga, pati online options na bukas sa kahit sino saanman sa Pilipinas. Gumagana ang hotlines sa buong bansa.",
+  "a_tl": "Focused ang Phase 1 sa **Metro Manila**. May checked entries din ang free-consult list sa Cavite, Laguna, at Pampanga, plus online options na open sa kahit sino anywhere sa Philippines. Nationwide gumagana ang hotlines.",
+  "chip_fil": "Saan available ang Kadua",
+  "chip_tl": "Saan covered ang Kadua"
+  },
+  "outside-metro-manila": {
+  "a_fil": "Pinakamalakas ang listahan ng Kadua sa Metro Manila, may ilang na-check na entries sa Cavite, Laguna, at Pampanga. **Wala pang kumpirmado sa Rizal.** Sa ibang lugar, subukan ang online options at ang NCMH Crisis Hotline (**1553**, nationwide). Sulit ding tawagan ang city o municipal health office ninyo.",
+  "a_tl": "Pinaka-strong ang list ng Kadua sa Metro Manila, with some checked entries sa Cavite, Laguna, at Pampanga. **Wala pang confirmed sa Rizal.** Kung nasa ibang lugar ka, try mo ang online options at ang NCMH Crisis Hotline (**1553**, nationwide). Worth it ding tawagan ang city o municipal health office n'yo.",
+  "chip_fil": "Wala ako sa Metro Manila",
+  "chip_tl": "Outside Metro Manila ako"
+  },
+  "languages": {
+  "a_fil": "Mag-type ka kung paano ka komportable: English, Filipino, o Taglish. Maiikli at nakahanda na ang mga sagot ko, kaya baka may mga salitang hindi ko makuha. Sa hotlines, puwede kang magsalita sa kahit anong wikang mas madali para sa iyo.",
+  "a_tl": "Type ka lang kung saan ka comfortable: English, Filipino, o Taglish. Short at set in advance ang answers ko, so baka may words na ma-miss ko. Sa hotlines, puwede kang mag-speak in whatever language na mas madali for you.",
+  "chip_fil": "Puwede bang mag-Filipino?",
+  "chip_tl": "Puwede ba mag-Filipino?"
+  },
+  "get-the-app": {
+  "a_tl": "Yes. Puwede mong i-install ang Kadua as a web app. Sa **Android**, i-tap ang **Install** (o 'yung browser menu mo, then Install app). Sa **iPhone**, buksan mo sa Safari, i-tap ang **Share**, then **Add to Home Screen**. Coming soon na rin 'yung Android APK download.",
+  "chip_fil": "Kunin ang app",
+  "chip_tl": "Get the app"
+  },
+  "app-iphone": {
+  "a_fil": "Sa iPhone o iPad: buksan ang Kadua sa **Safari**, i-tap ang **Share** button, tapos **Add to Home Screen**. Bubukas siya na parang app. Wala pa ang Kadua sa App Store; sa susunod na phase pa ang store listings.",
+  "a_tl": "Sa iPhone or iPad: open mo ang Kadua sa **Safari**, i-tap ang **Share** button, then **Add to Home Screen**. Magbubukas siya like an app. Wala pa sa App Store ang Kadua; later phase pa 'yung store listings.",
+  "chip_fil": "I-install sa iPhone",
+  "chip_tl": "Install sa iPhone"
+  },
+  "app-apk": {
+  "a_fil": "Para sa Android, pinakamabilis ang **Install** mula sa browser mo. Paparating ang downloadable na **APK** sa Get the app page, kasama ang steps para sa \"allow installs from this source\" prompt. Sa susunod na phase pa ang Play Store at App Store listings.",
+  "a_tl": "For Android, pinakamabilis 'yung **Install** from your browser. May downloadable **APK** na coming sa Get the app page, with steps para sa \"allow installs from this source\" prompt. Planned for a later phase pa 'yung Play Store at App Store listings.",
+  "chip_fil": "Android APK",
+  "chip_tl": "Android APK"
+  },
+  "app-offline": {
+  "a_fil": "Oo. Kapag na-install mo ang app, o binisita mo ang site kahit isang beses, naka-save na ang bawat page para magamit offline, **kasama ang Immediate Help**. Bubukas ang hotline numbers kahit walang signal. Pero kailangan pa rin ng phone signal para makatawag.",
+  "a_tl": "Yes. Once na-install mo 'yung app, o na-visit mo 'yung site kahit once, saved na for offline use ang bawat page, **Immediate Help included**. Nagbubukas 'yung hotline numbers kahit walang signal. Pero para makatawag, kailangan pa rin ng phone signal.",
+  "chip_fil": "Gumagana ba offline?",
+  "chip_tl": "Gumagana ba 'to offline?"
+  },
+  "blog": {
+  "a_fil": "Oo, may blog ang Kadua na may bagong post linggo-linggo tungkol sa araw-araw na mental wellness, nakasulat sa simpleng English na may mga linyang Filipino, at may nakalistang sources.",
+  "a_tl": "Yes, may blog ang Kadua, may new post every week about everyday mental wellness topics, written in plain English na may Filipino lines, at naka-list 'yung sources.",
+  "chip_fil": "Basahin ang blog",
+  "chip_tl": "Read the blog"
+  },
+  "newsletter": {
+  "a_fil": "May **libreng lingguhang sulat** ang Kadua: isang post o guide tuwing Lunes. Mag-sign up sa blog o sa home page; email mo lang ang hinihingi. Habang hindi pa naka-connect ang inbox ng Kadua, naka-**demo mode** ang sign-ups, kaya wala pang naipapadala.",
+  "a_tl": "May **free weekly letter** ang Kadua: isang post o guide every Monday. Sign up ka sa blog o sa home page; email mo lang 'yung kailangan. Habang hindi pa connected 'yung inbox ng Kadua, naka-**demo mode** muna ang sign-ups, so wala pang nase-send.",
+  "chip_fil": "Updates sa email",
+  "chip_tl": "Email updates"
+  },
+  "plans": {
+  "a_fil": "**Libreng gamitin** ang Kadua. May optional na bayad na extras: ang **Kadua Plus** subscription at mga single paid guide. Sa susunod na phase pa ang Kasama Kit (₱799) at guided journal (₱349). Puwedeng magbago ang presyo, kaya tingnan ang Plans page. **Demo lang** ang payment sa ngayon.",
+  "a_tl": "**Free to use** ang Kadua. Optional paid extras: 'yung **Kadua Plus** subscription at single paid guides. Sa later phase pa darating ang Kasama Kit (₱799) at guided journal (₱349). Puwedeng magbago ang prices, so check mo ang Plans page. **Demo only** pa ang payment ngayon.",
+  "chip_fil": "Plans at bayad na options",
+  "chip_tl": "Plans at paid options"
+  },
+  "kadua-plus": {
+  "a_fil": "Ang **Kadua Plus** ay ang optional na bayad na subscription, ₱149 kada buwan sa ngayon (puwedeng magbago ang presyo; nasa Plans page ang kasalukuyan). Lahat ng nasa site ngayon ay mananatiling libre kahit wala nito. **Demo** pa lang ang checkout, kaya walang perang gumagalaw.",
+  "a_tl": "Ang **Kadua Plus** ay 'yung optional paid subscription, ₱149 a month for now (puwedeng magbago ang prices; nasa Plans page 'yung current). Lahat ng nasa site today, free pa rin kahit wala ka nito. **Demo** pa lang ang checkout, so walang perang gumagalaw.",
+  "chip_fil": "Ano ang Kadua Plus?",
+  "chip_tl": "Ano 'yung Kadua Plus?"
+  },
+  "paid-guides": {
+  "a_fil": "Tatlong paid guide, ₱99 bawat isa sa ngayon (tingnan ang Plans para sa kasalukuyang presyo): **Kapag Kinakabahan: 14 Days of Practice for Everyday Worry**, **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety**, at **Kasama sa Pag-aaral: A Stress Workbook for Students**.",
+  "a_tl": "Tatlong paid guides, ₱99 each for now (check mo ang Plans para sa current price): **Kapag Kinakabahan: 14 Days of Practice for Everyday Worry**, **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety**, at **Kasama sa Pag-aaral: A Stress Workbook for Students**.",
+  "chip_fil": "Mga bayad na guide",
+  "chip_tl": "Paid guides"
+  },
+  "gcash-demo": {
+  "a_fil": "**Demo lang** ang GCash checkout sa Kadua. Walang perang gumagalaw at hindi nito hihingin ang GCash number, MPIN, o OTP mo. Kung may page o message na humihingi niyan sa pangalan ng Kadua, huwag mong ibigay, at i-report mo.",
+  "a_tl": "**Demo only** 'yung GCash checkout sa Kadua. Walang perang gumagalaw at hindi nito hihingin ang GCash number, MPIN, o OTP mo. Kung may page o message na humihingi niyan in Kadua's name, 'wag mong ibigay, at i-report mo.",
+  "chip_fil": "Pagbayad gamit ang GCash",
+  "chip_tl": "Pagbayad with GCash"
+  },
+  "is-payment-real": {
+  "a_fil": "Hindi. **Demo** ang checkout, kaya walang na-charge at walang kailangang i-refund. Nandiyan lang ito para ipakita kung paano gagana ang pagbabayad. Kung may perang talagang nawala sa account mo, hindi iyon dahil sa Kadua; kontakin mo nang diretso ang bangko mo o ang GCash.",
+  "a_tl": "No. **Demo** lang 'yung checkout, so walang na-charge at wala ring kailangang i-refund. Nandiyan siya para ipakita kung paano gagana 'yung payment. Kung may pera talagang nawala sa account mo, hindi 'yun through Kadua; contact mo directly ang bank mo o GCash.",
+  "chip_fil": "Na-charge ba ako?",
+  "chip_tl": "Na-charge ba ako?"
+  },
+  "kasama-kit": {
+  "a_fil": "Ang **Kasama Kit** (₱799) ay planong self-care item para sa susunod na phase, gagawin lang kung sapat ang may gusto nito at kumpirmado na ang suppliers at delivery. Walang kahit anong ibinebenta ang Kadua na papalit sa propesyonal na treatment.",
+  "a_tl": "Ang **Kasama Kit** (₱799) ay planned self-care item for a later phase, gagawin lang kung enough people ang may gusto at confirmed na 'yung suppliers at delivery. Walang ibinebenta ang Kadua na magre-replace sa professional treatment, ever.",
+  "chip_fil": "Ang Kasama Kit",
+  "chip_tl": "Ang Kasama Kit"
+  },
+  "guided-journal": {
+  "a_fil": "May **guided journal** (₱349) na planado para sa susunod na phase. Hindi mo kailangang hintayin: libre ang **30 Journaling Prompts, in English and Filipino** at gagana sa kahit anong notebook.",
+  "a_tl": "May **guided journal** (₱349) na planned for a later phase. Hindi mo kailangang hintayin 'yun: free ang **30 Journaling Prompts, in English and Filipino** at works siya sa kahit anong notebook.",
+  "chip_fil": "Guided journal",
+  "chip_tl": "Guided journal"
+  },
+  "for-professionals": {
+  "a_fil": "Puwedeng mag-apply ang mga lisensyadong propesyonal at organisasyon sa Find Support page. Bawat listing ay dumadaan sa PRC license check, contact check, at spot-check ng adviser. **Libre ang mga unang listing habang pilot.** Pagkatapos ng pilot, **₱4,990 kada taon** ang verified listing.",
+  "a_tl": "Licensed professionals at organizations, puwedeng mag-apply sa Find Support page. Every listing dumadaan sa PRC license check, contact check, at adviser spot-check. **Free ang first listings during the pilot.** After the pilot, **₱4,990 a year** ang verified listing.",
+  "chip_fil": "Propesyonal ako",
+  "chip_tl": "Professional ako"
+  },
+  "listing-verification": {
+  "a_fil": "Bago lumabas ang isang listing: may application, **PRC license check** online, check kung talagang naaabot sila sa phone o booking link, at kumpirmadong kasalukuyang singil. May lisensyadong adviser na nag-i-spot-check ng kahit isa sa bawat limang listing kada buwan. May petsa ng huling check ang bawat listing.",
+  "a_tl": "Bago mag-appear ang isang listing: may application, **PRC license check** online, check kung talagang naaabot sila through the phone o booking link, at confirmed ang current fees. May licensed adviser na nag-spot-check ng at least one in five listings every month. Nakalagay sa bawat listing 'yung last-checked date.",
+  "chip_fil": "Paano sinusuri ang listings",
+  "chip_tl": "Paano chine-check listings"
+  },
+  "are-listings-real": {
+  "a_fil": "Hindi pa. Ang directory ay nagpapakita ng **malinaw na naka-label na sample entries** para ipakita kung paano ito gumagana. Lalabas lang ang totoong listings pagkatapos ng verification. Habang wala pa, nasa Free consult page ang mga totoong public clinic na na-check, at kumpirmado ang hotlines.",
+  "a_tl": "Not yet. Ang nasa directory ngayon ay **clearly labelled sample entries** para makita mo kung paano siya gumagana. Lalabas lang 'yung real listings after verification. Meanwhile, nasa Free consult page 'yung real public clinics na na-check na, at confirmed ang hotlines.",
+  "chip_fil": "Totoo ba ang listings?",
+  "chip_tl": "Real ba ang listings?"
+  },
+  "partner": {
+  "a_fil": "Puwedeng kontakin ng mga school, organisasyon, at grupo ang team sa report and contact form; piliin ang **partner inquiry**. Ang mga propesyonal na gusto ng listing ay mag-apply sa Find Support. Ang hobby groups ay mag-apply sa Community page.",
+  "a_tl": "Schools, organizations, at groups, puwede n'yong i-reach ang team through the report and contact form; piliin ang **partner inquiry**. Professionals na gusto ng listing, mag-apply sa Find Support. Hobby groups naman, sa Community page mag-apply.",
+  "chip_fil": "Makipag-partner sa Kadua",
+  "chip_tl": "Partner with Kadua"
+  },
+  "report": {
+  "a_tl": "Thanks sa pag-flag. Sabihin mo kung ano 'yung mali at saang page, at mag-add ka lang ng email kung gusto mo ng reply. Hindi 24/7 binabantayan ang inbox, so kung kailangan mo ng help ngayon, gamitin mo ang hotlines.",
+  "chip_fil": "Mag-report ng problema",
+  "chip_tl": "Report a problem"
+  },
+  "contact": {
+  "a_fil": "Gamitin ang **report and contact form** (link sa baba ng bawat page, o i-tap ang Report a problem dito). Piliin ang category na bagay: contact, partner inquiry, privacy request, o maling detalye. Walang phone line ang Kadua; para sa urgent na tulong, gamitin ang hotlines.",
+  "a_tl": "Use mo 'yung **report and contact form** (link sa bottom ng bawat page, o i-tap ang Report a problem dito). Piliin 'yung category na fit: contact, partner inquiry, privacy request, o wrong detail. Walang phone line ang Kadua; for urgent help, gamitin mo ang hotlines.",
+  "chip_fil": "Kontakin ang team",
+  "chip_tl": "Contact the team"
+  },
+  "community-groups": {
+  "a_fil": "Sa Community page, naka-grupo ang mga activity sa categories tulad ng sports, arts and crafts, music, reading, games, faith and service, peer support, at campus groups. **Sine-set up pa ang partner listings**; puwede kang mag-sign up para malaman mo kapag may bukas nang grupo malapit sa iyo.",
+  "a_tl": "Sa Community page, naka-group 'yung activities into categories like sports, arts and crafts, music, reading, games, faith and service, peer support, at campus groups. **Partner listings are still being set up**; puwede kang mag-sign up para malaman mo kapag open na 'yung groups near you.",
+  "chip_fil": "Mga community group",
+  "chip_tl": "Community groups"
+  },
+  "run-a-group": {
+  "a_fil": "Ayos. Gamitin ang **I run a group** sa Community page. Ilalista lang ng Kadua ang isang grupo pagkatapos makausap ang organizer at magkasundo sa participation rules: magkita sa public na lugar o platform, may report link sa bawat listing, at crisis routing papunta sa Immediate Help.",
+  "a_tl": "Nice. Use mo 'yung **I run a group** sa Community page. Nili-list lang ng Kadua ang group after makausap ang organizer at mag-agree sa participation rules: meet in public places o platforms, may report link sa every listing, at crisis routing to Immediate Help.",
+  "chip_fil": "May pinapatakbo akong grupo",
+  "chip_tl": "I run a group"
+  },
+  "community-rules": {
+  "a_fil": "Bawat nakalistang grupo ay may organizer na may pangalan at nakausap na ng Kadua. Bawal ang harassment, bawal ipagkalat ang private info ng iba, at walang medical advice sa pagitan ng members. Public ang mga meeting. Napupunta ang reports sa moderation contact at inaaksyunan sa loob ng 24 oras. Hindi therapy ang peer support.",
+  "a_tl": "Every listed group may named organizer na nakausap na ng Kadua. No harassment, bawal i-share ang private info ng iba, at walang medical advice between members. Public ang meetings. 'Yung reports, napupunta sa moderation contact at inaaksyunan within 24 hours. Hindi therapy ang peer support.",
+  "chip_fil": "Rules at safety ng grupo",
+  "chip_tl": "Group rules at safety"
+  },
+  "hotlines-checked": {
+  "a_fil": "Bawat number ay chine-check sa sariling page ng operator o sa may petsang news report bago ilabas, at chine-check ulit kada 90 araw. Hindi isinasama ang mga number na hindi makumpirma. Nakalagay sa page ang petsa ng huling check.",
+  "a_tl": "Every number, chine-check sa sariling page ng operator o sa dated news report bago i-live, at rechecked every 90 days. 'Yung numbers na hindi ma-confirm, hindi isinasama. Naka-show sa page 'yung last-checked date.",
+  "chip_fil": "Chine-check ba ang hotlines?",
+  "chip_tl": "Checked ba ang hotlines?"
+  },
+  "guides-reviewed": {
+  "a_fil": "Bawat guide ay isinusulat mula sa public health guidance (WHO, batas at ahensya ng Pilipinas) na may sources sa dulo. Binabasa ito ng isang qualified na mental health adviser bago markahang reviewed, at ang mga guide na naghihintay pa ay may **Review status: pending** sa itaas.",
+  "a_tl": "Every guide, drafted from public health guidance (WHO, Philippine law at agencies) na may sources sa dulo. May qualified mental health adviser na nagbabasa bago siya i-mark as reviewed, at 'yung guides na naghihintay pa, may **Review status: pending** sa top.",
+  "chip_fil": "Sino nagre-review ng guides?",
+  "chip_tl": "Sino nagre-review ng guides?"
+  },
+  "talk-now": {
+  "a_tl": "May makakausap kang real person ngayon, 24/7. **NCMH Crisis Hotline: 1553** (toll-free landline) or **0919-057-1553**. Kung in danger ka right now: **911**. Hindi mo kailangan ng perfect na words. Okay na first line ang \"Hindi ko alam kung paano magsimula.\"",
+  "chip_fil": "Makipag-usap sa tao ngayon",
+  "chip_tl": "Talk to someone now"
+  },
+  "hotline-what-to-say": {
+  "a_tl": "Responder ang sasagot. Itatanong nila kung ano'ng nangyayari at kung safe ka right now. Puwede kang mag-speak in any language, at i-share lang 'yung comfortable ka. Okay lang umiyak o mag-silent. \"Hindi ko alam kung bakit ako tumawag, pero hindi ako okay\" ay complete opening na.",
+  "chip_fil": "Ano'ng sasabihin ko sa tawag?",
+  "chip_tl": "Ano'ng sasabihin ko sa call?"
+  },
+  "hotline-busy": {
+  "a_tl": "Kapag busy, ibig sabihin may iba ring tumatawag. Try mo 'yung next number sa Immediate Help page (may mobile lines ang NCMH, at may 24/7 line ang In Touch). Kung in danger ka, call **911** o pumunta sa nearest ER. Habang naghihintay, ask mo ang isang tao near you na samahan ka.",
+  "chip_fil": "Busy ang linya",
+  "chip_tl": "Busy 'yung line"
+  },
+  "emergency-other": {
+  "a_tl": "Call **911** now, o dalhin mo siya sa nearest emergency room. Samahan mo siya. Hindi emergency service ang Kadua, pero free ang 911 at nationwide, 24/7.",
+  "chip_fil": "May nasaktan ngayon",
+  "chip_tl": "May nasaktan ngayon"
+  },
+  "nearest-er": {
+  "a_fil": "Tumatanggap ng walk-in ang kahit anong emergency room ng ospital, hindi kailangan ng appointment. Kung urgent, tumawag sa **911**. Para sa hindi urgent na consult, may mapa sa Free consult page na may **Nearest to me** button.",
+  "a_tl": "Kahit anong hospital emergency room, tumatanggap ng walk-ins, no appointment needed. Kung urgent, call **911**. For non-urgent consults, may map sa Free consult page na may **Nearest to me** button.",
+  "chip_fil": "Pinakamalapit na ER",
+  "chip_tl": "Nearest ER"
+  },
+  "find-professional": {
+  "a_tl": "Sa **Find support** directory, puwede kang mag-filter by type, mode (online o in person), area, at fee. Sample entries muna ang nandoon ngayon habang dumadaan sa verification 'yung real ones, so para sa real place today, try mo 'yung **Free consult** list. Hindi sure kung sino ang kailangan mo? Start ka sa choosing guide.",
+  "chip_fil": "Maghanap ng propesyonal",
+  "chip_tl": "Find a professional"
+  },
+  "free-consult": {
+  "a_tl": "Yes, may free options. Nasa **Free consult** page 'yung checked places: public hospitals like NCMH (free online consult) at PGH (charity OPD), city health centers (free for residents only 'yung iba), at free online sessions. Naka-indicate sa bawat isa kung para kanino siya free. Call ahead at mag-book nang maaga; puwedeng matagal ang wait.",
+  "chip_fil": "Libreng consult malapit",
+  "chip_tl": "Free consult near me"
+  },
+  "free-consult-qc": {
+  "a_fil": "Kung nakatira ka sa **Quezon City**, may libreng mental health consultation, screening, counseling, at referral sa city health centers, pati libreng maintenance medicines kapag may reseta. Magdala ng valid ID na may QC address. May anim din na Mental Wellness Access Hubs. QC Helpline: **122**.",
+  "a_tl": "Kung nakatira ka sa **Quezon City**, nag-o-offer ang city health centers ng free mental health consultation, screening, counseling, at referral, plus free maintenance medicines kapag may prescription. Magdala ka ng valid ID na may QC address. May six Mental Wellness Access Hubs din. QC Helpline: **122**.",
+  "chip_fil": "Libreng consult sa QC",
+  "chip_tl": "Free consult sa QC"
+  },
+  "free-consult-manila-area": {
+  "a_fil": "Kasama sa mga na-check na entry sa Metro Manila ang **NCMH** sa Mandaluyong (libreng online consult), **PGH** sa Manila (charity OPD, mag-book sa OCRA), **Caloocan Calm Space**, **Taguig** City Health Office (para sa residente), at QC health centers. I-filter ayon sa city sa Free consult page para sa oras at kung paano mag-book.",
+  "a_tl": "'Yung checked Metro Manila entries: **NCMH** sa Mandaluyong (free online consult), **PGH** sa Manila (charity OPD, book sa OCRA), **Caloocan Calm Space**, **Taguig** City Health Office (for residents), at QC health centers. I-filter mo by city sa Free consult page para sa hours at kung paano mag-book.",
+  "chip_fil": "Libreng consult, Metro Manila",
+  "chip_tl": "Free consults sa Metro Manila"
+  },
+  "free-consult-online": {
+  "a_fil": "Mga libreng online option sa listahan: libreng online consult ng **NCMH** sa psychiatrist para sa adults (bumubukas ang form nang 8 a.m. tuwing working days at mabilis mapuno) at isa o dalawang libreng session ng **Ateneo Bulatao Center** para sa kahit sinong Pilipino na 18+. Wala sa dalawa ang crisis line.",
+  "a_tl": "Free online options sa list: **NCMH** free online consult with a psychiatrist for adults (nagbubukas 'yung form ng 8 a.m. on working days at mabilis mapuno) at 'yung one or two free sessions ng **Ateneo Bulatao Center** para sa any Filipino 18+. Hindi crisis line ang alinman sa dalawa.",
+  "chip_fil": "Libreng online consult",
+  "chip_tl": "Free online consults"
+  },
+  "free-consult-provinces": {
+  "a_fil": "Sa labas ng Metro Manila, may mga na-check na libreng entry sa listahan sa **Cavite** (Tagaytay, General Trias, Carmona), **Laguna** (Calamba, Biñan), at **Pampanga** (provincial center, by referral). Wala pang kumpirmado sa Rizal. I-filter ayon sa area sa Free consult page.",
+  "a_tl": "Outside Metro Manila, may checked free entries sa list sa **Cavite** (Tagaytay, General Trias, Carmona), **Laguna** (Calamba, Biñan), at **Pampanga** (provincial center, by referral). Wala pang confirmed sa Rizal. I-filter mo by area sa Free consult page.",
+  "chip_fil": "Cavite, Laguna, Pampanga",
+  "chip_tl": "Cavite, Laguna, Pampanga"
+  },
+  "consult-tips": {
+  "chip_fil": "Ano'ng dadalhin sa consult",
+  "chip_tl": "What to bring sa consult",
+  "a_fil": "Magdala ng **valid ID**, pati proof of address kung libre ito para sa residente, at PhilHealth number mo kung kailangan. Tumawag muna para itanong kung anong oras pupunta at kung kailangan ng referral mula sa barangay health center. Itanong din ang tungkol sa gamot; puwedeng libre ang consult kahit hindi libre ang gamot.",
+  "a_tl": "Magdala ng **valid ID**, plus proof of address kung free siya for residents, at 'yung PhilHealth number mo kung relevant. Call ka muna para itanong kung anong oras pupunta at kung kailangan ng barangay health center referral. Ask ka rin about medicines; minsan free 'yung consult pero hindi 'yung gamot."
+  },
+  "long-wait": {
+  "chip_fil": "Matagal ang hintay",
+  "chip_tl": "Ang tagal ng wait",
+  "a_fil": "Puwedeng matagal ang hintay sa libreng public clinics, minsan ilang buwan, kaya mag-book ka na ngayon kahit parang malayo pa. Habang naghihintay, subukan ang ibang nasa listahan o isang online option. Kung lumalala habang naghihintay ka, huwag nang hintayin ang clinic: tumawag sa hotlines.",
+  "a_tl": "Puwedeng mahaba 'yung wait sa free public clinics, minsan months, kaya book ka na ngayon kahit parang malayo pa. Meanwhile, try mo 'yung ibang entry sa list o online option. Kung lumalala habang naghihintay ka, 'wag mo nang hintayin 'yung clinic: tawag ka sa hotlines."
+  },
+  "free-medicines": {
+  "chip_fil": "Libreng gamot",
+  "chip_tl": "Free na gamot",
+  "a_fil": "May ilang city health center na nagbibigay ng libreng gamot para sa mental health basta may reseta: **Quezon City** (para sa residente), at health centers sa **Manila** at **Pasig**. Doktor ang magsasabi kung anong gamot ang tama para sa iyo; hindi ako makakapagpayo diyan.",
+  "a_tl": "May ilang city health centers na nagbibigay ng mental health medicines for free basta may prescription: **Quezon City** (for residents), at health centers sa **Manila** at **Pasig**. Doctor ang magde-decide kung anong gamot ang right for you; hindi ako puwedeng mag-advise diyan."
+  },
+  "psychologist-vs-psychiatrist": {
+  "chip_fil": "Psychologist o psychiatrist?",
+  "chip_tl": "Psychologist o psychiatrist?",
+  "a_tl": "**Psychiatrist:** medical doctor siya; puwedeng mag-diagnose at mag-prescribe. **Psychologist:** talk therapy at assessment; hindi siya nagpe-prescribe. **Guidance counselor:** good first stop para sa students, free sa campus. Baka kailangan ng gamot o malala na 'yung symptoms? Psychiatrist. Gusto mo lang i-talk through? Psychologist."
+  },
+  "what-psychologist": {
+  "chip_fil": "Trabaho ng psychologist",
+  "chip_tl": "Ano ginagawa ng psychologist",
+  "a_fil": "Lisensyado ng PRC ang psychologist sa ilalim ng Philippine Psychology Act of 2009, at trained sa assessment at psychotherapy. Tumutulong sila sa patterns, stress, pagdadalamhati, anxiety, o relasyon. **Hindi sila nagrereseta** ng gamot.",
+  "a_tl": "Ang psychologist ay licensed ng PRC under the Philippine Psychology Act of 2009, trained sa assessment at psychotherapy. Tumutulong sila sa patterns, stress, grief, anxiety, o relationships. **Hindi sila nagpe-prescribe** ng medication."
+  },
+  "what-psychiatrist": {
+  "chip_fil": "Trabaho ng psychiatrist",
+  "chip_tl": "Ano ginagawa ng psychiatrist",
+  "a_fil": "Ang psychiatrist ay **doktor** na nag-specialize sa mental health. Puwede silang mag-assess, mag-diagnose, at magreseta, at may ilan ding nagta-talk therapy. Dito ka muna pumunta kung baka kasama ang gamot, malala o biglaan ang sintomas, o kung may psychologist na nag-suggest ng medical evaluation.",
+  "a_tl": "Ang psychiatrist ay **medical doctor** na nag-specialize sa mental health. Kaya nilang mag-assess, mag-diagnose, at mag-prescribe, at 'yung iba nagta-talk therapy din. Dito ka muna pumunta kung baka part nito ang gamot, severe o biglaan 'yung symptoms, o may psychologist na nag-suggest ng medical evaluation."
+  },
+  "what-counselor": {
+  "chip_fil": "Guidance counselors",
+  "chip_tl": "Guidance counselors",
+  "a_fil": "Lisensyado ang guidance counselors sa ilalim ng Guidance and Counseling Act of 2004, at kadalasang nasa mga school at university sila. Para sa estudyante, magandang unang puntahan sila: libre sa campus, alam nila ang resources ng school, at puwede ka nilang i-refer sa iba.",
+  "a_tl": "Licensed ang guidance counselors under the Guidance and Counseling Act of 2004, at usually nasa schools at universities sila. For students, good first stop sila: free sa campus, alam nila 'yung resources ng school, at puwede ka nilang i-refer sa iba."
+  },
+  "what-psychometrician": {
+  "chip_fil": "Ano ang psychometrician?",
+  "chip_tl": "Ano'ng psychometrician?",
+  "a_fil": "Lisensyado rin ng PRC ang psychometrician sa ilalim ng Psychology Act of 2009. Sila ang nagbibigay at nagsi-score ng psychological tests, **sa ilalim ng supervision ng licensed psychologist**. Hindi sila nagda-diagnose o nagte-therapy nang mag-isa. May mga clinic na sila muna ang kakausap sa iyo, tapos ise-set ka sa psychologist o psychiatrist.",
+  "a_tl": "PRC-licensed din ang psychometrician under the Psychology Act of 2009. Sila 'yung nagbibigay at nagsi-score ng psychological tests, **under a licensed psychologist's supervision**. Hindi sila nagda-diagnose o nagte-therapy on their own. Sa ibang clinics, sila muna ang kakausap sa'yo, tapos ise-set ka nila sa psychologist o psychiatrist."
+  },
+  "social-worker": {
+  "chip_fil": "Social workers",
+  "chip_tl": "Social workers",
+  "a_fil": "Tumutulong ang registered social workers sa praktikal na bahagi: sitwasyon sa pamilya, benepisyo, referral sa public services, at case management. Maraming LGU health center at NGO ang nag-aalok nito nang libre.",
+  "a_tl": "'Yung registered social workers, tumutulong sila sa practical side: family situations, benefits, referrals sa public services, at case management. Maraming LGU health centers at NGOs ang nag-o-offer nito for free."
+  },
+  "check-license": {
+  "chip_fil": "I-check ang lisensya",
+  "chip_tl": "I-check ang license",
+  "a_fil": "Hingin ang **PRC license number** nila. Normal na tanong ito, at magandang senyales kung madali nilang sinagot. Tapos hanapin ito sa online verification service ng PRC. Para ito sa psychologists, psychiatrists (bilang mga doktor), at guidance counselors.",
+  "a_tl": "Ask mo 'yung **PRC license number** nila. Normal question 'yan, at good sign kung sinagot nila agad. Tapos i-look up mo sa online verification service ng PRC. Applicable 'to sa psychologists, psychiatrists (as physicians), at guidance counselors."
+  },
+  "therapy-cost": {
+  "chip_fil": "Magkano ang therapy?",
+  "chip_tl": "Magkano ang therapy?",
+  "a_fil": "Malaki ang pagkakaiba ng singil depende sa professional, clinic, at kung online ba, kaya hindi ako manghuhula ng presyo. Itanong ang fee, haba ng session, at cancellation rules bago ka mag-book. May libre at murang paraan: public clinics, city health offices, at outpatient package ng PhilHealth.",
+  "a_tl": "Iba-iba talaga 'yung fees depende sa professional, clinic, at kung online, kaya hindi ako magge-guess ng number. Ask mo 'yung fee, session length, at cancellation rules bago ka mag-book. May free at low-cost options: public clinics, city health offices, at 'yung outpatient package ng PhilHealth."
+  },
+  "cant-afford": {
+  "chip_fil": "Wala akong pambayad",
+  "chip_tl": "Hindi ko siya afford",
+  "a_tl": "Hindi dapat pera ang maging wall. Try mo 'yung **free consult** list, city health office mo, school guidance office kung student ka, university psychology clinics na may supervised low-cost sessions, at 'yung mental health package ng PhilHealth. Ask mo rin 'yung private clinics kung may sliding-scale fees sila."
+  },
+  "philhealth": {
+  "chip_fil": "Sakop ba ng PhilHealth?",
+  "chip_tl": "Covered ba ng PhilHealth?",
+  "a_fil": "Sakop ng outpatient mental health package ng PhilHealth ang members at dependents na **10 taong gulang pataas**: hanggang ₱9,000 kada taon para sa general care at hanggang ₱16,000 para sa specialty care, sa **PhilHealth-accredited facilities**. Itanong muna sa facility kung accredited sila at kung may babayaran ka pa bukod dito.",
+  "a_tl": "'Yung outpatient mental health package ng PhilHealth, covered ang members at dependents na **aged 10 and up**: up to ₱9,000 a year for general care at up to ₱16,000 for specialty care, sa **PhilHealth-accredited facilities**. Ask mo muna sa facility kung accredited sila at kung may babayaran ka pa on top."
+  },
+  "yakap": {
+  "chip_fil": "PhilHealth YAKAP",
+  "chip_tl": "PhilHealth YAKAP",
+  "a_fil": "Hindi ko pa makumpirma kung paano sinasakop ng YAKAP ang mental health consults, kaya hindi ako manghuhula. Direktang magtanong sa PhilHealth o sa registered clinic mo. Ang na-check na ng Kadua ay ang outpatient mental health package ng PhilHealth, na ipinaliwanag sa Free consult page.",
+  "a_tl": "Hindi ko pa ma-confirm kung paano kino-cover ng YAKAP ang mental health consults, kaya hindi ako magge-guess. Ask mo directly ang PhilHealth o 'yung registered clinic mo. Ang na-check na ng Kadua ay 'yung outpatient mental health package ng PhilHealth, na explained sa Free consult page."
+  },
+  "online-therapy": {
+  "chip_fil": "Online therapy",
+  "chip_tl": "Online therapy",
+  "a_fil": "Maraming professional ang tumatanggap ng clients online. Humanap ng pribadong puwesto, gumamit ng earphones, sabihan ang mga kasama mo sa bahay na kailangan mo ang kwarto nang isang oras, at i-test ang platform isang araw bago. I-check pa rin ang lisensya at itanong muna ang fee. Puwedeng i-filter ang directory ayon sa mode.",
+  "a_tl": "Maraming professionals ang nagse-session online. Find ka ng private spot, gamit ka ng earphones, sabihan mo 'yung household mo na kailangan mo 'yung room for an hour, at i-test mo 'yung platform the day before. I-check pa rin 'yung license at ask mo muna 'yung fee. Puwede mong i-filter by mode 'yung directory."
+  },
+  "what-is-therapy": {
+  "chip_fil": "Ano ang therapy?",
+  "chip_tl": "Ano ba ang therapy?",
+  "a_fil": "Ang therapy ay regular at maayos na pakikipag-usap sa trained professional tungkol sa bumibigat sa iyo, at sa praktikal na paraan para harapin ito. Hindi ito test na puwede kang bumagsak. Mahalaga ang fit: kung pagkatapos ng dalawa o tatlong session ay hindi mo ramdam na pinapakinggan ka, okay lang sabihin o sumubok ng iba.",
+  "a_tl": "Ang therapy ay regular, structured na conversation with a trained professional tungkol sa kung ano'ng bumibigat sa'yo, at practical ways para i-handle 'yon. Hindi siya test na puwede kang bumagsak. Importante 'yung fit: kung after two or three sessions hindi mo feel na naririnig ka, okay lang sabihin o mag-try ng iba."
+  },
+  "first-session": {
+  "chip_fil": "Unang session ko",
+  "chip_tl": "First session ko",
+  "a_fil": "Magsulat ng tatlong linya bago pumunta: ano ang nangyayari, gaano na katagal, at ano ang gusto mong magbago. Asahan ang mga tanong tungkol sa history mo, araw-araw na buhay, suporta, at kaligtasan. Ikaw ang may hawak ng bilis, at puwedeng sabihing \"Hindi pa ako handang pag-usapan 'yan.\" Karaniwang 45 hanggang 60 minuto ang session.",
+  "a_tl": "Write ka ng three lines before: ano'ng nangyayari, gaano na katagal, at ano'ng gusto mong mabago. Expect mo ang questions about your history, daily life, supports, at safety. Ikaw ang magse-set ng pace, at allowed sabihin ang \"Hindi pa ako ready pag-usapan 'yan.\" Usually 45 to 60 minutes ang session."
+  },
+  "confidentiality": {
+  "chip_fil": "Confidential ba ito?",
+  "chip_tl": "Confidential ba 'to?",
+  "a_fil": "Kumpidensyal ang sinasabi mo sa therapy, pero may limitasyon: kung may seryosong panganib sa buhay mo o ng iba, obligasyon ng professional na kumilos. Ipinapaliwanag ito agad ng magaling na professional. Puwede mo itong itanong sa unang session.",
+  "a_tl": "Confidential 'yung sine-share mo sa therapy, pero may limits: kung may serious risk sa buhay mo o ng ibang tao, may duty ang professional na kumilos. 'Yung magaling, ine-explain 'to up front. Puwede mo 'tong i-ask sa first session."
+  },
+  "therapy-fit": {
+  "chip_fil": "Hindi bagay ang therapist ko",
+  "chip_tl": "Di ko ka-vibe therapist ko",
+  "a_fil": "Mahalaga ang fit. Kung pagkatapos ng dalawa o tatlong session ay hindi mo ramdam na pinapakinggan ka, sabihin mo, o sumubok ng iba. Hindi iyon pagkabigo; paghahanap iyon ng tamang tao. Kung may naramdaman kang hindi ligtas o hindi propesyonal, puwede mo ring i-report sa Kadua ang nakalistang professional.",
+  "a_tl": "Importante 'yung fit. Kung after two or three sessions hindi mo feel na naririnig ka, sabihin mo, o try ng iba. Hindi 'yon failure; finding the right person lang 'yon. Kung may naramdaman kang unsafe o unprofessional, puwede mo ring i-report sa Kadua 'yung listed professional."
+  },
+  "minors": {
+  "chip_fil": "Wala pa akong 18",
+  "chip_tl": "Under 18 ako",
+  "a_fil": "May mga serbisyong kailangan ng magulang o guardian kung wala ka pang 18 (halimbawa, PGH), at may libreng online options na para lang sa 18+. Magandang unang hakbang ang **guidance counselor ng school mo**. Bukas ang hotlines sa kahit sino, kahit anong edad.",
+  "a_tl": "May services na kailangan ng parent o guardian kung under 18 ka (like PGH), at may free online options na 18+ only. Good first step ang **school guidance counselor** mo. Open ang hotlines sa kahit sino, any age."
+  },
+  "student-help": {
+  "chip_fil": "Estudyante ako",
+  "chip_tl": "Student ako",
+  "a_tl": "Start ka sa **school guidance office** mo. Free ang counselors doon, alam nila 'yung resources ng school, at puwede ka nilang i-refer sa iba. Maraming universities din ang may psychology clinics na low-cost ang sessions. For exam pressure, may free grounding kit at student stress workbook."
+  },
+  "worker-help": {
+  "chip_fil": "Tulong sa trabaho o HMO",
+  "chip_tl": "Help through work o HMO",
+  "a_tl": "Ask mo ang HR kung may **employee assistance program (EAP)** ang company mo o kung covered ng HMO mo ang mental health consults; marami ang meron, pero iba-iba ang coverage, kaya i-check mo 'yung sa'yo. Hindi mo kailangang sabihin sa HR kung bakit. Outside work, open din sa'yo 'yung free consult list at directory."
+  },
+  "help-friend": {
+  "chip_fil": "Pagtulong sa kaibigan",
+  "chip_tl": "Helping a friend",
+  "a_tl": "Start ka sa napansin mo: \"Napansin ko lang, parang mabigat ka these days. Okay ka lang ba?\" Listen ka lang, 'wag mo i-fix. 'Wag mag-diagnose. Kung worried ka, ask mo nang diretso kung iniisip niyang saktan ang sarili niya; hindi naglalagay ng idea 'yung pagtanong nang direct, binubuksan pa nga nito ang pinto.",
+  "a_fil": "Simulan sa napansin mo: \"Napansin ko lang, parang mabigat ka these days. Okay ka lang ba?\" Makinig nang hindi inaayos. Huwag mag-diagnose. Kung nag-aalala ka, tanungin nang diretso kung naiisip niyang saktan ang sarili niya. Hindi nito itinatanim ang ideya. Binubuksan nito ang usapan."
+  },
+  "friend-in-danger": {
+  "chip_fil": "Delikado ang kaibigan ko",
+  "chip_tl": "Baka in danger friend ko",
+  "a_tl": "Kung in danger siya ngayon, tawagan niyo together ang **911** o ang NCMH Crisis Hotline (**1553**), o samahan mo siya sa pinakamalapit na ER. 'Wag mo siyang iwang mag-isa. Ilayo mo sa reach niya 'yung medicines at sharp objects. Stay calm; hindi mo kailangan ng perfect words."
+  },
+  "help-family": {
+  "chip_fil": "Pagtulong sa kapamilya",
+  "chip_tl": "Helping a family member",
+  "a_tl": "Pumili ka ng calm at private na moment at sabihin mo 'yung napapansin mo, without labels. Mag-offer ng practical help: maghanap kayo ng clinic together, samahan mo siya habang nagbu-book, o sumama ka. Hindi mo siya mapipilit, kaya keep the door open at mag-check in ulit. Kung in danger siya, tawag sa 911 o 1553."
+  },
+  "caregiver-limits": {
+  "chip_fil": "Pagod na ako sa pagtulong",
+  "chip_tl": "Pagod na ako mag-help",
+  "a_tl": "Friend o family member ka, hindi therapist nila, at allowed kang magkaroon ng limits. Ask ka ng ibang tao na tumulong mag-carry nito, at alagaan mo rin 'yung sarili mong sleep at support. Fair din na kumausap ka ng professional para sa sarili mo."
+  },
+  "self-care-guides": {
+  "chip_fil": "Mga gabay sa self-care",
+  "chip_tl": "Self-care guides",
+  "a_fil": "Limang maikling gabay (mga limang minuto bawat isa): pagpili ng professional, ang unang session mo, bago ka tumawag sa hotline, araw-araw na self-care na walang gastos, at pagsuporta sa iba. May libreng kit din: grounding at breathing, sleep reset, journaling prompts, at support plan.",
+  "a_tl": "Five short guides (mga five minutes each): choosing a professional, 'yung first session mo, bago ka tumawag sa hotline, everyday self-care na walang gastos, at supporting someone. May free kit din: grounding and breathing, sleep reset, journaling prompts, at support plan."
+  },
+  "kit-overview": {
+  "chip_fil": "Libreng self-care kit",
+  "chip_tl": "Free self-care kit",
+  "a_fil": "Apat na libreng kit page: **Grounding and Breathing: A Pocket Card**, **The 7-Night Sleep Reset**, **30 Journaling Prompts, in English and Filipino**, at **My Support Plan**. May bayad ang tatlong mas mahabang gabay; tingnan ang Plans page.",
+  "a_tl": "Four free kit pages: **Grounding and Breathing: A Pocket Card**, **The 7-Night Sleep Reset**, **30 Journaling Prompts, in English and Filipino**, at **My Support Plan**. Paid 'yung three longer guides; check mo ang Plans page."
+  },
+  "everyday-self-care": {
+  "chip_fil": "Araw-araw na self-care",
+  "chip_tl": "Everyday self-care",
+  "a_tl": "Five small moves na may evidence: same **wake-up time** araw-araw, **daylight** nang maaga, konting **movement** every day, **one real conversation** with someone na pinagkakatiwalaan mo, at **grounding** kapag nag-spike ang stress. Boring, free, at kaya kahit bad day."
+  },
+  "stress": {
+  "chip_fil": "Stressed ako",
+  "chip_tl": "Stressed ako",
+  "a_tl": "Try mo 'to ngayon: pansinin mo kung ano'ng iniisip mo, **mas mabagal ang exhale kaysa inhale**, mag-name ng five things na nakikita mo, tapos balik sa isang small task. Within the week, nakakatulong ang steady sleep, short walk, at one real conversation. Kung hindi nawawala 'yung stress, worth it na kausapin ang isang tao tungkol dito.",
+  "a_fil": "Subukan ngayon: pansinin ang iniisip mo, **huminga palabas nang mas mabagal kaysa paloob**, pangalanan ang limang bagay na nakikita mo, tapos bumalik sa isang maliit na gawain. Sa buong linggo, makakatulong ang maayos na tulog, maikling lakad, at isang totoong kwentuhan. Kung hindi nawawala ang stress, mabuting may makausap ka tungkol dito."
+  },
+  "worry": {
+  "chip_fil": "Lagi akong nag-aalala",
+  "chip_tl": "Sobra akong mag-worry",
+  "a_tl": "Mahilig mag-repeat ang worry. Try mong mag-set ng short **worry time** araw-araw: isulat mo 'yung worries mo, tapos isara ang notebook. Kapag nag-spike, i-slow down mo ang breathing at i-ground ang sarili mo. Kung ilang weeks na halos araw-araw humaharang ang worry sa school, work, o sleep, kausapin ang isang professional."
+  },
+  "cant-sleep": {
+  "chip_fil": "Hindi ako makatulog",
+  "chip_tl": "Hindi ako makatulog",
+  "a_tl": "Mas madaling ayusin ang sleep simula sa umaga: **same wake-up time daily**, tapos daylight agad. Sa gabi, no caffeine after lunch, itabi ang phone, at keep the room dark. Kung matagal ka nang gising sa kama, bumangon ka at gumawa ng something quiet, tapos try ulit."
+  },
+  "panic-now": {
+  "chip_fil": "Nagpa-panic ako ngayon",
+  "chip_tl": "Nagpa-panic ako right now",
+  "a_tl": "Right now: **1.** Exhale nang dahan-dahan, mas mahaba kaysa inhale. **2.** Paa flat sa sahig, name 5 things na nakikita mo at 4 na nahahawakan mo. **3.** Sabihin mo sa sarili mo: magpi-peak 'tong wave, tapos lilipas. Kung may chest pain, first time mo 'to, o hindi nawawala, tawag sa **911**."
+  },
+  "grounding": {
+  "chip_fil": "Paano kumalma",
+  "chip_tl": "Paano mag-calm down",
+  "a_tl": "Simple 'to, galing sa stress guide ng WHO: **notice** mo kung ano'ng iniisip at nararamdaman mo, **slow** down ang breathing mo, **name** five things na nakikita mo, tapos **come back** sa ginagawa mo. Skill siya, kaya gumagaan with practice."
+  },
+  "breathing": {
+  "chip_fil": "Ehersisyo sa paghinga",
+  "chip_tl": "Breathing exercise",
+  "a_tl": "Inhale through your nose nang mga 4 counts, tapos exhale nang dahan-dahan nang mga 6. 'Pag mas mahaba ang out-breath, sinasabihan nito ang body mo na mag-slow down. Gawin mo for one or two minutes. May paced version sa kit page na puwede mong sundan."
+  },
+  "overthinking": {
+  "chip_fil": "Hindi ako makatigil mag-isip",
+  "chip_tl": "Di ko ma-stop mag-overthink",
+  "a_tl": "Ilabas mo sa head mo at isulat sa paper. Write mo 'yung thought, tapos one line: **\"What can I do about this today?\"** Kung wala, i-park mo muna for tomorrow's worry time. Nakakatulong din mag-move ng body for ten minutes para ma-break 'yung loop."
+  },
+  "loneliness": {
+  "chip_fil": "Pakiramdam ko nag-iisa ako",
+  "chip_tl": "Lonely ako",
+  "a_tl": "Common ang loneliness, at mas madali siyang ayusin in small steps kaysa sa malalaking hakbang. Mag-message ka sa isang tao today, kahit walang particular na topic. Try mo 'yung group na built around sa bagay na enjoy mo na, kung saan hindi pag-uusap ang main point. Kung kailangan mo ng kausap tonight, sumasagot ang hotlines 24/7."
+  },
+  "burnout": {
+  "chip_fil": "Ubos na ako",
+  "chip_tl": "Burned out na ako",
+  "a_tl": "Nabubuo ang burnout sa matagal na stress na walang sapat na recovery. Protect mo muna 'yung basics: tulog, pagkain, at real break araw-araw. Isulat mo kung ano ang pinaka-nakaka-drain sa'yo at isang bagay na puwede mong i-drop o ipa-help. Kung weeks na, makakatulong ang professional, at baka covered ito ng HR o HMO mo."
+  },
+  "exam-stress": {
+  "chip_fil": "Stress sa exam",
+  "chip_tl": "Exam stress",
+  "a_tl": "Hatiin mo sa small blocks: 25 to 45 minutes ng study, tapos short break palayo sa screen. Huwag isakripisyo ang tulog; mas malaki ang kapalit ng all-nighter kaysa sa nakukuha mo. Before ng exam, nakakatulong ang slow breathing sa kaba. Kung constant ang pressure sa school, free ang guidance office mo."
+  },
+  "grief": {
+  "chip_fil": "Namatayan ako",
+  "chip_tl": "May nawala sa'kin",
+  "a_tl": "I'm sorry. Walang tamang schedule ang grief, at dumarating siya in waves. Ituloy mo 'yung basics (tulog, pagkain, ilang tao), at hayaan mong pag-usapan mo siya. Makakatulong mag-write ng letter para sa kanya. Kung months na at hirap ka pa ring mag-function, puwede kang samahan ng psychologist para harapin ito."
+  },
+  "breakup": {
+  "chip_fil": "Kaka-break lang namin",
+  "chip_tl": "Dumadaan ako sa breakup",
+  "a_tl": "Masakit talaga ang breakups. For now: sumandal ka sa friend, keep mo 'yung routine mo, at mag-break ka muna sa pag-check ng profile niya (okay lang mag-mute). Isulat mo 'yung nararamdaman mo instead na i-send. Kung after a few weeks hindi pa rin gumagaan 'yung lungkot, makakatulong ang makipag-usap sa someone."
+  },
+  "family-conflict": {
+  "chip_fil": "Problema sa bahay",
+  "chip_tl": "Problems sa bahay",
+  "a_tl": "Nakakapagod ang family conflict kapag hindi ka makaalis. Pumili ka ng calm moments para mag-usap, gumamit ng \"I\" sentences, at okay lang mag-step away sa away. Makakatulong ang support plan para alam mo kung sino ang lalapitan. Kung may nananakit sa'yo, hindi 'yan family matter na kailangan mong tiisin mag-isa: tumawag sa **911** o 1553."
+  },
+  "social-media": {
+  "chip_fil": "Sobra na sa social media",
+  "chip_tl": "Too much social media",
+  "a_tl": "Ginawa ang feeds para hindi ka tumigil sa pag-scroll. Try mo ang small limits: walang phone sa first at last 30 minutes ng araw, i-mute 'yung accounts na nagpapa-worse ng feeling mo, at palitan ang isang scroll session ng walk o call. Pansinin mo kung ano'ng feel mo after, hindi habang nag-i-scroll."
+  },
+  "unmotivated": {
+  "chip_fil": "Wala akong gana",
+  "chip_tl": "Walang motivation",
+  "a_tl": "Kadalasan, dumarating ang motivation after mong mag-start, hindi before. Pumili ka ng task na sobrang liit na parang silly (two minutes, isang lababo ng hugasin). Magpa-araw ka at gumalaw nang konti. Kung two weeks or more na na halos wala ka nang interest sa lahat, worth it na ipa-check sa professional."
+  },
+  "sad": {
+  "chip_fil": "Malungkot ako",
+  "chip_tl": "Down ako ngayon",
+  "a_tl": "Thanks at sinabi mo. Normal ang low days, at nakakatulong ang small things: daylight, short walk, isang message sa taong trusted mo. Kung two weeks or more na, most days, at off ang tulog mo o wala kang interest sa mga bagay, kumausap ng professional. Kung naiisip mong ayaw mo nang mabuhay, tumawag sa 1553 now."
+  },
+  "anger": {
+  "chip_fil": "Mabilis akong magalit",
+  "chip_tl": "Ang bilis kong magalit",
+  "a_tl": "Signal ang anger, hindi flaw. Kapag umaakyat na, mag-step away ka, huminga palabas nang slowly, at maghintay bago ka mag-reply o mag-send ng kahit ano. Later, isulat mo kung ano ang nag-trigger. Kung natatakot kang may masaktan ka o masaktan mo ang sarili mo, tumawag sa 911 o 1553 now."
+  },
+  "homesick": {
+  "chip_fil": "Nami-miss ko ang bahay",
+  "chip_tl": "Homesick ako",
+  "a_tl": "Normal ang ma-miss ang bahay, lalo na sa simula. Mag-set ng regular call time with family, bumuo ng isang small routine sa bagong lugar, at humanap ng isang group na pupuntahan mo. Usually gumagaan ito habang nagiging familiar sa'yo ang bagong lugar."
+  },
+  "ofw-family": {
+  "chip_fil": "OFW at layo sa pamilya",
+  "chip_tl": "OFW at family distance",
+  "a_tl": "Mahirap ang distance sa both sides. Mas okay ang regular at short calls kaysa rare pero mahahaba, mag-share ng small daily things, hindi lang big news, at sumandal sa mga taong malapit sa'yo. Philippines-based ang lists ng Kadua; kung nasa abroad ka, maghanap ng support kung saan ka nakatira."
+  },
+  "holiday-stress": {
+  "chip_fil": "Stress sa holidays",
+  "chip_tl": "Holiday stress",
+  "a_tl": "May dalang pressure ang holidays: pera, mga tanong ng family, mag-isa ka habang nagpo-post ang lahat. Mag-prepare ng short exit line para sa mahirap na usapan, mag-set ng budget, at mag-keep ng isang quiet hour para sa sarili mo. Open ang NCMH Crisis Hotline 24 hours, kasama ang holidays."
+  },
+  "money-stress": {
+  "chip_fil": "Stress sa pera",
+  "chip_tl": "Money stress",
+  "a_tl": "Real stress ang money stress. Isulat mo lahat sa iisang lugar, pumili ng isang next step, at kumausap ng isang taong trusted mo. Puwede kang ituro ng social worker sa LGU mo sa public assistance. Kung kailangan mo ng care pero wala kang pambayad, may free consults."
+  },
+  "journaling": {
+  "chip_fil": "Mga tanong pang-journal",
+  "chip_tl": "Journaling prompts",
+  "a_tl": "Best ang journaling kapag short at regular. Try mo: ano'ng nangyari today, ano'ng naramdaman mo, at isang bagay na nakatulong kahit konti. Marami pa sa free prompts page, at puwede ang kahit anong notebook o notes app mo."
+  },
+  "support-plan": {
+  "chip_fil": "Gumawa ng support plan",
+  "chip_tl": "Make a support plan",
+  "a_tl": "Ang support plan ay short list na fini-fill in mo sa good day para sa bad day: signs na nadudulas ka na, ano'ng nakakatulong, mga taong puwede mong i-message, at ang hotlines. Gagabayan ka ng free kit page."
+  },
+  "when-to-get-help": {
+  "chip_fil": "Kailan dapat magpatulong",
+  "chip_tl": "Kailan dapat humingi ng help",
+  "a_tl": "Magandang line: **two weeks or more**, most days, na sobrang off ang tulog mo, wala ka nang interest sa mga dati mong gusto, nahihirapan ka sa school o work, o lumalayo ka sa lahat. 'Yan na ang point para tumigil sa pag-manage mag-isa. May thoughts ka ba na ayaw mo nang mabuhay? Pumunta sa Immediate Help now."
+  },
+  "anxiety-14-days": {
+  "chip_fil": "Gabay sa kaba sa 14 araw",
+  "chip_tl": "Anxiety in 14 days guide",
+  "a_fil": "Ang **Kapag Kinakabahan: 14 Days of Practice for Everyday Worry** ay bayad na guide: isang maliit na gawain araw-araw sa loob ng dalawang linggo, batay sa CBT self-help. Hindi nito pinapalitan ang therapy. Tingnan ang Plans page para sa presyo; demo pa lang ang checkout sa ngayon.",
+  "a_tl": "Ang **Kapag Kinakabahan: 14 Days of Practice for Everyday Worry** ay paid guide: isang small task a day for two weeks, built on CBT self-help. Hindi nito rine-replace ang therapy. Check mo ang Plans page para sa price; demo pa lang ang checkout for now."
+  },
+  "explain-anxiety-family": {
+  "chip_fil": "Paano ipaliwanag sa pamilya",
+  "chip_tl": "Pag-explain sa family",
+  "a_fil": "Pumili ng kalmadong oras, ikuwento ang nangyayari araw-araw (tulog, focus, gaano kadalas), at sabihin kung ano ang kailangan mo sa kanila. May scripts sa English at Taglish ang bayad na guide na **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety**, kasama ang para sa \"arte lang yan.\"",
+  "a_tl": "Pumili ka ng calm moment, i-share mo 'yung nangyayari day to day (tulog, focus, gaano kadalas), at sabihin mo kung ano'ng kailangan mo sa kanila. May scripts in English at Taglish ang paid guide na **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety**, kasama 'yung para sa \"arte lang yan.\""
+  },
+  "student-workbook": {
+  "chip_fil": "Workbook para sa estudyante",
+  "chip_tl": "Student stress workbook",
+  "a_fil": "Ang **Kasama sa Pag-aaral: A Stress Workbook for Students** ay bayad na workbook para sa senior high at college: workload, mga problema, exams, tulog, at libreng suporta. Tingnan ang Plans page para sa presyo. Magandang simula rin ang guidance office mo at ang libreng grounding card.",
+  "a_tl": "Ang **Kasama sa Pag-aaral: A Stress Workbook for Students** ay paid workbook para sa senior high at college: workload, problems, exams, sleep, at free support. Check mo ang Plans page para sa price. Good start din ang guidance office mo at 'yung free grounding card."
+  },
+  "myth-crazy": {
+  "chip_fil": "Pang-baliw lang ba therapy?",
+  "chip_tl": "Is therapy pang-baliw lang?",
+  "a_fil": "Hindi. Nagpapatingin ang mga tao sa propesyonal dahil sa stress, pagluluksa, breakup, school, trabaho, o pamilya, gaya ng pagpapatingin sa doktor para sa ubo bago pa lumala. Praktikal na hakbang ang humingi ng tulong nang maaga.",
+  "a_tl": "Hindi. Nagpapa-consult ang mga tao sa professionals for stress, grief, breakups, school, work, o family, same lang sa pagpunta sa doctor para sa ubo bago lumala. Practical move ang humingi ng help early."
+  },
+  "myth-arte": {
+  "chip_fil": "Sabi nila arte lang ito",
+  "chip_tl": "Sabi nila arte lang daw",
+  "a_tl": "Real ang nararamdaman mo, kahit tawagin pa itong **arte** ng mga tao sa paligid mo. Apektado ng mental health ang tulog, focus, at body din. Hindi mo kailangan ng permission ng kahit sino para maghanap ng support, at nandiyan ang free options para sa'yo."
+  },
+  "faith-pray": {
+  "chip_fil": "Pananampalataya at tulong",
+  "chip_tl": "Faith at pagpapatulong",
+  "a_tl": "Puwedeng maging real source of strength ang faith, at maraming kumakapit dito. Hindi kailangang i-replace ito ng professional help; maraming tao ang ginagawa ang pareho. Puwede mo ring itanong sa professional kung comfortable siyang isama ang faith mo sa sessions ninyo."
+  },
+  "myth-weak": {
+  "chip_fil": "Kahinaan ba ang magpatulong?",
+  "chip_tl": "Weak ba humingi ng help?",
+  "a_tl": "Ang pag-handle nito mag-isa nang matagal ang hard way, hindi ang strong way. Skill ang pag-reach out. Kahit sino, anumang gender o age, puwedeng maubos, at usually, kapag maaga kang nagpatulong, mas kaunti ang damage later."
+  },
+  "hiya": {
+  "chip_fil": "Nahihiya akong magtanong",
+  "chip_tl": "Nahihiya akong mag-ask",
+  "a_tl": "Common ang hiya, at maraming tao ang napipigilan nitong humingi ng help. Confidential ang sessions, at ikaw ang magde-decide kung sino ang makakaalam. Option ang online consults kung worried kang may makakita sa'yo sa clinic."
+  },
+  "meds-myths": {
+  "chip_fil": "Mga tanong tungkol sa gamot",
+  "chip_tl": "Questions about meds",
+  "a_fil": "Makatwiran ang mga tanong na 'yan, at para ito sa **psychiatrist o doktor**. Hindi ako puwedeng magbigay ng medical advice. Isulat ang mga alalahanin mo at dalhin sa konsulta; ipapaliwanag ng mabuting doktor kung paano gumagana ang gamot, ang side effects, at gaano katagal mo itong iinumin.",
+  "a_tl": "Fair questions 'yan, at para 'yan sa **psychiatrist o doctor**. Hindi ako puwedeng magbigay ng medical advice. Isulat mo 'yung worries mo at dalhin sa consult; ie-explain ng good doctor kung paano gumagana ang gamot, ang side effects, at gaano katagal mo ito iinumin."
+  },
+  "diagnose": {
+  "chip_fil": "May kondisyon ba ako?",
+  "chip_tl": "May condition ba ako?",
+  "a_tl": "Hindi ako puwedeng mag-diagnose, at walang chatbot o online quiz na dapat gumawa nito. Qualified professional lang ang puwede, after ka niyang makausap nang maayos. Puwedeng mag-assess at mag-diagnose ang **psychiatrist**; puwede ring mag-assess ang **psychologist**. Nasa list ang free consults.",
+  "a_fil": "Hindi ako puwedeng mag-diagnose, at walang chatbot o online quiz na dapat gumawa nito. Propesyonal lang ang makakagawa niyan, pagkatapos kang makausap nang maayos. Puwedeng mag-assess at mag-diagnose ang **psychiatrist**. Puwede ring mag-assess ang **psychologist**. Nasa listahan ang libreng konsulta."
+  },
+  "self-test": {
+  "chip_fil": "May test ba?",
+  "chip_tl": "May test ba?",
+  "a_fil": "Walang test o quiz ang Kadua. Sa propesyonal ginagawa ang tamang screening, at may ilang libreng clinic sa listahan na gumagawa nito nang walang bayad (halimbawa, ang Quezon City health centers at Caloocan Calm Space).",
+  "a_tl": "Hindi nagra-run ng tests o quizzes ang Kadua. Sa professional nangyayari ang proper screening, at may ilang free clinics sa list na ginagawa ito nang libre (Quezon City health centers at Caloocan Calm Space, for example)."
+  },
+  "medication": {
+  "chip_fil": "Tanong sa gamot",
+  "chip_tl": "Medicine questions",
+  "a_fil": "Hindi ako puwedeng magpayo tungkol sa gamot, dosis, o pagtigil. Pakitanong sa **psychiatrist, doktor, o pharmacist**. Huwag ihinto nang mag-isa ang gamot na nireseta sa'yo nang hindi kinakausap ang doktor mo. Kung sobra ang nainom mo ng kahit ano, tumawag sa **911** ngayon.",
+  "a_tl": "Hindi ako puwedeng mag-advise about medicines, doses, o pagtigil. Please ask a **psychiatrist, doctor, o pharmacist**. Huwag mong i-stop ang prescribed na gamot on your own nang hindi kinakausap ang doctor mo. Kung sobra ang nainom mo ng kahit ano, tumawag sa **911** now."
+  },
+  "physical-symptoms": {
+  "chip_fil": "Sintomas sa katawan",
+  "chip_tl": "Body symptoms",
+  "a_tl": "Kailangang ipa-check sa doctor ang body symptoms, kaya hindi ko masasabi kung ano'ng cause. Kung may chest pain, hirap huminga, o nahimatay, tumawag sa **911** o pumunta sa ER. Kung hindi, magpa-check sa doctor o sa health center mo."
+  },
+  "off-topic": {
+  "chip_fil": "Iba pa",
+  "chip_tl": "Iba pa",
+  "a_fil": "Labas na 'yan sa kaya ko. Ang alam ko lang ay tungkol sa Kadua at paghahanap ng suporta para sa mental wellness. Gusto mo ba ng tulong sa isa sa mga ito?",
+  "a_tl": "Outside na 'yan sa kaya kong gawin. Ang alam ko lang ay about Kadua at paghahanap ng mental wellness support. Gusto mo ng help sa isa sa mga ito?"
+  }
+  };
+  var ADD_Q = {"greeting": ["test", "testing", "test lang", "hi po", "gud morning", "gm", "good am", "magandang hapon", "hello hello", "oi", "oy", "pst", "hoy", "oyy", "yo", "sup"], "off-topic": ["sino ang presidente", "anong panahon bukas", "pa help sa assignment", "gawan mo ko ng essay", "solve this math problem", "recipe ng adobo", "sino mananalo sa nba", "code this in python", "translate this to english", "who is the president", "pasagot ng quiz ko", "anong oras na", "kantahan mo ko", "tell me a story", "who will win the election", "pa explain ng photosynthesis", "pautang", "pautang 500", "something else", "may jowa na ba yung artista", "teleserye", "basketball score"], "bullied": ["officemates bullying me", "binubully ako ng officemates", "may nambubully sakin", "binubully ako sa school", "inaapi ako sa trabaho", "classmates ko inaasar ako"], "self-worth": ["wala akong kwenta", "parang wala akong kwenta", "useless ako", "im useless at everything", "feeling ko walang silbi ako", "i failed again and i feel worthless"], "want-to-talk": ["i just need someone to talk to", "i need someone to talk to", "kailangan ko ng makakausap", "gusto ko lang may makausap", "need ko ng kausap", "someone to talk to pls"], "are-you-there": ["andyan ka ba", "anjan ka pa ba", "nandiyan ka pa ba", "andyan ka pa", "gising ka ba bot"], "help-me": ["help me please", "tulungan mo ako", "pa help naman", "help po", "help me pls"], "no-thanks": ["no na po ok na ako", "wala na ok na ako", "ok na ko salamat", "no thanks im good", "ayos na ako"], "how-are-you": ["kumusta ka bot", "kamusta ka na", "how are you bot", "musta ka", "okay ka lang ba bot", "wassup", "whats up"], "thanks": ["salamat talaga laking tulong", "laking tulong salamat", "thank you so much", "salamuch", "thanks bot", "maraming salamat po", "ty po"], "who-made-this": ["sino gumawa nito", "sino ang team behind this", "who made this", "sinong team sa likod nito", "who built kadua", "gawa ba to ng students"], "what-can-you-do": ["what can you help me with", "what can you do", "ano kaya mong gawin", "ano pwede mo itulong", "what do you do"], "bot-privacy": ["may nakakabasa ba ng tinatype ko", "does anyone read these messages", "is this chat saved", "nasesave ba tong chat", "may nagbabasa ba ng chat", "private ba tong usapan natin", "nakikita nyo ba sinasabi ko"], "what-kadua-isnt": ["therapy ba to", "is this therapy", "clinic ba kayo", "doktor ba kayo", "pwede ba kayo mag diagnose"], "how-it-works": ["ano process dito", "paano gumagana to", "pano gumagana ang kadua", "how does kadua work", "ano mangyayari pag nag search ako"], "delete-my-data": ["paano ipabura info ko", "delete my info", "burahin nyo data ko", "pano tanggalin details ko", "remove my data"], "analytics-cookies": ["may tracking ba kayo", "tinatrack nyo ba ako", "do you track me", "gumagamit ba kayo ng cookies", "may analytics ba", "binabantayan nyo ba ginagawa ko sa site"], "outside-metro-manila": ["nasa probinsya ako", "malayo ako sa manila", "taga probinsya ako may para samin ba", "naa ba mo sa bisaya", "outside metro manila ako", "im not from manila can you help"], "languages": ["marunong ka ba mag filipino", "pwede ba tagalog", "can i type in tagalog", "pwede ba bisaya", "marunong ka ba ng bisaya", "english lang ba"], "app-apk": ["san yung apk", "apk download", "may apk ba pang android", "android phone ko pwede ba i install", "pano i install sa android", "may app ba para sa android"], "app-iphone": ["pano i install sa iphone", "iphone user ako pano ilagay sa home screen", "install on iphone", "may app ba sa ios"], "app-offline": ["no wifi ok lang ba", "gagana ba kahit walang internet", "walang signal mabubuksan pa ba", "works offline ba", "pag walang data gumagana pa ba"], "plans": ["ano mga plan nyo", "ano yung may bayad na options", "plans and pricing", "ano mga paid options", "magkano ang plans"], "kadua-plus": ["kadua plus", "kadua plus magkano", "magkano kadua plus", "ano ang kadua plus", "ano kasama sa plus"], "paid-guides": ["ano mga guide na binebenta nyo", "paid guides", "anong guides ang may bayad", "may binebenta ba kayong guide"], "gcash-demo": ["hinihingi ba ng site ang mpin ko", "humihingi ba kayo ng mpin", "safe ba mag gcash dito", "gcash otp"], "is-payment-real": ["nabawasan ba pera ko", "nag checkout ako nasingil ba ako", "totoo ba yung bayad o demo lang", "may nabawas sa gcash ko", "was i charged", "na charge ba ako", "pano mag refund"], "guided-journal": ["magkano yung journal nyo", "guided journal", "may journal ba kayo", "pwede bumili ng journal"], "for-professionals": ["psychologist ako pano mapasama sa listahan", "magkano mag list as a professional", "therapist ako gusto ko ma list", "how do i get listed", "pano maging part ng directory"], "listing-verification": ["pano nyo vineverify ang mga doktor", "how do you check the professionals", "chinecheck nyo ba license nila", "paano nyo sinisigurado na legit"], "are-listings-real": ["legit ba mga nakalista dito", "totoo ba yung mga nasa directory", "bakit sample lang yung nasa list", "are these real therapists"], "partner": ["gusto namin makipag partner", "org kami pwede ba collab", "partnership", "can we partner with kadua", "makipag collab"], "report": ["may sira yung page", "di ma open yung page", "may mali sa site nyo", "broken link", "may bug", "report a problem", "di gumagana ang number", "wrong number yung hotline", "mali yung number sa site"], "contact": ["pano kayo makontak", "may email o number ba kayo", "contact kadua", "how do i reach you", "san pwede mag message sa inyo"], "community-groups": ["may mga grupo ba na pwede salihan", "groups to join", "may hobby groups ba", "community groups na hobby based", "pwede ba sumali sa grupo"], "run-a-group": ["may grupo ako pwede ilista dito", "i run a group", "pwede ba ilista yung org namin", "may club kami pwede ba isama"], "hotlines-checked": ["gumagana ba talaga mga hotline nyo", "updated ba yung mga numbers", "are the hotlines working", "checked ba yung mga number", "sure ba kayo na tama yung number"], "talk-now": ["anong number ng ncmh", "ncmh hotline number", "may hotline ba na pwede tawagan ngayon", "1553", "crisis hotline"], "hotline-what-to-say": ["what do i say when i call the hotline", "ano sasabihin ko pag tumawag ako", "kinakabahan ako tumawag", "di ko alam sasabihin sa hotline", "nervous to call the hotline"], "hotline-busy": ["cant get through 1553", "busy ang hotline", "walang sumasagot sa 1553", "di ako maka connect sa hotline", "hotline not answering"], "emergency-other": ["someone is hurt right now", "may nasaktan dito ngayon", "may aksidente", "may sugatan dito", "emergency po may nasaktan"], "find-professional": ["pano mag book ng session", "book a session", "gusto ko magpa therapy", "san makakahanap ng psychologist", "find a therapist", "mag book ng therapist"], "free-consult-online": ["may libre bang online na konsulta", "free online consult", "libreng online therapy", "online consult na libre"], "consult-tips": ["kailangan ba ng id pag magpapaconsult", "ano dadalhin sa konsulta", "what to bring to a consult", "kailangan ba ng appointment"], "long-wait": ["2 months pa sched ko ano gagawin ko habang naghihintay", "matagal pa appointment ko", "ang tagal ng waiting list", "long wait for appointment"], "psychologist-vs-psychiatrist": ["whats the difference between psychologist and psychiatrist", "psychologist vs psychiatrist", "ano pinagkaiba ng psychologist sa psychiatrist", "sino dapat kong lapitan psychologist o psychiatrist", "sino dapat kong lapitan"], "social-worker": ["ano maitutulong ng social worker", "what does a social worker do", "social worker"], "check-license": ["paano malaman kung lisensyado siya", "legit ba therapist ko pano icheck", "prc license pano i check", "check license", "lisensyado ba"], "therapy-cost": ["presyo", "magkano ang therapy", "magkano usually per session", "how much is therapy", "magkano bayad sa psychologist"], "confidentiality": ["sasabihin ba ng therapist sa magulang ko", "secret lang ba lahat ng sasabihin ko sa therapist", "confidential ba", "will my therapist tell anyone"], "therapy-fit": ["di ako komportable sa therapist ko", "di kami click ng psychologist ko", "ayoko sa therapist ko", "pwede ba lumipat ng ibang therapist", "not clicking with my therapist"], "minors": ["16 pa lang ako kailangan ba ng parents", "minor ako pwede ba magpa therapy", "under 18 need ba ng consent ng magulang", "17 years old ako"], "help-friend": ["how can i help my friend", "pano tulungan kaibigan ko", "my friend is going through a lot", "may kaibigan akong malungkot"], "help-family": ["paano tutulungan si papa parang depressed siya", "parang depressed si mama", "pano tulungan kapatid ko", "my dad seems depressed"], "caregiver-limits": ["ako lagi sumasalo sa problema nila drained na ako", "pagod na ako mag alaga", "caregiver burnout", "ako lagi nag aalaga sa kanila"], "self-care-guides": ["may mga gabay ba kayo", "self care guides", "may guides ba kayo", "gabay sa self care"], "kit-overview": ["free self care kit san makikita", "libreng kit", "ano laman ng libreng kit", "self care kit"], "everyday-self-care": ["simple self care tips", "paano alagaan sarili araw araw", "self care na libre lang", "daily self care", "tips para alagaan sarili"], "stress": ["ang bigat ng isip ko", "sobrang stressed", "stress na stress ako"], "grounding": ["pakalmahin mo ako", "pano kumalma", "help me calm down", "kalma lang pano"], "overthinking": ["di mapatay utak ko kakaisip", "di ako tumitigil mag isip", "cant stop thinking", "overthink na naman ako"], "exam-stress": ["exams next week im panicking", "finals week sobrang stress", "kinakabahan ako sa exam", "board exam stress", "exam bukas"], "grief": ["i lost my dog", "namatay aso ko", "my pet died", "namatayan ako"], "breakup": ["my gf broke up with me", "broke up with my bf", "brokeup", "nakipag break jowa ko", "hiniwalayan ako", "my boyfriend broke up with me", "pinagpalit ako", "niloko ako ng jowa ko"], "social-media": ["i spend too much time on tiktok", "adik ako sa cellphone", "puro scroll ako", "addicted to social media", "di ko mabitawan phone ko"], "ofw-family": ["nasa abroad si mama miss ko na siya", "ofw si papa", "nasa ibang bansa magulang ko", "miss ko na pamilya ko sa abroad"], "holiday-stress": ["ayoko ng pasko puro tanong ng mga tita", "holidays ang daming gastos at drama", "stressed sa pasko", "reunion stress"], "money-stress": ["i have so much debt", "baon sa utang", "ang dami kong utang", "walang wala na ako pera"], "anxiety-14-days": ["14 day anxiety guide", "yung guide para sa kinakabahan", "anxiety guide", "14 days na guide"], "explain-anxiety-family": ["how do i tell my parents i have anxiety", "di ko alam pano i explain sa family ko", "paano sabihin sa magulang na may anxiety ako", "explain anxiety to family"], "myth-crazy": ["pang may sira lang daw ang psychiatrist", "baliw lang ba nagpapa psychiatrist", "sabi nila pang baliw lang ang therapy"], "myth-arte": ["my family says im just being dramatic", "arte lang daw ako", "sabi nila nag iinarte lang ako"], "meds-myths": ["nakakaadik ba ang gamot sa depression", "nakakabaliw ba antidepressants", "are meds addictive"], "diagnose": ["may anxiety ba ako", "do i have depression", "depressed ba ako"], "self-test": ["is there a mental health test here", "may quiz ba para malaman kung depressed ako", "online test for depression", "may test ba kayo"], "are-you-human": ["sino ka", "sino ka ba", "who are you", "who r u", "tao ka ba", "bot ka ba", "hoy bot"], "cant-sleep": ["cant sleep", "di makatulog", "insomnia na naman"], "need-advice": ["need ko ng advice", "advice please", "pahingi ng payo"], "bye": ["tulog na ako bye", "bye na", "sige bye", "ingat bye bye", "alis na ko"], "cant-afford": ["dont have money for therapy", "walang pera pang therapy", "di ko afford ang therapy", "no money for a psychologist"]};
+  var NEW = [
+  {
+  "id": "laugh",
+  "chip": "Just laughing",
+  "chip_fil": "Natawa lang",
+  "chip_tl": "Natawa lang",
+  "q": [
+  "haha",
+  "hahaha",
+  "lol",
+  "lmao",
+  "hehe",
+  "xd",
+  "haha lol",
+  "haha nice",
+  "charot",
+  "char",
+  "joke lang",
+  "jk"
+  ],
+  "keywords": [],
+  "a": "Haha, glad something made you smile. I'm only an automated helper, but if there's something you wanted to ask, go ahead.",
+  "a_fil": "Haha, buti may nagpangiti sa 'yo. Automated helper lang ako, pero kung may gusto kang itanong, sige lang.",
+  "a_tl": "Haha, buti naman may nagpa-smile sa 'yo. Automated helper lang ako, pero if may gusto kang itanong, go lang.",
+  "next": [
+  "what-can-you-do",
+  "self-care-guides",
+  "community-groups"
+  ]
+  },
+  {
+  "id": "rude",
+  "chip": "This isn't helping",
+  "chip_fil": "Hindi ito nakakatulong",
+  "chip_tl": "Hindi ito nakakatulong",
+  "call": true,
+  "q": [
+  "bobo mo",
+  "tanga mo",
+  "gago",
+  "putangina mo",
+  "tangina mo bot",
+  "walang kwenta",
+  "walang kwentang bot",
+  "useless bot",
+  "stupid bot",
+  "you are useless",
+  "fuck you",
+  "bwisit ka",
+  "ang bobo ng bot na to",
+  "shut up",
+  "ulol",
+  "inutil",
+  "you suck",
+  "pakyu",
+  "this bot sucks",
+  "nakakainis ka",
+  "bobo mo naman",
+  "tanga ka ba bot",
+  "this bot is trash",
+  "putang ina mo",
+  "stfu",
+  "ang bobo ng sagot mo",
+  "so annoying",
+  "walang kwenta sagot mo",
+  "di ka nakakatulong"
+  ],
+  "keywords": [
+  "bobo",
+  "tanga",
+  "gago",
+  "useless",
+  "stupid",
+  "ulol",
+  "inutil",
+  "pakyu",
+  "walang kwenta"
+  ],
+  "a": "Sorry this isn't helping. I'm an automated helper, so I get things wrong. If something is making you angry or it's been a hard day, tell me a bit more, or pick one below. If you need a real person, call 1553, any time.",
+  "a_fil": "Pasensya na kung hindi ako nakakatulong. Automated helper lang ako, kaya nagkakamali ako. Kung may ikinagagalit ka o mabigat ang araw mo, magkuwento ka pa nang kaunti, o pumili sa ibaba. Kung kailangan mo ng totoong tao, tumawag sa 1553, kahit anong oras.",
+  "a_tl": "Sorry kung hindi ako nakakatulong. Automated helper lang ako, kaya minsan mali ako. Kung may kinaiinisan ka or mabigat 'yung araw mo, kwento ka pa nang konti, or pumili ka sa baba. Kung kailangan mo ng real person, call 1553, anytime.",
+  "next": [
+  "anger",
+  "talk-now",
+  "what-can-you-do"
+  ]
+  },
+  {
+  "id": "flirt",
+  "chip": "Are you single?",
+  "chip_fil": "May jowa ka ba?",
+  "chip_tl": "Single ka ba?",
+  "q": [
+  "crush kita",
+  "i love you",
+  "mahal kita",
+  "will you be my girlfriend",
+  "be my boyfriend",
+  "are you single",
+  "date tayo",
+  "pwede ba kita ligawan",
+  "ang cute mo",
+  "ganda mo",
+  "pogi mo",
+  "can we date",
+  "jowa mo ko",
+  "marry me",
+  "kiss mo ko",
+  "single ka ba",
+  "may jowa ka ba",
+  "pakasal tayo",
+  "i like you",
+  "i love u bot",
+  "kinikilig ako sayo",
+  "crush kita bot",
+  "love you bot"
+  ],
+  "keywords": [
+  "crush kita",
+  "mahal kita",
+  "ligawan",
+  "jowa",
+  "girlfriend",
+  "boyfriend",
+  "single"
+  ],
+  "a": "That's kind, but I'm an automated helper, not a person, so there's no one here to date. If you're feeling lonely, that's real and worth talking about. The community page lists groups where you can meet people.",
+  "a_fil": "Salamat, pero automated helper lang ako, hindi tao, kaya walang puwedeng ma-date dito. Kung nalulungkot ka o pakiramdam mo nag-iisa ka, totoo iyan at puwedeng pag-usapan. Nasa community page ang mga grupong puwede mong salihan para makakilala ng tao.",
+  "a_tl": "Thank you, pero automated helper lang ako, hindi tao, so walang pwedeng i-date dito. Kung lonely ka, valid 'yan at pwede nating pag-usapan. Nasa community page 'yung groups kung saan pwede kang makakilala ng bagong tao.",
+  "next": [
+  "loneliness",
+  "community-groups",
+  "are-you-human"
+  ]
+  },
+  {
+  "id": "confused",
+  "chip": "What can I ask?",
+  "chip_fil": "Ano'ng puwedeng itanong?",
+  "chip_tl": "Ano pwede kong itanong?",
+  "q": [
+  "huh",
+  "ha",
+  "ano daw",
+  "what",
+  "ano",
+  "ano yun",
+  "di ko gets",
+  "i dont understand",
+  "hindi ko maintindihan",
+  "ano sinasabi mo",
+  "what do you mean",
+  "ano ibig mong sabihin",
+  "ha ano",
+  "wdym",
+  "di ko gets ano gagawin ko dito",
+  "ano to",
+  "what is this",
+  "paano gamitin to",
+  "how does this work",
+  "ano gagawin ko",
+  "hm",
+  "hmm",
+  "eh",
+  "uhm",
+  "umm"
+  ],
+  "keywords": [],
+  "a": "No problem. I'm Kadua's automated helper. You can ask me about free consults, finding a professional, self-care guides, or hotlines, in English, Filipino or Taglish. Or tap one below.",
+  "a_fil": "Walang problema. Automated helper ako ng Kadua. Puwede mo akong tanungin tungkol sa libreng konsulta, paghahanap ng propesyonal, self-care guides, o hotlines, sa English, Filipino o Taglish. O pumili sa ibaba.",
+  "a_tl": "No problem. Automated helper ako ng Kadua. Pwede mo akong tanungin about free consults, paghanap ng professional, self-care guides, or hotlines, in English, Filipino or Taglish. Or tap ka lang sa baba.",
+  "next": [
+  "what-can-you-do",
+  "free-consult",
+  "talk-now"
+  ]
+  },
+  {
+  "id": "gibberish",
+  "chip": "Show me the choices",
+  "chip_fil": "Ipakita ang pagpipilian",
+  "chip_tl": "Show me the choices",
+  "call": true,
+  "q": [],
+  "keywords": [],
+  "a": "Looks like that might have been a slip of the keyboard. No worries. If it's hard to type right now, just tap one of the choices below. If you need a person, 1553 answers 24/7.",
+  "a_fil": "Mukhang napindot lang 'yan. Ayos lang. Kung mahirap mag-type ngayon, pumili ka na lang sa ibaba. Kung kailangan mo ng kausap, sumasagot ang 1553 24/7.",
+  "a_tl": "Mukhang napindot lang 'yan. Okay lang. Kung hirap kang mag-type ngayon, tap ka na lang sa choices sa baba. Kung kailangan mo ng kausap, 1553 answers 24/7.",
+  "next": [
+  "need-advice",
+  "talk-now",
+  "free-consult",
+  "what-can-you-do"
+  ]
+  }
+  ];
+  var TOP = {
+  "feelings": {
+  "a_tl": "Thank you sa pag-share kung ano'ng nararamdaman mo. Automated helper lang ako, so hindi ako makakinig like a real person, pero kaya kitang ituro sa mga makakatulong. Pumili ka sa baba, or kwento ka pa nang konti: sad, stressed, anxious, pagod, lonely? Kung mabigat na right now, 24/7 sumasagot ang hotlines."
+  },
+  "fallback": {
+  "a_tl": "Wala pa akong sagot diyan. Try mo sa ibang words, or pumili ka sa baba. Kung kailangan mo ng taong makakausap, open ang hotlines 24/7."
+  },
+  "concernReply": {
+  "a_tl": "Ang bigat niyan. Thank you for saying it. Automated helper lang ako, kaya diretsahan kitang tatanungin, gaya ng gagawin ng counselor: naiisip mo bang saktan ang sarili mo or tapusin ang buhay mo?"
+  }
+  };
+  var EXT = {"crisis": ["\\b(aalis|lilisan|mawawala|magpapaalam) na (ako|ko) (sa|dito sa) (mundo|mundong ito|earth)\\b", "\\b(threaten(ing|ed|s)?|tinatakot|binabantaan|pinagbabantaan) .{0,25}\\b(hurt|kill|saktan|sasaktan|patayin|papatayin)\\b", "\\b(having|have|i have|im having) (those|these|suicidal) thoughts\\b", "\\b(wag|huwag) (na )?(na )?mabuhay\\b", "\\b(standing|nakatayo|im|i m|i am|nandito (na )?(ako|ko)?)( na)? (on|sa|nasa) (the |top of the |taas ng |tuktok ng |gilid ng )?(roof|rooftop|ledge|bridge|tulay|bubong|railing|edge|bangin|cliff)\\b"], "crisisIgnore": ["\\bcut(ting)? (class|classes|klase|school)\\b", "\\bnag ?cutting (class|klase|sa klase)\\b", "\\bcutting (board|edge|hair|buhok|paper|papel|tela|cloth|ribbon)\\b"], "concern": ["\\b(suko|sumusuko) na (ako|ko)\\b", "\\b(give|giving) up\\b|\\bgave up\\b", "\\bnothing matters\\b", "\\b(im|i m|i am) (so )?done with (everything|life|it all|all of this)\\b", "\\bsawa(ng sawa)? na (ako|ko) sa buhay\\b", "\\bwala (na|nang) (akong |ako |kong )?gana sa buhay\\b", "\\b(everything|life|my life) is falling apart\\b", "\\b(di|hindi) ko na kaya (mag ?isa|lahat|ito|to|ang lahat|pa)\\b|\\b(di|hindi) ko na (talaga )?kaya$", "\\b(wala|walang) (na )?(ako |ko |akong )?(masandalan|makapitan|kakampi)\\b", "\\bstuck forever\\b|\\bang dilim ng (lahat|buhay)\\b", "\\bpagod na pagod na (ako|ko)\\b", "\\blife is (so )?hard\\b.{0,25}\\b(idk|anymore)\\b"]};
+  var EXT_LEX = {"place": ["roof\\b", "ledge", "railing"], "neg": ["wala (na|nang) saysay", "walang saysay", "walang silbi", "wala (na|nang) silbi"], "selfharm": ["cutting (na )?(naman|nmn|ulit|again)", "cutting ako", "nag ?cucut(ting)? (ako|na naman|ulit)", "(i )?started cutting", "cutting myself"], "selfRef": ["myself", "my self", "on me\\b", "sarili ko", "aking sarili", "my wrists?"]};
+  var EXT_COMBOS = [["weapon", "selfRef"]];
+  KB.intents.forEach(function (it) {
+    var o = L[it.id]; if (o) Object.keys(o).forEach(function (k) { if (o[k]) it[k] = o[k]; });
+    if (ADD_Q[it.id]) it.q = (it.q || []).concat(ADD_Q[it.id]);
+  });
+  KB.intents = KB.intents.concat(NEW);
+  Object.keys(TOP).forEach(function (k) { Object.keys(TOP[k]).forEach(function (f) { KB[k][f] = TOP[k][f]; }); });
+  Object.keys(EXT).forEach(function (k) { KB[k] = (KB[k] || []).concat(EXT[k]); });
+  Object.keys(EXT_LEX).forEach(function (g) { KB.riskLex[g] = (KB.riskLex[g] || []).concat(EXT_LEX[g]); });
+  KB.riskCombos = KB.riskCombos.concat(EXT_COMBOS);
+})(window.KADUA_KB);
+// ---- END LANG BLOCK ----

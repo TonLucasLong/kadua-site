@@ -378,11 +378,15 @@
     links.forEach(function (l) { r.appendChild(el('<a class="btn btn--ghost btn--sm" href="' + ROOT + esc(l.href) + '">' + esc(l.label) + "</a>")); });
     return r;
   }
+  // Replies follow the language the person typed: "en", "fil" (Filipino) or "tl" (Taglish).
+  // Taglish falls back to Filipino, then English, if a text has no Taglish version yet.
+  function L3(lang, en, fil, tl) { return lang === "tl" ? (tl || fil || en) : lang === "fil" ? (fil || en) : en; }
+  function ans(o, lang) { return L3(lang, o.a, o.a_fil, o.a_tl); }
   function setChips(ids) {
     chips.innerHTML = "";
     (ids || []).forEach(function (id) {
       var it = bot && bot.byId[id]; if (!it) return;
-      var label = (lastLang === "fil" && it.chip_fil) || it.chip || it.q[0];
+      var label = L3(lastLang, it.chip, it.chip_fil, it.chip_tl) || it.q[0];
       var b = el('<button type="button" class="chip">' + esc(label) + "</button>");
       b.addEventListener("click", function () { say("me", esc(label)); chips.innerHTML = ""; typeThen(lenOf(it, lastLang), function () { answerIntent(it, lastLang); }); });
       chips.appendChild(b);
@@ -399,14 +403,15 @@
     return c;
   }
   function crisis(lang) {
-    var t = lang === "fil"
-      ? "Salamat at sinabi mo ito. Hindi ako tao at hindi kita masasamahan sa tawag, pero may mga taong sasagot ngayon mismo, 24/7. <strong>Tumawag ka sa isa sa mga ito.</strong> Kung may panganib na ngayon, 911."
-      : "Thank you for telling me. I'm an automated helper, not a person, so I can't stay with you, but these lines have real people answering right now, 24/7. <strong>Please call one of them.</strong> If you're in danger this minute, call 911.";
+    var t = L3(lang,
+      "Thank you for telling me. I'm an automated helper, not a person, so I can't stay with you, but these lines have real people answering right now, 24/7. <strong>Please call one of them.</strong> If you're in danger this minute, call 911.",
+      "Salamat at sinabi mo ito. Automated helper lang ako, hindi tao, at hindi kita masasamahan sa tawag, pero may mga taong sasagot ngayon mismo, 24/7. <strong>Tumawag ka sa isa sa mga ito.</strong> Kung may panganib na ngayon, 911.",
+      "Thank you for telling me. Automated helper lang ako, hindi tao, so hindi kita masasamahan, pero may real people na sumasagot sa mga lines na ito right now, 24/7. <strong>Please tumawag ka sa isa sa kanila.</strong> Kung in danger ka ngayon mismo, call 911.");
     say("bot", t, crisisCard());
     chips.innerHTML = "";
-    var fil = lang === "fil", safeT = fil ? "Ligtas ako. May iba akong tanong." : "I'm safe. I have another question.";
+    var safeT = L3(lang, "I'm safe. I have another question.", "Ligtas ako. May iba akong tanong.", "Safe ako. May iba akong tanong.");
     var b = el('<button type="button" class="chip">' + safeT + "</button>");
-    b.addEventListener("click", function () { say("me", safeT); chips.innerHTML = ""; typeThen(80, function () { say("bot", fil ? "Sige. Magtanong ka tungkol sa Kadua, paghahanap ng tulong, o sa mga self-care guide." : "Okay. Ask me anything about Kadua, finding help, or the self-care guides."); setChips(bot.kb.welcome.next); }); });
+    b.addEventListener("click", function () { say("me", safeT); chips.innerHTML = ""; typeThen(80, function () { say("bot", L3(lang, "Okay. Ask me anything about Kadua, finding help, or the self-care guides.", "Sige. Magtanong ka tungkol sa Kadua, paghahanap ng tulong, o sa mga self-care guide.", "Sige. Ask ka lang about Kadua, paghanap ng help, or 'yung self-care guides.")); setChips(bot.kb.welcome.next); }); });
     chips.appendChild(b);
   }
   function reportInChat() {
@@ -428,7 +433,7 @@
     var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
     return 12742 * Math.asin(Math.sqrt(h)); }
   function placeAnswer(r) {
-    var pl = r.place, fil = r.lang === "fil", C = window.KADUA_CLINICS || [];
+    var pl = r.place, fil = r.lang !== "en", tl = r.lang === "tl", C = window.KADUA_CLINICS || [];
     var where = function (c) { if (c.lat != null) return c; var g = bot.placeByName(c.city); return g && g.lat != null ? g : null; };
     var freeFor = function (c) {
       if (c.free === "residents") return fil ? "libre para sa taga-" + c.city : "free for " + c.city + " residents";
@@ -440,12 +445,12 @@
     var list = [], head;
     if (inCity.length) {
       list = inCity.map(function (c) { return line(c); });
-      head = fil ? "Oo. Sa " + pl.n + ", may na-check kaming libreng konsulta:" : "Yes. In " + pl.n + ", the list has a checked free consultation:";
+      head = tl ? "Yes. Sa " + pl.n + ", may checked free consultation sa list:" : fil ? "Oo. Sa " + pl.n + ", may na-check kaming libreng konsulta:" : "Yes. In " + pl.n + ", the list has a checked free consultation:";
     } else if (pl.prov && !pl.far) {
       var inProv = C.filter(function (c) { return c.province === pl.p; });
       list = inProv.map(function (c) { return line(c); });
       head = inProv.length
-        ? (fil ? "Sa " + pl.n + ", ito ang mga na-check naming libreng konsulta:" : "In " + pl.n + ", these free consultations are checked:")
+        ? (tl ? "Sa " + pl.n + ", ito 'yung checked free consultations:" : fil ? "Sa " + pl.n + ", ito ang mga na-check naming libreng konsulta:" : "In " + pl.n + ", these free consultations are checked:")
         : (fil ? "Wala pa kaming na-check na libreng clinic sa " + pl.n + "." : "We haven't checked a free clinic in " + pl.n + " yet.");
     } else if (pl.lat != null) {
       // Nearby, but residents-only clinics in another city don't count: they wouldn't take this person.
@@ -461,10 +466,10 @@
       head = fil ? "Wala pa kaming na-check na clinic sa " + (r.said || pl.n) + ". Doon, magtanong sa city o municipal health office (RHU) o sa psychiatry department ng provincial hospital." :
         "We haven't checked clinics in " + (r.said || pl.n) + " yet. There, ask your city or municipal health office (RHU) or the psychiatry department of the provincial hospital.";
     }
-    var online = fil ? "Kahit saan ka: **libreng online consult** sa NCMH (adults) at sa Ateneo Bulatao Center (18 pataas)." : "Wherever you are: **free online consults** from NCMH (adults) and the Ateneo Bulatao Center (18 and up).";
+    var online = tl ? "Kahit saan ka: may **free online consults** sa NCMH (adults) at sa Ateneo Bulatao Center (18 and up)." : fil ? "Kahit saan ka: **libreng online consult** sa NCMH (adults) at sa Ateneo Bulatao Center (18 pataas)." : "Wherever you are: **free online consults** from NCMH (adults) and the Ateneo Bulatao Center (18 and up).";
     var spec = r.specialist ? (fil ? "Para sa private psychiatrist o psychologist, sample pa lang ang nasa directory namin. Tanungin ang ospital sa lugar ninyo kung may psychiatry o psychology department." :
       "For a private psychiatrist or psychologist, our directory only has samples for now. Ask the nearest hospital whether it has a psychiatry or psychology department.") : "";
-    var txt = head + (list.length ? "\n• " + list.join("\n• ") : "") + "\n\n" + online + (spec ? " " + spec : "") + (fil ? " Tumawag muna bago pumunta." : " Call ahead before you go.");
+    var txt = head + (list.length ? "\n• " + list.join("\n• ") : "") + "\n\n" + online + (spec ? " " + spec : "") + (tl ? " Call ka muna bago pumunta." : fil ? " Tumawag muna bago pumunta." : " Call ahead before you go.");
     var links = [];
     if (MAP_AREAS.indexOf(pl.p) >= 0) links.push({ label: fil ? "Tingnan sa mapa (" + pl.p + ")" : "See them on the map (" + pl.p + ")", href: "free-consult.html?province=" + encodeURIComponent(pl.p) + (inCity.length ? "&city=" + encodeURIComponent(pl.n) : "") });
     links.push({ label: fil ? "Libreng online consult" : "Free online consults", href: "free-consult.html?province=Online" });
@@ -475,24 +480,24 @@
   // Safety net: rules can misread a crisis written in words nobody planned for, so every reply to
   // a feeling (and the "no answer" reply) carries a one-tap call button, not only a sentence.
   function callRow(lang, extra) {
-    var r = el('<div class="msg__links msg__links--call"><a class="tel tel--sm" href="tel:1553">' + (lang === "fil" ? "Tumawag sa 1553 (24/7)" : "Call 1553 (24/7)") + "</a></div>");
+    var r = el('<div class="msg__links msg__links--call"><a class="tel tel--sm" href="tel:1553">' + L3(lang, "Call 1553 (24/7)", "Tumawag sa 1553 (24/7)", "Call 1553 (24/7)") + "</a></div>");
     if (extra) [].slice.call(extra.children).forEach(function (c) { r.appendChild(c); });
     return r;
   }
   function answerIntent(it, lang) {
-    var a = (lang === "fil" && it.a_fil) ? it.a_fil : it.a;
+    var a = ans(it, lang);
     var extra = null;
     if (it.action === "crisis-card") extra = crisisCard();
     else if (it.action === "report") extra = reportInChat();
     else extra = linkRow(it.links);
-    if (!it.action && bot.warm[it.id] && it.id !== "thanks" && it.id !== "how-are-you") extra = callRow(lang, extra);
+    if (!it.action && (it.call || bot.warm[it.id] && it.id !== "thanks" && it.id !== "how-are-you")) extra = callRow(lang, extra);
     say("bot", bold(a), extra);
     setChips(it.next && it.next.length ? it.next : bot.kb.welcome.next);
   }
   // A short typing pause so replies read like a conversation, not a flash. The header still says
   // plainly that this is an automated helper. Crisis replies never wait: they show at once.
   var lastLang = "en", gen = 0, queue = Promise.resolve(), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function lenOf(it, lang) { var a = (lang === "fil" && it.a_fil) ? it.a_fil : it.a; return (a || "").length; }
+  function lenOf(it, lang) { return (ans(it, lang) || "").length; }
   function typeThen(chars, fn) {
     var ms = Math.max(600, Math.min(1500, 400 + chars * 5));
     var g = gen;
@@ -507,24 +512,24 @@
   }
   function handle(text) {
     say("me", esc(text));
-    var r = bot.reply(text);
+    var r = bot.reply(text, lastLang);
     if (r.lang) lastLang = r.lang;
     if (r.type === "crisis" || r.type === "concern") {
       gen++; queue = Promise.resolve(); log.querySelectorAll(".msg--typing").forEach(function (d) { d.remove(); });
       if (r.type === "crisis") return crisis(r.lang);
       // Heavy but unclear: answer at once, ask directly, and keep the hotlines one tap away.
-      var cr = bot.kb.concernReply, cfil = r.lang === "fil";
-      var row = el('<div class="msg__links"><a class="tel tel--sm" href="tel:1553">' + (cfil ? "Tumawag sa 1553" : "Call 1553") + '</a><a class="btn btn--ghost btn--sm" href="' + ROOT + 'immediate-help.html">' + (cfil ? "Iba pang hotline" : "More hotlines") + "</a></div>");
-      say("bot", bold(cfil && cr.a_fil ? cr.a_fil : cr.a), row);
+      var cr = bot.kb.concernReply, cl = r.lang;
+      var row = el('<div class="msg__links"><a class="tel tel--sm" href="tel:1553">' + L3(cl, "Call 1553", "Tumawag sa 1553", "Call 1553") + '</a><a class="btn btn--ghost btn--sm" href="' + ROOT + 'immediate-help.html">' + L3(cl, "More hotlines", "Iba pang hotline", "More hotlines") + "</a></div>");
+      say("bot", bold(ans(cr, cl)), row);
       return setChips(cr.next);
     }
     chips.innerHTML = "";
     if (r.type === "intent") return typeThen(lenOf(r.intent, r.lang), function () { answerIntent(r.intent, r.lang); });
     if (r.type === "place") return typeThen(500, function () { placeAnswer(r); });
-    if (r.type === "feelings") { var fe = bot.kb.feelings; return typeThen(lenOf(fe, r.lang), function () { say("bot", bold(r.lang === "fil" && fe.a_fil ? fe.a_fil : fe.a), callRow(r.lang)); setChips(fe.next); }); }
+    if (r.type === "feelings") { var fe = bot.kb.feelings; return typeThen(lenOf(fe, r.lang), function () { say("bot", bold(ans(fe, r.lang)), callRow(r.lang)); setChips(fe.next); }); }
     var fb = bot.kb.fallback;
     typeThen(lenOf(fb, r.lang), function () {
-      say("bot", bold(r.lang === "fil" && fb.a_fil ? fb.a_fil : fb.a), callRow(r.lang));
+      say("bot", bold(ans(fb, r.lang)), callRow(r.lang));
       setChips((r.alts && r.alts.length ? r.alts : []).concat(fb.next || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4));
     });
   }
@@ -532,7 +537,7 @@
     panel = el('<div class="kchat" id="kchat" role="dialog" aria-modal="false" aria-labelledby="kchat-t">' +
       '<div class="kchat__head"><div><h2 id="kchat-t">Kadua Guide</h2><p>An automated helper, not a counselor or a person. Nothing you type is saved or sent.</p></div><button class="kx" type="button" aria-label="Close chat">&times;</button></div>' +
       '<div class="kchat__log" aria-live="polite"></div><div class="kchat__chips"></div>' +
-      '<form class="kchat__form"><label for="kchat-in" class="visually-hidden">Your message</label><input id="kchat-in" type="text" autocomplete="off" maxlength="300" placeholder="Type a question, English or Filipino"><button class="btn btn--sm" type="submit">Send</button></form>' +
+      '<form class="kchat__form"><label for="kchat-in" class="visually-hidden">Your message</label><input id="kchat-in" type="text" autocomplete="off" maxlength="300" placeholder="Type in English, Filipino, or Taglish"><button class="btn btn--sm" type="submit">Send</button></form>' +
       '<a class="kchat__urgent" href="' + ROOT + 'immediate-help.html">In danger or need a person now? Call 911 or 1553</a></div>');
     document.body.appendChild(panel);
     log = panel.querySelector(".kchat__log"); chips = panel.querySelector(".kchat__chips"); input = panel.querySelector("input");
