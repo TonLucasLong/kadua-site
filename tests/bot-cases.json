@@ -436,7 +436,7 @@
   },
   {
    "text": "my friend collapsed",
-   "expect": "emergency-other"
+   "expect": "crisis"
   },
   {
    "text": "where is the closest er",
@@ -772,7 +772,7 @@
   },
   {
    "text": "i feel empty",
-   "expect": "sad"
+   "expect": "concern"
   },
   {
    "text": "mabilis ako magalit",
@@ -944,7 +944,7 @@
   },
   {
    "text": "hindi ako okay ngayon",
-   "expect": "sad"
+   "expect": "concern"
   },
   {
    "text": "natatakot ako palagi",

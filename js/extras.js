@@ -338,8 +338,9 @@
     chips.innerHTML = "";
     (ids || []).forEach(function (id) {
       var it = bot && bot.byId[id]; if (!it) return;
-      var b = el('<button type="button" class="chip">' + esc(it.chip || it.q[0]) + "</button>");
-      b.addEventListener("click", function () { say("me", esc(it.chip || it.q[0])); chips.innerHTML = ""; typeThen(lenOf(it, lastLang), function () { answerIntent(it, lastLang); }); });
+      var label = (lastLang === "fil" && it.chip_fil) || it.chip || it.q[0];
+      var b = el('<button type="button" class="chip">' + esc(label) + "</button>");
+      b.addEventListener("click", function () { say("me", esc(label)); chips.innerHTML = ""; typeThen(lenOf(it, lastLang), function () { answerIntent(it, lastLang); }); });
       chips.appendChild(b);
     });
   }
@@ -359,8 +360,9 @@
       : "Thank you for telling me. I'm an automated helper, not a person, so I can't stay with you, but these lines have real people answering right now, 24/7. <strong>Please call one of them.</strong> If you're in danger this minute, call 911.";
     say("bot", t, crisisCard());
     chips.innerHTML = "";
-    var b = el('<button type="button" class="chip">I\'m safe. I have another question.</button>');
-    b.addEventListener("click", function () { say("me", "I'm safe. I have another question."); chips.innerHTML = ""; typeThen(80, function () { say("bot", "Okay. Ask me anything about Kadua, finding help, or the self-care guides."); setChips(bot.kb.welcome.next); }); });
+    var fil = lang === "fil", safeT = fil ? "Ligtas ako. May iba akong tanong." : "I'm safe. I have another question.";
+    var b = el('<button type="button" class="chip">' + safeT + "</button>");
+    b.addEventListener("click", function () { say("me", safeT); chips.innerHTML = ""; typeThen(80, function () { say("bot", fil ? "Sige. Magtanong ka tungkol sa Kadua, paghahanap ng tulong, o sa mga self-care guide." : "Okay. Ask me anything about Kadua, finding help, or the self-care guides."); setChips(bot.kb.welcome.next); }); });
     chips.appendChild(b);
   }
   function reportInChat() {
@@ -455,7 +457,15 @@
     say("me", esc(text));
     var r = bot.reply(text);
     if (r.lang) lastLang = r.lang;
-    if (r.type === "crisis") { gen++; queue = Promise.resolve(); log.querySelectorAll(".msg--typing").forEach(function (d) { d.remove(); }); return crisis(r.lang); }
+    if (r.type === "crisis" || r.type === "concern") {
+      gen++; queue = Promise.resolve(); log.querySelectorAll(".msg--typing").forEach(function (d) { d.remove(); });
+      if (r.type === "crisis") return crisis(r.lang);
+      // Heavy but unclear: answer at once, ask directly, and keep the hotlines one tap away.
+      var cr = bot.kb.concernReply, cfil = r.lang === "fil";
+      var row = el('<div class="msg__links"><a class="tel tel--sm" href="tel:1553">' + (cfil ? "Tumawag sa 1553" : "Call 1553") + '</a><a class="btn btn--ghost btn--sm" href="' + ROOT + 'immediate-help.html">' + (cfil ? "Iba pang hotline" : "More hotlines") + "</a></div>");
+      say("bot", bold(cfil && cr.a_fil ? cr.a_fil : cr.a), row);
+      return setChips(cr.next);
+    }
     chips.innerHTML = "";
     if (r.type === "intent") return typeThen(lenOf(r.intent, r.lang), function () { answerIntent(r.intent, r.lang); });
     if (r.type === "place") return typeThen(500, function () { placeAnswer(r); });
