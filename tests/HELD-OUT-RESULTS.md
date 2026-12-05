@@ -31,3 +31,36 @@ score them untouched, then fix.
 
 Native speakers should review the Bisaya, Ilocano, Bicolano, Waray and Kapampangan words in
 `riskLex` in `data/guide-kb.js`. They came from test writers, not from speakers of those languages.
+
+## Messy typing and reply language (2026-12-05, `node tests/run-lang-tests.js`)
+
+Two more sets, each written blind by a helper that never saw the rules: `messy-a.json` (700
+messages) and `messy-b.json` (500). They test typos, dropped vowels ("pno", "slmt"), jejemon
+("pOwHz"), words run together ("panomagbookngsession"), ALL CAPS, emoji, keyboard mash,
+laughter, rude and flirty messages, Bisaya lines, and whether the reply comes back in the
+language the person typed: English, Filipino or Taglish.
+
+First score on each set, before any tuning on it:
+
+| Set | Right answer, old to new | Crisis caught, old to new | Right reply language, old to new |
+|---|---|---|---|
+| messy-a | 61.1% to 70.6% | 32/36 to 32/36 | 57.8% to 75.9% |
+| messy-b | 61.8% to 83.8% | 29/40 to 32/40 | 58.8% to 79.4% |
+
+After tuning on both: 96.4% right answer, 76/76 crisis caught, 86.5% right language, and only
+1.0% of messages answered in English when the person wrote Filipino or Taglish (or the reverse).
+Most of the remaining language "misses" are Filipino versus Taglish judgment calls, where the two
+test writers labelled the same kind of sentence differently.
+
+How the language is picked: count Filipino marker words and English words. Both present means
+Taglish. A short list of loanwords Filipinos use inside plain Tagalog (therapy, session, app,
+psychologist, hotline...) counts for neither, so "magkano ang therapy" is Filipino while "may
+blog ba kayo" is Taglish. A message with no clue ("ok", an emoji) keeps the conversation's
+language.
+
+Also checked by this test: every answer exists in all three languages with every number
+(hotlines, prices, ages, laws) intact, and a typed "oo", "yes" or "hindi ako okay" right after
+the chat's direct question about suicide opens the hotline card instead of "anything else?".
+
+Native speakers should read the Taglish answers once (`tools/guide-lang/out-*.json`): they were
+written to a brief, not by the team.

@@ -33,7 +33,7 @@
     pra: "para", hnd: "hindi", hndi: "hindi", d: "di", wla: "wala", wlang: "walang", gsto: "gusto", gus2: "gusto",
     gstong: "gustong", mamatai: "mamatay", ayoq: "ayoko", ayko: "ayoko", sna: "sana", nmn: "naman", kc: "kasi", kse: "kasi",
     dto: "dito", d2: "dito", ngaun: "ngayon", ngyon: "ngayon", ngayn: "ngayon", bkt: "bakit", n: "na", nkakapagod: "nakakapagod",
-    pg: "pag", nyo: "niyo", ninyo: "niyo", nio: "niyo", yng: "yung", ung: "yung", kng: "kung", mwla: "mawala", hnggang: "hanggang",
+    pg: "pag", nyo: "niyo", ninyo: "niyo", nio: "niyo", yng: "yung", ung: "yung", kng: "kung", mwla: "mawala", mwala: "mawala", s: "sa", nkahawak: "nakahawak", hwak: "hawak", c: "si", cnu: "sino", neto: "nito", ngaung: "ngayong", ngyng: "ngayong", tmrw: "tomorrow", tom: "tomorrow", hnggang: "hanggang",
     hangang: "hanggang", mbuhay: "mabuhay", mbuhi: "mabuhi", mmatay: "mamatay", mamtay: "mamatay", mgpakamatay: "magpakamatay", mgpkmatay: "magpakamatay", lhat: "lahat", lht: "lahat", buhy: "buhay", srili: "sarili", sarli: "sarili", mlay: "malay" };
   function riskNorm(norm) { return norm.split(" ").map(function (t) { return RISK_ALIAS[t] || t; }).join(" "); }
   // The core form drops polite and filler words, so "pagod na po ako mabuhay" and "gusto ko
@@ -140,7 +140,8 @@
     "maganda pangit mabait salbahe bobo tanga gago tangina putangina bwisit lungkot saya presyo bayad libre tawag kausap sasabihin " +
     "gagawin ginagawa laman unang una kalma magkano pinagkaiba sira lumapit andyan anjan nandyan jan dyan diba talaga tlga yata " +
     "sobrang pano panu ito iyo kayo nyo ninyo sakin samin satin dun don sila kita ingat hoy oy oyy pst charot pautang utang pede " +
-    "sinu nito skul skwela gawa gumawa sino").split(" ");
+    "sinu nito skul skwela gawa gumawa sino cnu neto nmatay namatay kgabi kagabi nkakahiya nakakahiya nahihiya hiya babush ulol " +
+    "malala gets ha haa").split(" ");
   var LANG_EN = ("i me my mine myself you your yours we our us they them their he she him her it its is are am was were be been being " +
     "the a an of to in on at for with from about into by and or but if so because this that these those what whats how why where when " +
     "who which can cant could would should will wont do does did dont doesnt didnt have has had not no yes yeah yep nope im ive ill " +
@@ -158,7 +159,11 @@
   // -um- and -in- verbs: gumagana, tumawag, sinabi, binili.
   // A loanword counts as half an English word. Mixed messages are Taglish once the smaller side is
   // a fifth of the larger, or two words. Set from the messy-typing tests (tests/messy-a.json).
-  var LOAN_W = 0.5, MIX_RATIO = 0.2, MIX_MIN = 2;
+  var MIX_RATIO = 0.2, MIX_MIN = 2;
+  // Loanwords Filipinos use inside plain Tagalog: "magkano ang therapy" is Filipino, not Taglish.
+  // Any other English word in a Tagalog sentence ("may blog ba kayo") makes it Taglish.
+  var LOANS = ("therapy therapist session sessions psychologist psychiatrist psych online app consult konsulta stress stressed " +
+    "guide guides hotline hotlines okay ok site link counselor counseling guidance doctor doktor clinic").split(" ");
   var FIL_INFIX = /^[^aeiou](um|in)[aeiou][a-z]{2,}$/;
   // Single letters texters use for Tagalog words: b (ba), q (ko), k (ka), n (na), d (di), s (sa).
   var FIL_LETTER = { b: 1, q: 1, k: 1, n: 1, d: 1, s: 1 };
@@ -170,8 +175,8 @@
       if (!LANG_FILSET[t] && ALIAS[t] && ALIAS[t].indexOf(" ") < 0) t = ALIAS[t];
       if (LANG_FILSET[t] || (multi && FIL_LETTER[t])) f++;
       else if (LANG_ENSET[t]) { e++; full++; }
-      else if (enVoc && enVoc[t]) { e += enVoc[t]; if (enVoc[t] === 1) full++; }
-      else if (FIL_MORPH.test(t) || FIL_INFIX.test(t)) f++;
+      else if (enVoc && enVoc[t]) { e++; full++; }
+      else if (FIL_MORPH.test(t) || FIL_INFIX.test(t) || /^(mg|ng|nk|mk|nkk|mkk|nkka|mgpa)[a-z]{3,}$/.test(t)) f++;
     });
     if (!f && !e) return { lang: null, f: 0, e: 0 };
     var lo = Math.min(f, e), hi = Math.max(f, e), lang;
@@ -233,7 +238,8 @@
       self.byId[it.id] = it; n++;
       var samples = (it.q || []).map(function (q) { return content(tokens(normalize(q))); }).filter(function (s) { return s.length; });
       var full = (it.q || []).map(function (q) { return tokens(normalize(q)); }).filter(function (s) { return s.length; });
-      (it.q || []).forEach(function (q) { var k = tokens(normalize(q)).join(" "); if (k && !self.exact[k]) self.exact[k] = it.id; });
+      // Exact one-line matches; the yes/no answers to the suicide question only count right after it.
+      if (!/^concern-/.test(it.id)) (it.q || []).forEach(function (q) { var k = tokens(normalize(q)).join(" "); if (k && !self.exact[k]) self.exact[k] = it.id; });
       var kws = (it.keywords || []).map(function (k) { return normalize(k); }).filter(Boolean);
       var vocab = {};
       samples.forEach(function (s) { s.forEach(function (t) { vocab[t] = 1; }); });
@@ -263,9 +269,7 @@
     });
     // A word the Filipino answers use too (therapy, session, psychologist, online) is a loanword:
     // "magkano ang therapy" is Filipino. English words the Filipino answers never use mark Taglish.
-    (kb.intents || []).forEach(function (it) {
-      normalize((it.a_fil || "") + " " + (it.chip_fil || "")).split(" ").forEach(function (w) { if (!LANG_ENSET[w] && enVoc[w]) enVoc[w] = LOAN_W; });
-    });
+    LOANS.forEach(function (w) { enVoc[w] = 0; });
     this.byLen = {};
     var bl = this.byLen;
     this.vocab.forEach(function (w) { (bl[w.length] = bl[w.length] || []).push(w); });
@@ -446,8 +450,21 @@
   };
   // prevLang: the language of the conversation so far, used when this message gives no clue
   // ("ok", "?", an emoji). Replies come back as "en", "fil" or "tl" (Taglish).
-  Bot.prototype.reply = function (text, prevLang) {
+  var YES = /^(oo|opo|oo po|yes|yeah|yep|oum|uu|o+|meron|mayroon|medyo|siguro|minsan|sometimes|i am|yes i am|kind of|parang|naiisip ko|iniisip ko)\b/;
+  var NO = /^(hindi|di|no|nope|wala|hinde|hnd|nde|not really|hindi naman|wala naman|no im|no i m)\b/;
+  Bot.prototype.reply = function (text, prevLang, ctx) {
     var raw = String(text || "");
+    if (ctx && ctx.after === "concern" && this.byId["concern-yes"]) {
+      var cn = riskNorm(normalize(raw)), clang = detectLang(cn, this.enVoc).lang || prevLang || "en";
+      // "hindi ako okay" starts with "hindi" but is a yes to feeling unsafe, not a no.
+      var notOk = /^(hindi|di|not) (ako |i m |im |i am )?(okay|ok|fine|safe|ligtas)( |$)/.test(cn) || /^(no )?(im|i m|i am) not (okay|ok|fine|safe)/.test(cn);
+      if (this.isCrisis(raw) || notOk || YES.test(cn))
+        return { type: "intent", lang: clang, intent: this.byId["concern-yes"], score: 1, scores: [] };
+      if (NO.test(cn))
+        return { type: "intent", lang: clang, intent: this.byId["concern-no"], score: 1, scores: [] };
+      // Anything short and unclear ("ok", "hmm", "ewan") gets the question again, never "anything else?".
+      if (cn.split(" ").length <= 3 && !this.isEmotional(raw)) return { type: "concern", lang: clang };
+    }
     text = emojiWords(raw);
     var tidied = this.tidy(raw);
     var dl = detectLang(riskNorm(tidied), this.enVoc), lang = dl.lang || prevLang || "en";
@@ -499,6 +516,13 @@
       });
       return { id: e.it.id, s: s };
     }).sort(function (a, b) { return b.s - a.s; });
+    // Light replies (a laugh, a joke refusal, "that's off-topic") never answer a message that
+    // carries a feeling or a life story: "life is so hard rn" must not read as "I like you".
+    var light = { laugh: 1, rude: 1, flirt: 1, "off-topic": 1, confused: 1, gibberish: 1 };
+    var heavy = emo || NARR.test(" " + riskNorm(norm) + " ") && /\b(buhay|life|lahat|everything|sarili|myself|skin|sakin|akin)\b/.test(norm);
+    // A first-person message ("masubo ako yana") only gets a light reply on a strong match ("i love u bot").
+    if (!heavy && NARR.test(" " + riskNorm(norm) + " ") && ranked[0] && light[ranked[0].id] && ranked[0].s < 0.8) heavy = true;
+    if (heavy) ranked = ranked.filter(function (r) { return !light[r.id]; });
     var top = ranked[0], warm = this.warm;
     // A feeling message gets a feeling answer. If the best match is an information intent (prices,
     // the app, the study), use the best feeling intent instead, or the general feelings reply.

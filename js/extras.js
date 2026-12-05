@@ -496,7 +496,7 @@
   }
   // A short typing pause so replies read like a conversation, not a flash. The header still says
   // plainly that this is an automated helper. Crisis replies never wait: they show at once.
-  var lastLang = "en", gen = 0, queue = Promise.resolve(), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lastLang = "en", lastType = "", gen = 0, queue = Promise.resolve(), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function lenOf(it, lang) { return (ans(it, lang) || "").length; }
   function typeThen(chars, fn) {
     var ms = Math.max(600, Math.min(1500, 400 + chars * 5));
@@ -512,7 +512,9 @@
   }
   function handle(text) {
     say("me", esc(text));
-    var r = bot.reply(text, lastLang);
+    // Right after the direct question about suicide, a typed "oo" or "yes" is the answer to it.
+    var r = bot.reply(text, lastLang, { after: lastType });
+    lastType = r.type;
     if (r.lang) lastLang = r.lang;
     if (r.type === "crisis" || r.type === "concern") {
       gen++; queue = Promise.resolve(); log.querySelectorAll(".msg--typing").forEach(function (d) { d.remove(); });

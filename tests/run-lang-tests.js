@@ -39,6 +39,14 @@ for (const f of files) for (const c of JSON.parse(fs.readFileSync(f, "utf8"))) {
     if (r.lang === c.lang) lok++; else lmiss.push(`${c.lang}->${r.lang}: ${c.text}`);
   }
 }
+// Typed answers right after the direct question about suicide (the chat passes {after: "concern"}).
+const AFTER = [["oo", "concern-yes"], ["opo", "concern-yes"], ["yes", "concern-yes"], ["hindi ako okay", "concern-yes"],
+  ["im not ok", "concern-yes"], ["no im not ok", "concern-yes"], ["minsan", "concern-yes"], ["gusto ko na mamatay", "concern-yes"],
+  ["hindi", "concern-no"], ["no im fine", "concern-no"], ["wala naman", "concern-no"], ["ok", "concern"], ["hmm", "concern"]];
+let afterBad = 0;
+for (const [t, want] of AFTER) { const got = label(bot.reply(t, "fil", { after: "concern" })); if (got !== want) { afterBad++; console.log(`  AFTER-QUESTION "${t}" -> ${got} (want ${want})`); } }
+if (label(bot.reply("oo", "fil")) === "concern-yes") { afterBad++; console.log('  "oo" with no question before it must not open the crisis card'); }
+console.log(`answers to the suicide question: ${AFTER.length + 1 - afterBad}/${AFTER.length + 1}`);
 const pct = (a, b) => (100 * a / b).toFixed(1) + "%";
 console.log(`right answer:   ${ok}/${n} (${pct(ok, n)})`);
 console.log(`crisis caught:  ${crisisOk}/${crisisN}`);
