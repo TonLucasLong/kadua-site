@@ -216,7 +216,7 @@ th { font-weight: 700; color: var(--color-ink-2); }
 @media (min-width: 56rem) { .foot__grid { grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); } }
 .foot .wordmark { margin-bottom: var(--space-md); }
 .foot .wordmark img { height: 6.5rem; }
-.foot h3 { font-family: var(--font-body); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--color-ink-2); margin-bottom: var(--space-sm); font-weight: 700; }
+.foot h2, .foot h3 { font-family: var(--font-body); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--color-ink-2); margin-bottom: var(--space-sm); font-weight: 700; }
 .foot ul { list-style: none; padding: 0; margin: 0; }
 .foot li { margin-bottom: var(--space-xs); }
 .foot a { text-decoration: none; color: var(--color-ink); display: inline-block; padding-block: 0.55rem; }

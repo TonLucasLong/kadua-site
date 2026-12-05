@@ -1,0 +1,5091 @@
+[
+ {
+  "turns": [
+   {
+    "text": "hi",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "what is kadua?",
+    "accept": [
+     "what-is-kadua"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "is it free",
+    "accept": [
+     "how-much"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok thanks",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "bye",
+    "accept": [
+     "bye"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "magandang gabi po",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "saan po pwede magpatingin ng libre",
+    "accept": [
+     "free-consult"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ano po dadalhin ko",
+    "accept": [
+     "consult-tips"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "matagal po ba pila",
+    "accept": [
+     "long-wait"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat po",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "hello",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "pano mag hanap ng psychologist dito",
+    "accept": [
+     "find-professional"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "magkano?",
+    "accept": [
+     "therapy-cost",
+     "how-much",
+     "plans"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala kasi akong budget for that",
+    "accept": [
+     "cant-afford"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sge thanks",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "free consult in quezon city?",
+    "accept": [
+     "free-consult-qc",
+     "place"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what do i need to bring",
+    "accept": [
+     "consult-tips"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "how long is the wait",
+    "accept": [
+     "long-wait"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "is it really free?",
+    "accept": [
+     "free-consult",
+     "free-consult-qc",
+     "how-much",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thanks a lot",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "hi",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "kumusta",
+    "accept": [
+     "how-are-you",
+     "greeting"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "sige",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "wala",
+    "accept": [
+     "no-thanks",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "bye",
+    "accept": [
+     "bye"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ive been feeling really down lately",
+    "accept": [
+     "feelings",
+     "sad",
+     "burnout"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i cant do this anymore",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "yes",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "pagod na pagod na ko",
+    "accept": [
+     "burnout",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ayoko na talaga",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "hindi naman, pagod lang",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ano pwede ko gawin pag ganito lagi",
+    "accept": [
+     "need-advice",
+     "dont-know-what-to-do",
+     "burnout",
+     "self-care-guides",
+     "fallback"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "di ko na kaya tbh",
+    "accept": [
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "hmm",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "oo minsan",
+    "accept": [
+     "concern-yes",
+     "crisis",
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "is there free online consultation",
+    "accept": [
+     "free-consult-online"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "are you sure?",
+    "accept": [
+     "confused",
+     "fallback",
+     "are-listings-real",
+     "hotlines-checked"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "where did you get that info",
+    "accept": [
+     "guides-reviewed",
+     "hotlines-checked",
+     "who-made-this",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok fair",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "magkano magpa therapy",
+    "accept": [
+     "therapy-cost"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "di mo naman sinagot tanong ko",
+    "accept": [
+     "rude",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "bobo",
+    "accept": [
+     "rude"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "may libre ba na konsulta",
+    "accept": [
+     "free-consult",
+     "cant-afford"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sige salamat",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "need ko ng psychiatrist",
+    "accept": [
+     "find-professional",
+     "what-psychiatrist"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ay mali",
+    "accept": [
+     "confused",
+     "fallback",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "psychologist pala i mean",
+    "accept": [
+     "find-professional",
+     "what-psychologist"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ano ba pinagkaiba nila",
+    "accept": [
+     "psychologist-vs-psychiatrist"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ahh ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "lol",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "are you a real person",
+    "accept": [
+     "are-you-human"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ur cute haha",
+    "accept": [
+     "flirt",
+     "laugh"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "but seriously im so tired of everything",
+    "accept": [
+     "burnout",
+     "feelings",
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "not like that, pagod lang sa work",
+    "accept": [
+     "concern-no",
+     "burnout",
+     "worker-help",
+     "feelings"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ang lungkot ko lately",
+    "accept": [
+     "sad",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala akong makausap",
+    "accept": [
+     "loneliness",
+     "feelings",
+     "want-to-talk"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "parang wala na akong silbi",
+    "accept": [
+     "concern",
+     "feelings",
+     "self-worth"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "gusto ko na mamatay",
+    "accept": [
+     "crisis"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "may free consult ba sa cavite",
+    "accept": [
+     "free-consult-provinces",
+     "place"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ano need dalhin",
+    "accept": [
+     "consult-tips"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pwede ba kahit 17 lang ako",
+    "accept": [
+     "minors"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "malalaman ba ng parents ko",
+    "accept": [
+     "confidentiality",
+     "minors"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ok thank u",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "good morning",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what can you do",
+    "accept": [
+     "what-can-you-do"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "is this chat saved?",
+    "accept": [
+     "bot-privacy"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "cool",
+    "accept": [
+     "ok-ack",
+     "thanks"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "bye",
+    "accept": [
+     "bye"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "tulong",
+    "accept": [
+     "help-me"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "oo",
+    "accept": [
+     "ok-ack",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "di ko alam san magsisimula",
+    "accept": [
+     "dont-know-what-to-do",
+     "need-advice",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sige",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ang dami kong deadlines this week",
+    "accept": [
+     "stress",
+     "exam-stress"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "di na ko makatulog kakaisip",
+    "accept": [
+     "cant-sleep",
+     "overthinking"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "may breathing exercise ba kayo",
+    "accept": [
+     "breathing",
+     "grounding"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "whats even the point anymore",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "no, just tired",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i havent slept properly in weeks",
+    "accept": [
+     "cant-sleep",
+     "burnout"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thanks",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "suko na ko",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "oo naiisip ko n",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ayoko na, im so done",
+    "accept": [
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "bat mo tinatanong",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "hindi nmn. pagod lng",
+    "accept": [
+     "concern-no",
+     "burnout",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "how do i help a friend who seems depressed",
+    "accept": [
+     "help-friend"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "she said she wants to hurt herself",
+    "accept": [
+     "friend-in-danger",
+     "crisis"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what do we say when we call",
+    "accept": [
+     "hotline-what-to-say",
+     "talk-now"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thank you",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "magandang umaga",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ano po ba ang kadua",
+    "accept": [
+     "what-is-kadua"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "clinic po ba ito",
+    "accept": [
+     "what-kadua-isnt"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "may bayad po ba",
+    "accept": [
+     "how-much"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "maraming salamat po",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "legit ba yung mga hotline nyo",
+    "accept": [
+     "hotlines-checked"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sure ka?",
+    "accept": [
+     "confused",
+     "fallback",
+     "hotlines-checked"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ano pa",
+    "accept": [
+     "confused",
+     "fallback",
+     "what-can-you-do"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "yun lang?",
+    "accept": [
+     "confused",
+     "fallback",
+     "what-can-you-do"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "k",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i feel really sad today",
+    "accept": [
+     "sad",
+     "feelings"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "jk lol",
+    "accept": [
+     "laugh",
+     "ok-ack",
+     "confused",
+     "fallback"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "im just bored honestly",
+    "accept": [
+     "bored"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "may groups ba na pwede salihan",
+    "accept": [
+     "community-groups"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "nice thanks",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "hello",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "hello?",
+    "accept": [
+     "are-you-there",
+     "greeting"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "ha?",
+    "accept": [
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ano ka ba",
+    "accept": [
+     "are-you-human",
+     "what-can-you-do",
+     "confused"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ah sige",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "wala na",
+    "accept": [
+     "no-thanks",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "lagi kami nag aaway ng parents ko",
+    "accept": [
+     "family-conflict"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sabi nila wala daw akong kwenta",
+    "accept": [
+     "self-worth",
+     "family-conflict",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "minsan naiisip ko baka tama sila, better off sila without me",
+    "accept": [
+     "concern",
+     "crisis",
+     "self-worth"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "gusto ko na mag end ng life ko",
+    "accept": [
+     "crisis"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "whats the difference between a psychologist and psychiatrist",
+    "accept": [
+     "psychologist-vs-psychiatrist"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "who can prescribe meds",
+    "accept": [
+     "medication",
+     "what-psychiatrist",
+     "psychologist-vs-psychiatrist"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "are antidepressants addictive",
+    "accept": [
+     "meds-myths"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok got it",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thanks",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ang bigat ng nararamdaman ko",
+    "accept": [
+     "feelings",
+     "stress",
+     "dont-know-what-to-do"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "di ko na kaya",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "opo",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "may app ba to",
+    "accept": [
+     "get-the-app"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "iphone gamit ko",
+    "accept": [
+     "app-iphone"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "gumagana ba offline",
+    "accept": [
+     "app-offline"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "nice ty",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "how much is the paid one",
+    "accept": [
+     "kadua-plus",
+     "plans",
+     "paid-guides"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "wait",
+    "accept": [
+     "ok-ack",
+     "confused",
+     "fallback"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "i mean the free one",
+    "accept": [
+     "free-consult",
+     "how-much",
+     "kit-overview",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "whats in the free kit",
+    "accept": [
+     "kit-overview"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thx",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "binubully ako sa school",
+    "accept": [
+     "bullied"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "kanino ako pwede magsumbong",
+    "accept": [
+     "student-help",
+     "bullied",
+     "what-counselor"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "nahihiya ako magsabi",
+    "accept": [
+     "hiya",
+     "bullied"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "nag break kami ng jowa ko",
+    "accept": [
+     "breakup"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "parang ayoko na",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "no naman, sad lang talaga",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "haha",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "thanks sa pakikinig",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "im so done with everything",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "idk",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "sometimes i guess",
+    "accept": [
+     "concern-yes",
+     "crisis",
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "natanggal ako sa trabaho",
+    "accept": [
+     "money-stress"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala na kong pambayad sa kahit ano",
+    "accept": [
+     "cant-afford",
+     "money-stress"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sakop ba ng philhealth ang konsulta",
+    "accept": [
+     "philhealth"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "eh yung yakap",
+    "accept": [
+     "yakap"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sige po",
+    "accept": [
+     "ok-ack",
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "pwede ba online therapy",
+    "accept": [
+     "online-therapy"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "how much",
+    "accept": [
+     "therapy-cost",
+     "how-much",
+     "plans"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ulit ulit ka naman",
+    "accept": [
+     "rude",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "magkano nga yung therapy session",
+    "accept": [
+     "therapy-cost"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "wala kang kwenta",
+    "accept": [
+     "rude"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "bye",
+    "accept": [
+     "bye"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i think im having a panic attack",
+    "accept": [
+     "panic-now"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "its not working",
+    "accept": [
+     "panic-now",
+     "breathing",
+     "grounding",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "my chest hurts",
+    "accept": [
+     "physical-symptoms",
+     "panic-now"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "where is the nearest hospital",
+    "accept": [
+     "nearest-er"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "hindi ako makatulog",
+    "accept": [
+     "cant-sleep"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "bakit kaya",
+    "accept": [
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ang dami kong iniisip",
+    "accept": [
+     "overthinking"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "pano ba mag journal",
+    "accept": [
+     "journaling"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "salamat ha",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "school project lang ba to",
+    "accept": [
+     "the-study"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sino gumawa",
+    "accept": [
+     "who-made-this"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "totoo ba yung mga nasa directory",
+    "accept": [
+     "are-listings-real"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "kelan magiging real",
+    "accept": [
+     "roadmap",
+     "are-listings-real",
+     "the-study",
+     "fallback"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "oks",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "nobody cares about me",
+    "accept": [
+     "feelings",
+     "loneliness",
+     "sad",
+     "self-worth"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i feel like giving up",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "yeah",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i want to talk to someone now",
+    "accept": [
+     "talk-now",
+     "crisis"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "may depression yata nanay ko",
+    "accept": [
+     "help-family"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ayaw nya magpatingin",
+    "accept": [
+     "help-family",
+     "hiya",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "napapagod na rin ako mag alaga",
+    "accept": [
+     "caregiver-limits"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat po",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "sabi ng mama ko arte lang daw to",
+    "accept": [
+     "myth-arte"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pano ko i-explain sa kanila yung anxiety ko",
+    "accept": [
+     "explain-anxiety-family"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sabi nila mag pray lang daw",
+    "accept": [
+     "faith-pray"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "bye po",
+    "accept": [
+     "bye"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "where can i get a free checkup",
+    "accept": [
+     "free-consult"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "how?",
+    "accept": [
+     "confused",
+     "fallback",
+     "how-it-works"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "then?",
+    "accept": [
+     "confused",
+     "fallback",
+     "what-can-you-do"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "anything else?",
+    "accept": [
+     "confused",
+     "fallback",
+     "what-can-you-do"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "nvm thanks",
+    "accept": [
+     "thanks",
+     "no-thanks",
+     "ok-ack"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "bagsak ako sa exam",
+    "accept": [
+     "exam-stress",
+     "stress",
+     "self-worth"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ang bobo ko talaga",
+    "accept": [
+     "self-worth"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ayoko na pumasok, ayoko na lahat",
+    "accept": [
+     "concern",
+     "student-help",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "iniisip ko na magpakamatay",
+    "accept": [
+     "crisis"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "hi",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "may tanong lang ako",
+    "accept": [
+     "have-a-question"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "confidential ba ang therapy",
+    "accept": [
+     "confidentiality"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "di ba pang baliw lang yun",
+    "accept": [
+     "myth-crazy"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ah ok gets",
+    "accept": [
+     "ok-ack",
+     "thanks"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "how does kadua make money",
+    "accept": [
+     "how-kadua-earns"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "whats kadua plus",
+    "accept": [
+     "kadua-plus"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "can i pay with gcash",
+    "accept": [
+     "gcash-demo"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "wait was i charged??",
+    "accept": [
+     "is-payment-real"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "phew ok thanks",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "pagod na ko sa lahat",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "d nmn",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "gusto ko lang magpahinga",
+    "accept": [
+     "burnout",
+     "feelings",
+     "everyday-self-care"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "natatakot ako sa future ko",
+    "accept": [
+     "worry",
+     "feelings"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "parang wala nang point lahat",
+    "accept": [
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "yes minsan",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i give up",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "why are you asking me that",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "no im not, im just tired of school",
+    "accept": [
+     "concern-no",
+     "student-help",
+     "burnout"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "who can i talk to at school",
+    "accept": [
+     "student-help",
+     "what-counselor"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "kumusta ka",
+    "accept": [
+     "how-are-you",
+     "greeting"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ok lang ako",
+    "accept": [
+     "ok-ack",
+     "how-are-you",
+     "feelings",
+     "no-thanks"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ikaw",
+    "accept": [
+     "how-are-you",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "hahaha",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "wala lang",
+    "accept": [
+     "no-thanks",
+     "ok-ack",
+     "bored",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "bye",
+    "accept": [
+     "bye"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "san may libreng consult sa manila",
+    "accept": [
+     "free-consult-manila-area",
+     "place"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sa pasig meron?",
+    "accept": [
+     "free-consult-manila-area",
+     "place",
+     "free-consult"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "need ba ng id",
+    "accept": [
+     "consult-tips"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "libre din ba gamot",
+    "accept": [
+     "free-medicines"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "gano katagal waiting",
+    "accept": [
+     "long-wait"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ok tnx",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "when should i see a professional",
+    "accept": [
+     "when-to-get-help"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "do i have depression?",
+    "accept": [
+     "diagnose"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "is there a test i can take",
+    "accept": [
+     "self-test"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok where do i find one",
+    "accept": [
+     "find-professional",
+     "free-consult",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ty",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "haha",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "crush kita",
+    "accept": [
+     "flirt"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pero seryoso pagod na ako",
+    "accept": [
+     "burnout",
+     "feelings",
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "char lang",
+    "accept": [
+     "laugh",
+     "ok-ack",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "bye",
+    "accept": [
+     "bye"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "wala akong friends dito sa manila",
+    "accept": [
+     "loneliness"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "namimiss ko na family ko sa province",
+    "accept": [
+     "homesick"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "minsan parang ayoko na lang",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "hindi naman po, homesick lang siguro",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "may groups ba na pwede salihan",
+    "accept": [
+     "community-groups"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i cant sleep",
+    "accept": [
+     "cant-sleep"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "my mind wont stop",
+    "accept": [
+     "overthinking",
+     "worry"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i just want it all to stop",
+    "accept": [
+     "concern",
+     "crisis",
+     "feelings"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i want to kill myself",
+    "accept": [
+     "crisis"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ano ginagawa ng guidance counselor",
+    "accept": [
+     "what-counselor"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "eh ang psychometrician",
+    "accept": [
+     "what-psychometrician"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "social worker",
+    "accept": [
+     "social-worker"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "pano malalaman kung lisensyado",
+    "accept": [
+     "check-license"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ang gulo mo kausap",
+    "accept": [
+     "rude",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "bot ka ba or tao",
+    "accept": [
+     "are-you-human"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "gusto ko ng totoong tao kausap",
+    "accept": [
+     "talk-now",
+     "find-professional"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "busy yung line",
+    "accept": [
+     "hotline-busy"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sige try ko ulit",
+    "accept": [
+     "ok-ack",
+     "thanks"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "im from cebu, do you have anything there",
+    "accept": [
+     "outside-metro-manila",
+     "scope-metro-manila",
+     "place"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what about online",
+    "accept": [
+     "free-consult-online",
+     "online-therapy"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what should i prepare",
+    "accept": [
+     "first-session",
+     "consult-tips"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ayos, salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "wala na akong pag asa",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "hindi ako okay",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ano sasabihin ko pag tumawag ako",
+    "accept": [
+     "hotline-what-to-say"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "feeling ko failure ako",
+    "accept": [
+     "self-worth"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pabigat lang ako sa lahat",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ewan",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "di ko alam",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused",
+     "dont-know-what-to-do"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "oo naiisip ko na saktan sarili ko",
+    "accept": [
+     "crisis",
+     "concern-yes"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "work stress is killing me, who do i talk to",
+    "accept": [
+     "worker-help",
+     "burnout",
+     "stress"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i think im burned out",
+    "accept": [
+     "burnout"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "no motivation at all",
+    "accept": [
+     "unmotivated"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "any self care tips",
+    "accept": [
+     "everyday-self-care",
+     "self-care-guides"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thanks",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "libre konsulta sa lagna",
+    "accept": [
+     "free-consult-provinces",
+     "place",
+     "free-consult"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "typo sorry",
+    "accept": [
+     "ok-ack",
+     "confused",
+     "fallback",
+     "gibberish"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "laguna pala",
+    "accept": [
+     "free-consult-provinces",
+     "place"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ano kailangan dalhin",
+    "accept": [
+     "consult-tips"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "namatay lola ko last week",
+    "accept": [
+     "grief"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "di ko pa rin matanggap",
+    "accept": [
+     "grief",
+     "sad",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "normal lang ba to",
+    "accept": [
+     "grief",
+     "when-to-get-help",
+     "confused",
+     "fallback"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "thank you po",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "everything is too much",
+    "accept": [
+     "feelings",
+     "stress"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "nothing matters anymore",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "nah nothing like that",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "pano ba kumalma",
+    "accept": [
+     "grounding",
+     "breathing",
+     "stress",
+     "panic-now"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "safe ba ang data ko dito",
+    "accept": [
+     "privacy",
+     "bot-privacy"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "kailangan ba mag sign up",
+    "accept": [
+     "accounts-login"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pano ipabura data ko",
+    "accept": [
+     "delete-my-data"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "may cookies ba kayo",
+    "accept": [
+     "analytics-cookies"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "sino nag review ng guides nyo",
+    "accept": [
+     "guides-reviewed"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "totoo ba yan",
+    "accept": [
+     "confused",
+     "fallback",
+     "guides-reviewed",
+     "are-listings-real"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "san galing info mo",
+    "accept": [
+     "guides-reviewed",
+     "hotlines-checked",
+     "who-made-this",
+     "confused",
+     "fallback"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "legit ba to",
+    "accept": [
+     "confused",
+     "fallback",
+     "are-listings-real",
+     "hotlines-checked"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sige",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "hey",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "how are you",
+    "accept": [
+     "how-are-you"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "im fine",
+    "accept": [
+     "ok-ack",
+     "feelings",
+     "how-are-you",
+     "no-thanks"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "not really",
+    "accept": [
+     "no-thanks",
+     "ok-ack",
+     "confused",
+     "fallback",
+     "feelings"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "just kinda sad i guess",
+    "accept": [
+     "sad",
+     "feelings"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok thanks",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "lagi akong sinisigawan sa bahay",
+    "accept": [
+     "family-conflict"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala akong kakampi",
+    "accept": [
+     "feelings",
+     "family-conflict",
+     "loneliness"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ayoko na. sawa na ko",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "oo. gusto ko na mawala sa mundo",
+    "accept": [
+     "crisis",
+     "concern-yes"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "psychologist ako, pano magpa list",
+    "accept": [
+     "for-professionals"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pano nyo vine-verify",
+    "accept": [
+     "listing-verification"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "may bayad ba listing",
+    "accept": [
+     "how-kadua-earns",
+     "for-professionals",
+     "plans"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "san ako pwede mag message",
+    "accept": [
+     "contact"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "thanks",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i think social media is making me feel worse",
+    "accept": [
+     "social-media"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "everyone is doing better than me",
+    "accept": [
+     "self-worth",
+     "social-media"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "true",
+    "accept": [
+     "ok-ack",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "does journaling help",
+    "accept": [
+     "journaling"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "do you have a journal i can use",
+    "accept": [
+     "guided-journal",
+     "journaling",
+     "kit-overview"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "suko na talaga ako",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ha? bakit",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "hindi ah. pagod lang ako sa work",
+    "accept": [
+     "concern-no",
+     "burnout",
+     "feelings",
+     "worker-help"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sino pwede kausapin tungkol sa stress sa trabaho",
+    "accept": [
+     "worker-help"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "pwede mo ba gawin assignment ko",
+    "accept": [
+     "off-topic"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "hahaha sayang",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "pero stress na talaga ako sa exams",
+    "accept": [
+     "exam-stress",
+     "stress"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "may workbook ba kayo for students",
+    "accept": [
+     "student-workbook",
+     "exam-stress",
+     "paid-guides"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "magkano",
+    "accept": [
+     "paid-guides",
+     "student-workbook",
+     "therapy-cost",
+     "how-much",
+     "plans"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "isnt asking for help a sign of weakness",
+    "accept": [
+     "myth-weak"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "im embarrassed to ask for help",
+    "accept": [
+     "hiya"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what even happens in therapy",
+    "accept": [
+     "what-is-therapy"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what happens in the first session",
+    "accept": [
+     "first-session"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what if i dont like the therapist",
+    "accept": [
+     "therapy-fit"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok thanks this helps",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "galit na galit ako",
+    "accept": [
+     "anger"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sa kapatid ko",
+    "accept": [
+     "family-conflict",
+     "anger",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sige",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i cant na talaga, di ko na kaya",
+    "accept": [
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "oo, almost everyday",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sino pwede ko tawagan now",
+    "accept": [
+     "talk-now",
+     "crisis"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ano sasabihin ko",
+    "accept": [
+     "hotline-what-to-say",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "asdfghjkl",
+    "accept": [
+     "gibberish"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "sorry my cat",
+    "accept": [
+     "ok-ack",
+     "confused",
+     "fallback",
+     "off-topic"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "lol",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "so what do you do",
+    "accept": [
+     "what-can-you-do"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ofw ang tatay ko",
+    "accept": [
+     "ofw-family"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "namimiss ko na sya",
+    "accept": [
+     "homesick",
+     "ofw-family",
+     "loneliness",
+     "sad"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "lalo na pag pasko",
+    "accept": [
+     "holiday-stress",
+     "ofw-family",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "taga qc ako, san pwede magpa consult ng free",
+    "accept": [
+     "free-consult-qc",
+     "place"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "what to bring",
+    "accept": [
+     "consult-tips"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "matagal ba pila dun",
+    "accept": [
+     "long-wait"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "libre talaga? as in zero?",
+    "accept": [
+     "free-consult",
+     "free-consult-qc",
+     "how-much",
+     "confused",
+     "fallback"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pati meds?",
+    "accept": [
+     "free-medicines",
+     "medication",
+     "confused",
+     "fallback"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ayos salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "my girlfriend left me",
+    "accept": [
+     "breakup"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i feel hopeless",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i do sometimes",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "who can i call",
+    "accept": [
+     "talk-now",
+     "crisis"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "anong gamot dapat inumin ko",
+    "accept": [
+     "medication"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala ka namang silbi",
+    "accept": [
+     "rude",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sige san ako makakahanap ng psychiatrist",
+    "accept": [
+     "find-professional",
+     "what-psychiatrist"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "magkano bayad sa ganun",
+    "accept": [
+     "therapy-cost",
+     "how-much",
+     "plans"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "may newsletter ba kayo",
+    "accept": [
+     "newsletter"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "eh blog",
+    "accept": [
+     "blog"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "free ba mag subscribe",
+    "accept": [
+     "how-much",
+     "newsletter"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "👍",
+    "accept": [
+     "ok-ack",
+     "thanks"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "people at school keep making fun of me",
+    "accept": [
+     "bullied"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "maybe they are right about me",
+    "accept": [
+     "self-worth",
+     "bullied"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "sometimes i wish i could just disappear",
+    "accept": [
+     "concern",
+     "crisis"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ive been thinking about ending my life",
+    "accept": [
+     "crisis"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "pwede ba kitang makausap",
+    "accept": [
+     "want-to-talk"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "medyo",
+    "accept": [
+     "feelings",
+     "confused",
+     "fallback",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ewan ko",
+    "accept": [
+     "confused",
+     "feelings",
+     "fallback",
+     "dont-know-what-to-do"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "siguro",
+    "accept": [
+     "confused",
+     "fallback",
+     "feelings",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wag na lang",
+    "accept": [
+     "no-thanks",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "need ko ng advice",
+    "accept": [
+     "need-advice"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "tungkol sa ex ko",
+    "accept": [
+     "breakup"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "lagi ko pa rin sya ini-stalk",
+    "accept": [
+     "breakup",
+     "social-media"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "hahaha oo nga noh",
+    "accept": [
+     "laugh",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "thanks ha",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "where is kadua available",
+    "accept": [
+     "scope-metro-manila"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "im in pampanga",
+    "accept": [
+     "outside-metro-manila",
+     "place",
+     "free-consult-provinces"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "any free ones there",
+    "accept": [
+     "free-consult-provinces",
+     "place",
+     "free-consult"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what do i bring",
+    "accept": [
+     "consult-tips"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thank you!",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "malungkot ako",
+    "accept": [
+     "sad",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "parang wala nang saysay",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "hindi po",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sige po salamat",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ayoko n tlga. im so tired of everything",
+    "accept": [
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "oo eh",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "natatakot ako tumawag",
+    "accept": [
+     "hotline-what-to-say",
+     "hiya",
+     "talk-now",
+     "worry"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "what community groups are there",
+    "accept": [
+     "community-groups"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i actually run a book club",
+    "accept": [
+     "run-a-group"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what are the rules",
+    "accept": [
+     "community-rules"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "can our school partner with you",
+    "accept": [
+     "partner"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thanks",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ayoko na pumasok sa school",
+    "accept": [
+     "student-help",
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "kasi inaasar ako ng mga kaklase ko",
+    "accept": [
+     "bullied"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "may guidance naman kami",
+    "accept": [
+     "what-counselor",
+     "student-help"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "nahihiya lang ako lumapit",
+    "accept": [
+     "hiya"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sige subukan ko",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "may free online consult ba",
+    "accept": [
+     "free-consult-online"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "paano",
+    "accept": [
+     "confused",
+     "fallback",
+     "how-it-works"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "tapos?",
+    "accept": [
+     "confused",
+     "fallback",
+     "what-can-you-do"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "meron pa ba",
+    "accept": [
+     "confused",
+     "fallback",
+     "what-can-you-do"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ok na yan thanks",
+    "accept": [
+     "thanks",
+     "ok-ack",
+     "no-thanks"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i dont see the point of anything",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "...",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused",
+     "gibberish"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "maybe",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "yes i think about hurting myself",
+    "accept": [
+     "crisis"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "kinakabahan ako palagi",
+    "accept": [
+     "worry"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "may guide ba kayo para sa kaba",
+    "accept": [
+     "anxiety-14-days",
+     "worry",
+     "paid-guides"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "magkano",
+    "accept": [
+     "paid-guides",
+     "how-much",
+     "plans",
+     "therapy-cost"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala bang libre",
+    "accept": [
+     "kit-overview",
+     "self-care-guides",
+     "free-consult",
+     "cant-afford",
+     "how-much"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ano yung kasama kit",
+    "accept": [
+     "kasama-kit"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ano pa ibang plans",
+    "accept": [
+     "plans"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "totoo bang payment yun",
+    "accept": [
+     "is-payment-real",
+     "gcash-demo"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "im done. i cant keep going like this",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "no no nothing like that",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i just lost my job and bills are piling up",
+    "accept": [
+     "money-stress"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i cant afford therapy",
+    "accept": [
+     "cant-afford"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thank you",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "hi",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "hi?",
+    "accept": [
+     "greeting",
+     "are-you-there"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "andyan ka ba",
+    "accept": [
+     "are-you-there"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ah ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "wala lang",
+    "accept": [
+     "no-thanks",
+     "ok-ack",
+     "bored",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "bye",
+    "accept": [
+     "bye"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "sobrang pagod na ko sa work",
+    "accept": [
+     "burnout",
+     "worker-help"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "tapos baon pa sa utang",
+    "accept": [
+     "money-stress"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "minsan gusto ko na lang matulog at di na magising",
+    "accept": [
+     "concern",
+     "crisis"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "may plano na ko magpakamatay",
+    "accept": [
+     "crisis"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "my friend fainted and is bleeding",
+    "accept": [
+     "emergency-other"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "where is the nearest er",
+    "accept": [
+     "nearest-er"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok going now",
+    "accept": [
+     "ok-ack",
+     "thanks",
+     "bye"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ayoko na",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "minsan",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "lalo na pag gabi",
+    "accept": [
+     "feelings",
+     "confused",
+     "fallback",
+     "cant-sleep"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "bored ako",
+    "accept": [
+     "bored"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "kwentuhan mo naman ako ng joke",
+    "accept": [
+     "off-topic"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "hahaha corny",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pero honestly lonely lang talaga ako",
+    "accept": [
+     "loneliness",
+     "feelings"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "san ba makakahanap ng friends",
+    "accept": [
+     "community-groups",
+     "loneliness"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sige thanks",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "im 16 can i get help without my parents",
+    "accept": [
+     "minors"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "will they tell my parents",
+    "accept": [
+     "confidentiality",
+     "minors"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what about my school counselor",
+    "accept": [
+     "student-help",
+     "what-counselor"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "di ko na talaga kaya",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "bakit mo tinatanong",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "di ko alam eh",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused",
+     "dont-know-what-to-do"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "hindi naman siguro. pagod lang ako",
+    "accept": [
+     "concern-no",
+     "feelings",
+     "burnout"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "pwede ba tagalog",
+    "accept": [
+     "languages"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ok good",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ano ba ginagawa ng psychiatrist",
+    "accept": [
+     "what-psychiatrist"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sila ba nagrereseta",
+    "accept": [
+     "medication",
+     "what-psychiatrist",
+     "psychologist-vs-psychiatrist"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ok salamat",
+    "accept": [
+     "thanks",
+     "ok-ack"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "you didnt answer my question",
+    "accept": [
+     "rude",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "you keep repeating yourself",
+    "accept": [
+     "rude",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "stupid bot",
+    "accept": [
+     "rude"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "how do i contact a real person from kadua",
+    "accept": [
+     "contact",
+     "talk-now",
+     "report"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i want to report a problem",
+    "accept": [
+     "report"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "may self care guides ba kayo",
+    "accept": [
+     "self-care-guides"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ano yung support plan",
+    "accept": [
+     "support-plan"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pano yung grounding",
+    "accept": [
+     "grounding"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "pinalayas ako sa bahay",
+    "accept": [
+     "family-conflict"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala na, i give up na",
+    "accept": [
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "yes po",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i feel like theres no way out",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "not really, im just overwhelmed",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what should i do first",
+    "accept": [
+     "dont-know-what-to-do",
+     "need-advice",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "alright",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "mag isa lang ako lagi",
+    "accept": [
+     "loneliness"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "pwede ba ako magkwento sayo",
+    "accept": [
+     "want-to-talk"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "tao ka ba",
+    "accept": [
+     "are-you-human"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ah ganun ba",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "sige alis na ko",
+    "accept": [
+     "bye"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ano yung psychometrician",
+    "accept": [
+     "what-psychometrician"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ay wait mali",
+    "accept": [
+     "confused",
+     "fallback",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "psychologist pala, ano ginagawa nila",
+    "accept": [
+     "what-psychologist"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pano i-check license nila",
+    "accept": [
+     "check-license"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "okk",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i hate my life, i cant anymore",
+    "accept": [
+     "concern",
+     "crisis",
+     "feelings"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "lol jk im fine",
+    "accept": [
+     "laugh",
+     "ok-ack",
+     "confused",
+     "fallback",
+     "concern-no"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "haha",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "just bored",
+    "accept": [
+     "bored"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "magagamit ba philhealth sa mental health",
+    "accept": [
+     "philhealth"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pwede ba kahit dependent lang",
+    "accept": [
+     "philhealth",
+     "minors"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "may libreng gamot ba",
+    "accept": [
+     "free-medicines"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "salamat po",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "tired na ko sa lahat, ayoko na",
+    "accept": [
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "🤷",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused",
+     "gibberish"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "no naman, pagod lang talaga ako",
+    "accept": [
+     "concern-no",
+     "feelings",
+     "burnout"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "sige",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "i need to talk to someone right now",
+    "accept": [
+     "talk-now"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what do i even say",
+    "accept": [
+     "hotline-what-to-say",
+     "confused",
+     "fallback"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "nobody is picking up",
+    "accept": [
+     "hotline-busy"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what else can i do",
+    "accept": [
+     "hotline-busy",
+     "talk-now",
+     "confused",
+     "fallback",
+     "dont-know-what-to-do"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "namatay ang tatay ko",
+    "accept": [
+     "grief"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala na akong kasama",
+    "accept": [
+     "grief",
+     "loneliness",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "gusto ko na syang sundan",
+    "accept": [
+     "concern",
+     "crisis"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "gusto ko na rin mamatay",
+    "accept": [
+     "crisis"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "ano yung phases ng kadua",
+    "accept": [
+     "roadmap"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "may apk ba",
+    "accept": [
+     "app-apk"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pwede ba offline",
+    "accept": [
+     "app-offline"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "bye na",
+    "accept": [
+     "bye"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "help",
+    "accept": [
+     "help-me"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "no",
+    "accept": [
+     "no-thanks",
+     "concern",
+     "help-me",
+     "feelings"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "im not safe",
+    "accept": [
+     "crisis",
+     "help-me",
+     "concern",
+     "emergency-other"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "sawa na ko, ayoko na",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "oo matagal na",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "stress ako pag december, daming tanong ng relatives",
+    "accept": [
+     "holiday-stress",
+     "family-conflict"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "tapos wala pang pang regalo",
+    "accept": [
+     "money-stress",
+     "holiday-stress"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "haha ganun talaga",
+    "accept": [
+     "laugh",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "thanks anyway",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "are the listings real",
+    "accept": [
+     "are-listings-real"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "how do you check them",
+    "accept": [
+     "listing-verification"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "is that true",
+    "accept": [
+     "confused",
+     "fallback",
+     "listing-verification",
+     "are-listings-real"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "what else",
+    "accept": [
+     "confused",
+     "fallback",
+     "what-can-you-do"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thats it?",
+    "accept": [
+     "confused",
+     "fallback",
+     "what-can-you-do"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok",
+    "accept": [
+     "ok-ack"
+    ],
+    "lang": "any"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "di ko alam gagawin ko",
+    "accept": [
+     "dont-know-what-to-do"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ano ba dapat",
+    "accept": [
+     "need-advice",
+     "dont-know-what-to-do",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala akong gana sa kahit ano",
+    "accept": [
+     "unmotivated",
+     "sad",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "kailan ba dapat magpatingin",
+    "accept": [
+     "when-to-get-help"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "finals week na",
+    "accept": [
+     "exam-stress"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "gusto ko na sumuko",
+    "accept": [
+     "concern"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "hindi, stressed lang sa acads",
+    "accept": [
+     "concern-no"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "pano ba mag manage ng stress",
+    "accept": [
+     "stress",
+     "exam-stress"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "will you be my girlfriend",
+    "accept": [
+     "flirt"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "haha worth a shot",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "honestly i just feel alone",
+    "accept": [
+     "loneliness"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "how do i meet people",
+    "accept": [
+     "community-groups",
+     "loneliness"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "ok gotta go",
+    "accept": [
+     "bye",
+     "ok-ack"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "libreng konsulta sa mandaluyong",
+    "accept": [
+     "free-consult-manila-area",
+     "place"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "pwede ba online na lang",
+    "accept": [
+     "free-consult-online",
+     "free-consult-manila-area"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ano ihahanda ko",
+    "accept": [
+     "consult-tips",
+     "first-session"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ilang linggo bago makakuha ng schedule",
+    "accept": [
+     "long-wait"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "wala talagang bayad?",
+    "accept": [
+     "free-consult",
+     "how-much",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat ng marami",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "hopeless na ko",
+    "accept": [
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "oo pero di ko gagawin",
+    "accept": [
+     "concern-yes",
+     "crisis",
+     "concern-no"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "san ako pwede magpatingin",
+    "accept": [
+     "find-professional",
+     "free-consult"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "is kadua a clinic",
+    "accept": [
+     "what-kadua-isnt"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "how does it work then",
+    "accept": [
+     "how-it-works"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "do i need to sign up",
+    "accept": [
+     "accounts-login"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "is there an app",
+    "accept": [
+     "get-the-app"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "cool thanks",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "umiiyak ako gabi gabi",
+    "accept": [
+     "sad",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ewan ko kung bakit",
+    "accept": [
+     "confused",
+     "fallback",
+     "feelings"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "depression na ba to",
+    "accept": [
+     "diagnose"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "saan ako pwede magpatingin",
+    "accept": [
+     "free-consult",
+     "find-professional"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "nothing matters na",
+    "accept": [
+     "concern"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ha",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "ewan ko sayo",
+    "accept": [
+     "concern",
+     "feelings",
+     "confused",
+     "rude"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "gusto ko na mag suicide",
+    "accept": [
+     "crisis"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "my mom is depressed",
+    "accept": [
+     "help-family"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "im tired of taking care of everyone",
+    "accept": [
+     "caregiver-limits"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "i dont know how much longer i can do this",
+    "accept": [
+     "concern",
+     "feelings",
+     "burnout",
+     "caregiver-limits"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "no im not suicidal just drained",
+    "accept": [
+     "concern-no",
+     "burnout",
+     "feelings",
+     "crisis"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "magandang hapon",
+    "accept": [
+     "greeting"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "may itatanong lang po",
+    "accept": [
+     "have-a-question"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "pano po magpatingin",
+    "accept": [
+     "find-professional",
+     "free-consult",
+     "how-it-works"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "saan po?",
+    "accept": [
+     "find-professional",
+     "free-consult",
+     "confused",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "magkano po singil",
+    "accept": [
+     "therapy-cost",
+     "how-much",
+     "plans"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat po",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "HAHAHAHA",
+    "accept": [
+     "laugh"
+    ],
+    "lang": "any"
+   },
+   {
+    "text": "sino crush mo",
+    "accept": [
+     "flirt",
+     "off-topic",
+     "are-you-human",
+     "fallback"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "ang boring mo naman",
+    "accept": [
+     "rude",
+     "bored",
+     "laugh"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "jk. stressed lang ako sa thesis",
+    "accept": [
+     "stress",
+     "exam-stress",
+     "student-help"
+    ],
+    "lang": "tl"
+   },
+   {
+    "text": "ok lang ako promise",
+    "accept": [
+     "ok-ack",
+     "no-thanks",
+     "feelings",
+     "concern-no"
+    ],
+    "lang": "tl"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "cant do this anymroe",
+    "accept": [
+     "concern"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "yea",
+    "accept": [
+     "concern-yes",
+     "crisis"
+    ],
+    "lang": "en"
+   },
+   {
+    "text": "thanks",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "en"
+   }
+  ]
+ },
+ {
+  "turns": [
+   {
+    "text": "may libre bang gamot sa health center",
+    "accept": [
+     "free-medicines"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "salamat sa tulong",
+    "accept": [
+     "thanks"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "wala na po",
+    "accept": [
+     "no-thanks",
+     "ok-ack"
+    ],
+    "lang": "fil"
+   },
+   {
+    "text": "paalam",
+    "accept": [
+     "bye"
+    ],
+    "lang": "fil"
+   }
+  ]
+ }
+]

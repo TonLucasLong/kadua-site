@@ -69,7 +69,7 @@ def leadins(body):
 
     def card(m):
         items = re.findall(r"<p><strong>([^<]{1,70})</strong>(.*?)</p>", m.group(1), flags=re.S)
-        cells = "".join(f'<div class="leadin"><h3>{t.strip().rstrip(".:")}</h3><p>{rest.strip().lstrip(".:").strip()}</p></div>' for t, rest in items)
+        cells = "".join(f'<div class="leadin"><h2 class="leadin__h">{t.strip().rstrip(".:")}</h2><p>{rest.strip().lstrip(".:").strip()}</p></div>' for t, rest in items)
         return f'<div class="leadins">{cells}</div>'
     return pat.sub(card, body)
 
@@ -155,7 +155,7 @@ def enhance(h, toc=True, label="In this post"):
     for title, body in grouped:
         if title == "__cards__":
             sid = slugify(body[0][0])
-            cells = "".join(f'<div class="leadin"><h3>{tt}</h3>{bb.strip()}</div>' for tt, bb in body)
+            cells = "".join(f'<div class="leadin"><h2 class="leadin__h">{tt}</h2>{bb.strip()}</div>' for tt, bb in body)
             out.append(f'<div class="leadins leadins--sec" id="{sid}">{cells}</div>')
             names = [text_of(tt) for tt, _ in body]
             toc_items.append((sid, f"{names[0]}, {names[1].lower()}, and more"))
