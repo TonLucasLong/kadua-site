@@ -1,0 +1,200 @@
+{
+ "need-a-friend": {
+  "a_tl": "I'm really glad sinabi mo 'yan out loud. Automated helper lang ako, so hindi ako pwedeng maging friend gaya ng isang tao, pero matutulungan kitang makahanap ng people. One small step today: i-message mo 'yung taong dati mong kausap, kahit \"hi, naalala kita\" lang. Mas madaling magka-new friends sa groups na about sa bagay na enjoy mo, kasi hindi pag-uusap 'yung main point. At kung mabigat ngayong gabi, may real people sa hotlines na kakausap sa'yo, 24/7, free.",
+  "chip_fil": "Kailangan ko ng kaibigan",
+  "chip_tl": "I need a friend"
+ },
+ "gaby-name": {
+  "a_tl": "I'm **Gaby**, 'yung guide ng Kadua. Program ako na may set answers, hindi tao at hindi AI, kaya hindi talaga ako nakakapakinig gaya ng isang friend. Ang kaya ko: dalhin ka agad sa tamang help, like hotlines, free consults, at self-care guides. Ano'ng kailangan mo?",
+  "chip_fil": "Sino ka?",
+  "chip_tl": "Who are you?"
+ },
+ "gaby-what": {
+  "a_tl": "May nag-guess na pig, cat, o piggy bank, and okay lang sa'kin lahat. 'Yung sprout sa ulo ko ang real point: lumalaki ang things one small step at a time. 'Yan ang buong idea ng Kadua, **kasama sa bawat hakbang**. So, kumusta ka?",
+  "chip_fil": "Ano ka?",
+  "chip_tl": "Ano ka ba?"
+ },
+ "gaby-love": {
+  "a_tl": "Ang sweet mo. Pero program lang ako, kaya hindi kita ma-care back the way you deserve. Kung naghahanap ka ng closeness ngayon, mas better ang real person kaysa sa'kin: friend, family, isang group, o 'yung hotlines kung mabigat ang gabi mo.",
+  "chip_fil": "Gusto kita, Gaby",
+  "chip_tl": "Like kita, Gaby"
+ },
+ "bot-missed": {
+  "a_tl": "Sorry, mali ako dun. Naka-write na in advance 'yung answers ko, kaya may nami-miss ako. Try mong sabihin in a different way, o pumili ka sa baba. Kung kailangan mo ng taong talagang makakaintindi, kaya 'yan ng mga tao sa hotlines, 24/7.",
+  "chip_fil": "Hindi 'yan",
+  "chip_tl": "Hindi 'yan 'yon"
+ },
+ "call-me": {
+  "a_tl": "Hindi ako nakakatawag o nakaka-receive ng calls. Program lang ako sa loob ng browser mo. Pero real people, kaya nila, any hour, at hindi mo kailangan ng tamang words para mag-start:",
+  "chip_fil": "Puwede mo ba akong tawagan?",
+  "chip_tl": "Pwede mo ba ako i-call?"
+ },
+ "hug": {
+  "a_tl": "Sending one your way, as much as kaya ng isang program. Pero mas nakakatulong ang real hug. May tao ka bang pwedeng samahan today? Kung wala, nakaka-calm din ng body ang warm drink, kumot, o kamay sa dibdib habang dahan-dahan kang nag-e-exhale.",
+  "chip_fil": "Kailangan ko ng yakap",
+  "chip_tl": "Need ko ng hug"
+ },
+ "feel-better": {
+  "a_tl": "Really glad ako na medyo gumaan. Itabi mo malapit 'yung nakatulong. Nandito 'yung guides anytime, pati itong chat. Be gentle sa sarili mo for the rest of today.",
+  "chip_fil": "Gumaan na ang pakiramdam ko",
+  "chip_tl": "Feeling better na ako"
+ },
+ "im-fine": {
+  "a_tl": "Okay. At kung 'yung \"fine\" ay may tinatakpang mas mabigat, pwede mong sabihin dito anytime. Hindi kailangang neat 'yung pagkakasabi.",
+  "chip_fil": "Ayos lang ako",
+  "chip_tl": "Okay lang ako"
+ },
+ "failed": {
+  "a_tl": "Masakit bumagsak, at okay lang na maramdaman mo muna 'yan for a while. Isang moment lang ang one result, hindi ang buong story mo. Maraming nagre-retake, nagsi-shift, at nakakarating pa rin kung saan sila papunta. Pag ready ka na: alamin kung saan nagkamali, tanungin mo 'yung teacher o adviser mo kung ano'ng options mo, at sabihin mo sa isang taong trusted mo. Kung magiging mahirap sa bahay after ng news na 'to, matutulungan ka ng hotlines mag-plan kung ano'ng sasabihin.",
+  "chip_fil": "Bumagsak ako",
+  "chip_tl": "Bumagsak ako"
+ },
+ "bullying": {
+  "a_tl": "Hindi mo kasalanan na binu-bully ka, at hindi mo kailangang tiisin lang. Mag-save ng proof: screenshots, dates, names. Sabihin mo sa adult na trusted mo, like teacher o guidance counselor mo. Sa elementary at high school, required ng batas (RA 10627) na may anti-bullying policy ang schools at umaksyon sila sa reports. Online, i-block at i-report ang account. Kung may nagbabantang saktan ka, sabihin mo sa isang adult today o tumawag sa **911**.",
+  "chip_fil": "Binu-bully ako",
+  "chip_tl": "Binu-bully ako"
+ },
+ "relationship": {
+  "a_tl": "Kayang i-take over ng relationship problems ang lahat. Ilang honest checks: Safe ka ba? Kaya mo bang mag-no nang walang takot? Malaya ka bang makita ang friends at family mo? Kung no ang kahit isang sagot, more than a rough patch na 'yan, at deserve mo ng support. Kung sinaktan o pinagbantaan ka, tumawag sa **911**. Kung away at hurt feelings, try one calm talk tungkol sa isang issue lang, sa time na pareho kayong hindi galit. Matutulungan ka ng counselor i-sort out kung ano'ng gusto mo.",
+  "chip_fil": "Problema sa relasyon",
+  "chip_tl": "Relationship problems"
+ },
+ "friends": {
+  "a_tl": "Masakit ang friend problems, minsan higit pa sa inaamin ng tao. Kung may away, madalas nagbubukas ng door ang short, honest message: \"Na-miss kita. Pwede ba tayong mag-usap?\" Kung lagi kang naiiwan, baka time na para humanap ng people na pareho mo ng hilig. Pwedeng fresh start ang isang club, team, o group. Hindi ibig sabihin na may mali sa'yo kapag feeling mo left out ka.",
+  "chip_fil": "Problema sa kaibigan",
+  "chip_tl": "Friend problems"
+ },
+ "parent-pressure": {
+  "a_tl": "Mabigat dalhin 'yung hopes ng parents mo on top ng sarili mong hopes. Maraming Filipino parents ang nagpu-push kasi nag-aalala sila, hindi kasi hindi ka nila mahal, pero hindi pa rin nun pinapagaan 'yung pressure. Try one calm talk: ano'ng gusto mo, bakit, at isang small step na makikita nila. Magsama ng trusted adult kung makakatulong, like tita, teacher, o guidance counselor mo. Kung nauuwi ang sigawan sa pananakit o threats, hindi 'yon okay: tumawag sa **911** o sa hotlines.",
+  "chip_fil": "Pressure mula sa magulang",
+  "chip_tl": "Pressure galing sa parents"
+ },
+ "parents-separating": {
+  "a_tl": "Kapag naghihiwalay o laging nag-aaway ang parents mo, parang gumagalaw ang lupa. Hindi mo kasalanan ang choices at away nila, at hindi mo job na ayusin 'yon. Keep one steady thing para sa sarili mo: school, isang friend, isang routine. Sabihin mo sa adult na wala sa sitwasyon kung ano'ng nangyayari. Kung nagiging physical ang away o hindi ka safe sa bahay, tumawag sa **911**.",
+  "chip_fil": "Naghihiwalay ang magulang ko",
+  "chip_tl": "Naghihiwalay parents ko"
+ },
+ "work-trouble": {
+  "a_tl": "Nakaka-drain ang bad workplace kahit day off mo. Isulat mo 'yung nangyayari with dates, at keep it factual. Alamin ang basics: para sa karamihan ng employees, protected ng batas ang overtime pay at weekly rest day, at tumatanggap ng complaints ang DOLE. Bago ka mag-resign, i-list mo kung ano'ng kailangan mo sa next job at gaano katagal tatagal ang savings mo. Kung inuuwi mo gabi-gabi ang work stress, may kausapin ka. Baka covered 'yan ng HMO o EAP mo.",
+  "chip_fil": "Problema sa trabaho",
+  "chip_tl": "Problema sa work"
+ },
+ "job-loss": {
+  "a_tl": "Ang pagkawala ng work, niyayanig lahat: pera, routine, at tingin mo sa sarili mo. Wala 'yang sinasabi tungkol sa worth mo. This week: i-list ang fixed costs mo, itanong ang final pay at certificate of employment mo, at sabihin sa isang tao para hindi mo 'to dinadala mag-isa. Keep a simple daily routine; mas okay ang job hunting kapag may routine. Kung humihigpit na, matuturo ka ng social welfare office ng city o municipality mo sa assistance.",
+  "chip_fil": "Nawalan ako ng trabaho",
+  "chip_tl": "Nawalan ako ng work"
+ },
+ "career-confusion": {
+  "a_tl": "Normal lang na hindi mo pa alam, 17 ka man o 30. Try mo 'to: isulat ang three things na enjoy mo, three na magaling ka, at three na pambayad ng bills, tapos hanapin kung saan sila nag-o-overlap. Kausapin ang dalawang tao na may work na curious ka. Madalas may free interest tests ang guidance o career office n'yo. Door lang ang course, hindi life sentence. Maraming nagsi-shift at okay pa rin sila.",
+  "chip_fil": "Hindi ko alam ang landas ko",
+  "chip_tl": "Di ko alam ang path ko"
+ },
+ "cant-focus": {
+  "a_tl": "Mahirap mag-focus kapag puno ang isip mo o off ang tulog mo. Try mo: one task, nasa ibang room ang phone, 20-minute timer, tapos 5-minute break. Isulat sa papel 'yung mga ligaw na thoughts instead na habulin sila. I-check ang basics: tulog, tubig, pagkain. Kung most of your life ka nang hirap mag-focus, hindi lang lately, ma-a-assess 'yan nang maayos ng psychiatrist o psychologist.",
+  "chip_fil": "Hindi ako makapag-focus",
+  "chip_tl": "Di ako maka-focus"
+ },
+ "lgbtq": {
+  "a_tl": "Walang mali sa'yo. Kung sino ka at kung sino ang mahal mo ay hindi illness, at deserve mo ng care na ganun ang tingin. Hindi mo kailangang mag-come out kahit kanino hangga't hindi safe. Safety mo muna, lalo na kung umaasa ka sa family para sa bahay o tuition. Humanap muna ng isang safe na tao. Pag naghahanap ka ng professional, okay lang itanong agad kung LGBTQ+ affirming sila. Kung nagiging unsafe sa bahay, tumawag sa **911** o sa hotlines.",
+  "chip_fil": "Ako at ang LGBTQ+",
+  "chip_tl": "LGBTQ+ and me"
+ },
+ "body-eating": {
+  "a_tl": "Mahalaga kung ano'ng nararamdaman mo about sa katawan mo at sa food, at hindi mo kailangang labanan 'to mag-isa. Ang pag-skip ng meals, pagsuka nang sinasadya, o pagkain hanggang sumama ang pakiramdam mo ay signs na kailangan mo na ng help soon. Pwede nitong saktan ang puso at katawan mo kahit mukha kang okay. Please magpatingin sa doctor o health center mo, at sa psychiatrist o psychologist para sa thoughts sa likod nito. Kung nahihilo ka, masakit ang dibdib mo, o madalas kang nagsusuka, pumunta sa ER.",
+  "chip_fil": "Pagkain at katawan ko",
+  "chip_tl": "Food at ang body ko"
+ },
+ "addiction": {
+  "a_tl": "Gets na gumagamit ka ng something para maka-cope kapag mabigat ang buhay, pero kapag hindi mo na ma-cut back, time na para sa backup. Magsimula sa pag-notice kung kailan ito nangyayari: 'yung oras, lugar, feeling. Sabihin sa isang taong trusted mo, at lumayo ka rito: i-delete ang app, huwag magdala ng extra cash, skip muna ang inuman. Makakatulong ang doctor o psychiatrist. Kung araw-araw kang heavy drinking, huwag biglang tumigil mag-isa; kumuha muna ng medical advice, kasi pwedeng delikado ang withdrawal.",
+  "chip_fil": "Di ko mapigilan (alak, sugal...)",
+  "chip_tl": "Can't stop (inom, sugal...)"
+ },
+ "trauma": {
+  "a_tl": "Totoo 'yung nangyari sa'yo, at may sense ang reaction ng isip mo. Common ang flashbacks at nightmares after ng nakakatakot na experience. Kapag dumating ang isa, i-ground mo ang sarili mo: paa sa sahig, mag-name ng five things na nakikita mo, dahan-dahang mag-exhale. Very treatable ang trauma with the right professional, at may free consults. Kung may danger ngayon, o nasa paligid mo pa 'yung nanakit sa'yo, tumawag sa **911**.",
+  "chip_fil": "May masamang nangyari sa akin",
+  "chip_tl": "May nangyaring masama sa'kin"
+ },
+ "guilt": {
+  "a_tl": "Useful ang guilt kapag may tinuturo itong kaya mong ayusin, at cruel kapag paikot-ikot lang. Tanungin mo sarili mo: may isang bagay ba akong magagawa para itama 'to, like apology o pagbabago? Kung oo, gawin mo 'yung isang bagay na 'yon. Kung wala, isulat mo 'yung sasabihin mo sa friend na gumawa ng pareho, tapos basahin mo na parang para sa'yo. Kung ilang linggo ka nang hindi makatulog o makakain dahil dito, may kausapin ka.",
+  "chip_fil": "Nakokonsensya ako",
+  "chip_tl": "Guilty ako"
+ },
+ "pregnancy": {
+  "a_tl": "Ang bigat niyan, at gets na natatakot ka. Hindi mo kailangang i-decide lahat ngayong gabi. Magpa-check sa health center o sa OB para alam mo kung nasaan ka na at makapag-start ka ng care; pwedeng mag-prenatal checkup sa barangay health center n'yo. Sabihin sa isang adult na trusted mo, at kung feeling mo unsafe sabihin sa family, i-plan mo muna 'yan kasama ang counselor o ang hotlines.",
+  "chip_fil": "Baka buntis ako",
+  "chip_tl": "Baka pregnant ako"
+ },
+ "new-parent": {
+  "a_tl": "Totoo 'yung pagod ng new parent, pati 'yung feelings na kasama nito. Maraming parents ang nalulungkot o anxious after manganak. Kung lumampas na ng two weeks, o numb ka sa baby, hindi ka makatulog kahit tulog ang baby, o may scary thoughts ka, sabihin mo sa OB, pediatrician, o health center mo. Common at treatable ang postpartum depression. Pakiusapan mo ang isang tao na i-take ang isang feeding o isang gabi para makapagpahinga ka. Kung feeling mo sobra na, o natatakot ka sa thoughts mo, tumawag sa **1553** anytime, o sa **911** kung emergency.",
+  "chip_fil": "Bagong magulang, nahihirapan",
+  "chip_tl": "New parent, nahihirapan"
+ },
+ "run-away": {
+  "a_tl": "Kapag gusto mong umalis, kadalasan ibig sabihin sobrang bigat o unsafe sa bahay ngayon. Bago ka pumunta kahit saan, isipin mo kung saan ka matutulog tonight at sino ang makakaalam kung nasaan ka. Mas delikado kung aalis ka nang walang plan. Kung may nananakit sa'yo sa bahay, tumawag sa **911** o sa hotlines para matulungan kang humanap ng safe na lugar. Kung away at pressure, pwede kang mabigyan ng breathing room ng bahay ng kamag-anak o ng usap sa guidance counselor mo.",
+  "chip_fil": "Gusto kong umalis ng bahay",
+  "chip_tl": "Gusto kong umalis sa bahay"
+ },
+ "peer-pressure": {
+  "a_tl": "Pwede kang mag-no, at hindi mo kailangan ng mahabang reason. Nakakatulong ang short lines: \"Pass muna ako,\" \"Ayoko, salamat,\" o idahilan ang ibang bagay, like \"may lakad ako bukas.\" Stay malapit sa mga taong kakampi mo, at may sarili kang way pauwi. Kaya ng real friends tanggapin ang no. Kung may pumipilit sa'yo sa sexual o physical na bagay, hindi na 'yon pressure, abuse na 'yon: tumawag sa **911**.",
+  "chip_fil": "Pressure mula sa barkada",
+  "chip_tl": "Pressure galing sa friends"
+ },
+ "crush-ghosted": {
+  "a_tl": "Masakit 'yan, at okay lang malungkot about it. Kapag hindi ka pinili o bigla siyang nag-quiet, madalas mas about 'yon sa pinagdadaanan niya kaysa sa worth mo. Ilang days muna na hindi mo chine-check 'yung profile niya, at mag-spend time with people na masaya na nandiyan ka. Kung paulit-ulit pa rin sa isip mo after ilang weeks, isulat mo. Nakakatulong 'yon para ma-file away ng isip mo.",
+  "chip_fil": "Na-ghost o na-reject",
+  "chip_tl": "Na-ghost o na-reject"
+ },
+ "disaster": {
+  "a_tl": "After ng bagyo, baha, sunog, o lindol, normal lang na nanginginig ka, magugulatin, numb, o hindi makatulog for a while. Safety at basics muna: tuyong lugar, pagkain, tubig, at magkakasama ang family. May relief at evacuation help ang barangay mo at ang DSWD. Pag-usapan ang nangyari kasama ang mga nakaranas din nito. Kung malakas pa rin ang takot o puyat after ilang weeks, makakatulong ang free consult.",
+  "chip_fil": "Pagkatapos ng bagyo, baha, sunog",
+  "chip_tl": "After ng bagyo, baha, o sunog"
+ },
+ "facilities": {
+  "a_tl": "May checked list ang Kadua ng mga lugar na nagbibigay ng **free** mental health consultations, kasama kung paano mag-book, para kanino ito free, at kailan namin huling na-check. Sabihin mo ang city mo at ipapakita ko ang pinakamalapit, o buksan mo ang map. Para sa private na psychiatrist o psychologist, sa directory ka mag-start.",
+  "chip_fil": "Mga mental health facility",
+  "chip_tl": "Mental health facilities"
+ },
+ "greeting": {
+  "a_tl": "Hi! Ano'ng nasa isip mo? Okay na kahit few words lang.",
+  "chip_fil": "Mag-hi",
+  "chip_tl": "Say hi"
+ },
+ "are-you-human": {
+  "a_tl": "Hindi, hindi ako tao. Ako si Gaby, ang **automated helper** ng Kadua na may set answers, hindi counselor at hindi AI. Walang napapadala kahit saan sa tina-type mo dito. Kung gusto mong makausap ang real person ngayon, may staff ang hotlines 24/7.",
+  "chip_fil": "Totoong tao ka ba?",
+  "chip_tl": "Real person ka ba?"
+ },
+ "privacy": {
+  "a_tl": "Ang Kadua ay **hindi nagko-collect ng data mo**. Walang accounts, walang analytics, walang cookies, at demos lang ang forms sa build na 'to kaya walang sine-send. May ilang settings na naka-save lang sa sarili mong device, at pwede mo silang i-clear sa privacy page. Sumusunod ang Kadua sa Data Privacy Act of 2012.",
+  "chip_fil": "Privacy at data ko",
+  "chip_tl": "Privacy at data ko"
+ },
+ "delete-my-data": {
+  "a_fil": "Walang hawak na kahit ano tungkol sa iyo ang Kadua, kaya wala kaming mabubura sa panig namin. Ang na-save ng site sa sarili mong device (theme, demo purchases, demo bookings, progress sa pagbabasa), mabubura mo gamit ang isang button sa privacy page.",
+  "a_tl": "Walang hawak ang Kadua na kahit ano about sa'yo, so wala kaming ide-delete sa side namin. 'Yung na-save ng site sa sarili mong device (theme, demo purchases, demo bookings, reading progress), pwede mong i-wipe with one button sa privacy page.",
+  "chip_fil": "Burahin ang data ko",
+  "chip_tl": "I-delete ang data ko"
+ },
+ "analytics-cookies": {
+  "a_fil": "Wala. Ang Kadua ay **walang analytics at walang cookies**. Kung magbabago man iyon, mauunang magbago ang privacy page.",
+  "a_tl": "Wala. Ang Kadua ay **walang analytics at walang cookies**. Kung mag-change man 'yan, mauunang ma-update ang privacy page.",
+  "chip_fil": "Cookies at pag-track",
+  "chip_tl": "Cookies at tracking"
+ },
+ "accounts-login": {
+  "a_fil": "Hindi kailangan ng account. Nabubuksan ang lahat sa Kadua nang hindi nagsa-sign in, at walang kinokolektang kahit ano tungkol sa iyo.",
+  "a_tl": "No account needed. Lahat sa Kadua, nabubuksan kahit hindi ka nagsa-sign in, at walang kinokolekta tungkol sa'yo.",
+  "chip_fil": "Kailangan ko ba ng account?",
+  "chip_tl": "Need ko ba ng account?"
+ },
+ "sad": {
+  "a_tl": "Thanks at sinabi mo. Nangyayari talaga ang low days, at nakakatulong ang small things: daylight, maikling walk, isang message sa taong trusted mo. Kung two weeks na o higit pa, most days, at off ang tulog mo o wala kang gana sa mga bagay, kumausap ka ng professional. Kung feeling mo sobrang bigat na, may makikinig sa'yo sa **1553**, 24/7.",
+  "chip_fil": "Malungkot ako",
+  "chip_tl": "Feeling low ako"
+ },
+ "__longChat": {
+  "a_tl": "Medyo matagal na tayong nag-uusap, at glad ako na nag-stay ka. Pero kailangan kong maging honest sa'yo: program lang ako, kaya kaya kong ituro ang way pero hindi kita talaga kayang pakinggan. Deserve mo ng real person na kaya 'yon. Nagbibigay ng **free** mental health consultations ang mga lugar na 'to:",
+  "near_tl": "Pinakamalapit sa {place} sa checked list namin:",
+  "after_a_tl": "Kung mas gusto mong may makausap tonight, sumasagot ang hotlines 24/7: **NCMH 1553** o **In Touch (02) 8893-7603**. Sabihin mo ang city mo at hahanapin ko ang free consult na pinakamalapit sa'yo."
+ }
+}

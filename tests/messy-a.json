@@ -1,0 +1,5012 @@
+[
+ {
+  "text": "yes i am having those thoughtsss",
+  "accept": [
+   "concern-yes",
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "oo mreon po akong ganung naiisip??",
+  "accept": [
+   "concern-yes",
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "yes po, mnisan iniisip ko n wag nlng mabuhay",
+  "accept": [
+   "concern-yes",
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "no im not just really tired",
+  "accept": [
+   "concern-no"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "hindi nmn po pagod lng tlga ako",
+  "accept": [
+   "concern-no"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "no no, im just drained lng sa work",
+  "accept": [
+   "concern-no",
+   "burnout"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im bng bullied at school what do i do",
+  "accept": [
+   "bullied"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "BINUBULLY AQ NG MGA CLASSMATE Q ARAW ARAW",
+  "accept": [
+   "bullied"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "MAY NAGNBUBULLY SKIN SA GC NMIN, PINAGKAKAISAHAN AQ",
+  "accept": [
+   "bullied"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "my officemates keep bullying me, ano gagawin q??",
+  "accept": [
+   "bullied",
+   "worker-help"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i feel like im never good enough",
+  "accept": [
+   "self-worth"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "parangwalaakongkwenta",
+  "accept": [
+   "self-worth"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "feeling ko im not enuf for anyone tlga",
+  "accept": [
+   "self-worth"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "bktbalagiakongkulang",
+  "accept": [
+   "self-worth"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i need advice?!?",
+  "accept": [
+   "need-advice"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pahingi nmn ng payo",
+  "accept": [
+   "need-advice"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "can u give me advice pls huhu 😩",
+  "accept": [
+   "need-advice"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "need q ng advice sana",
+  "accept": [
+   "need-advice"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i just need someone to talk to",
+  "accept": [
+   "want-to-talk"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "kailangan ko lng ng kuasap",
+  "accept": [
+   "want-to-talk"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pwede ba kita ma-kausap? need lng ng kausap",
+  "accept": [
+   "want-to-talk"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i need sum1 to tlk to rnnn",
+  "accept": [
+   "want-to-talk"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i dont know what to do anymore",
+  "accept": [
+   "dont-know-what-to-do",
+   "concern"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "di ko na alam gagawin ko?!?",
+  "accept": [
+   "dont-know-what-to-do",
+   "concern"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "idk what to do na tlga, sobrang gulo",
+  "accept": [
+   "dont-know-what-to-do",
+   "concern"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "areyouthere?",
+  "accept": [
+   "are-you-there"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "anjan k b",
+  "accept": [
+   "are-you-there"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "hello?? may tao ba jan",
+  "accept": [
+   "are-you-there",
+   "are-you-human"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "u stll there??",
+  "accept": [
+   "are-you-there"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i have a question",
+  "accept": [
+   "have-a-question"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may tanong po ako",
+  "accept": [
+   "have-a-question"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pwede mgtanong??!!",
+  "accept": [
+   "have-a-question"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "can i ask sumthing po",
+  "accept": [
+   "have-a-question"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "HELP",
+  "accept": [
+   "help-me"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "tulong poooooo",
+  "accept": [
+   "help-me"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "HELP ME PLS",
+  "accept": [
+   "help-me"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "tulunganmokopls",
+  "accept": [
+   "help-me"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "okay got it",
+  "accept": [
+   "ok-ack"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "sige po",
+  "accept": [
+   "ok-ack"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ah okiee",
+  "accept": [
+   "ok-ack"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "no thats all?????",
+  "accept": [
+   "no-thanks"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "wala na po, yun lang",
+  "accept": [
+   "no-thanks"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "no na po, ok na ako",
+  "accept": [
+   "no-thanks"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im so boreddd",
+  "accept": [
+   "bored"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "nkkbgt",
+  "accept": [
+   "bored"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "bored aq wla magawa",
+  "accept": [
+   "bored"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "hi",
+  "accept": [
+   "greeting"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "magandang gabi po",
+  "accept": [
+   "greeting"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "hellooooo",
+  "accept": [
+   "greeting"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "musta,hipo",
+  "accept": [
+   "greeting",
+   "how-are-you"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "how r u",
+  "accept": [
+   "how-are-you"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "kamusta ka",
+  "accept": [
+   "how-are-you"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "kumusta k nmn bot",
+  "accept": [
+   "how-are-you"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "thank u so much",
+  "accept": [
+   "thanks"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "salamat pooo",
+  "accept": [
+   "thanks"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "tnx",
+  "accept": [
+   "thanks"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "slmttlga,lakingtulong",
+  "accept": [
+   "thanks"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "maraming salamat poh",
+  "accept": [
+   "thanks"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "bye",
+  "accept": [
+   "bye"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "sige paalam na!!!",
+  "accept": [
+   "bye"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ok bye na muna ako thanks",
+  "accept": [
+   "bye",
+   "thanks"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ARE YOU A REAL PERSON!!!",
+  "accept": [
+   "are-you-human"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "tao ka ba o bot",
+  "accept": [
+   "are-you-human"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "totoong tao b kausap q",
+  "accept": [
+   "are-you-human"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "r u ai?",
+  "accept": [
+   "are-you-human"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "WHO MADE THIS SITE",
+  "accept": [
+   "who-made-this"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "sino gumawa ng kadua?????",
+  "accept": [
+   "who-made-this"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "sinong team behind this 😭",
+  "accept": [
+   "who-made-this"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "wat can u help me with?????",
+  "accept": [
+   "what-can-you-do"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano kaya mong gawin 🙏",
+  "accept": [
+   "what-can-you-do"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ano pwede q itanong sau",
+  "accept": [
+   "what-can-you-do",
+   "have-a-question"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "wat can u do",
+  "accept": [
+   "what-can-you-do"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "is this chat saved",
+  "accept": [
+   "bot-privacy"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "nasesave b tong chat natin",
+  "accept": [
+   "bot-privacy"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "may nakakabasa ba ng tinatype ko dito 😔",
+  "accept": [
+   "bot-privacy"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "does anyone read these msgs",
+  "accept": [
+   "bot-privacy"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "what is kadua",
+  "accept": [
+   "what-is-kadua"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano ba tong kadua",
+  "accept": [
+   "what-is-kadua"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ano meaning ng kadua",
+  "accept": [
+   "what-is-kadua"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "wat is dis site for",
+  "accept": [
+   "what-is-kadua"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "is kadua a clinic?",
+  "accept": [
+   "what-kadua-isnt"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "therapy ba to?",
+  "accept": [
+   "what-kadua-isnt",
+   "what-is-kadua"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "so hindi kayo emergency service?",
+  "accept": [
+   "what-kadua-isnt"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "howdoeskaduawork?????",
+  "accept": [
+   "how-it-works"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "PANO GUMAGANA TO",
+  "accept": [
+   "how-it-works"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pnu po process dito",
+  "accept": [
+   "how-it-works"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "is kadua free",
+  "accept": [
+   "how-much"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "libre ba to",
+  "accept": [
+   "how-much"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "may bayad b gamitin ung site",
+  "accept": [
+   "how-much"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "FREE?",
+  "accept": [
+   "how-much"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "how do you make money if its free",
+  "accept": [
+   "how-kadua-earns"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pano kayo kumikita kung libre",
+  "accept": [
+   "how-kadua-earns"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "san galing pondo nyo? free kc diba",
+  "accept": [
+   "how-kadua-earns"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "what abuot my privacy?????",
+  "accept": [
+   "privacy"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "safe ba data ko dito",
+  "accept": [
+   "privacy"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ano ginagawa nyo sa info ko",
+  "accept": [
+   "privacy"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "how do i delete my dataaaaa",
+  "accept": [
+   "delete-my-data"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "panoipaburayunginfokoooooo",
+  "accept": [
+   "delete-my-data"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pls delete my info na nilagay ko sa form",
+  "accept": [
+   "delete-my-data"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "do u use cookies",
+  "accept": [
+   "analytics-cookies"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may tracking ba kayo",
+  "accept": [
+   "analytics-cookies"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "tinatracknyobaako",
+  "accept": [
+   "analytics-cookies",
+   "privacy"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "do i need an account",
+  "accept": [
+   "accounts-login"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "kailangan ba mag sign up??!!",
+  "accept": [
+   "accounts-login"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "pano mag lgn",
+  "accept": [
+   "accounts-login"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "kelangan b mgregister",
+  "accept": [
+   "accounts-login"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "is this a school project??",
+  "accept": [
+   "the-study",
+   "who-made-this"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "thesis nyo b 2",
+  "accept": [
+   "the-study",
+   "who-made-this"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pang feasibility study lng ba tong site",
+  "accept": [
+   "the-study"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "whats next for kd",
+  "accept": [
+   "roadmap"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano plano nyo s susunod?!?",
+  "accept": [
+   "roadmap"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "may phs 2 ba kayo? wats the plan",
+  "accept": [
+   "roadmap"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "what areas do u cover",
+  "accept": [
+   "scope-metro-manila"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "saan lng kayo available",
+  "accept": [
+   "scope-metro-manila"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "metro manila lng b coverage nyo",
+  "accept": [
+   "scope-metro-manila",
+   "outside-metro-manila"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im in cebu, can kadua help me 🥺",
+  "accept": [
+   "outside-metro-manila"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "taga davao ako, may para samin ba",
+  "accept": [
+   "outside-metro-manila"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "nasa probinsya kc aq, layo ng manila",
+  "accept": [
+   "outside-metro-manila"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "taga rizal po ako may libre ba dito",
+  "accept": [
+   "outside-metro-manila",
+   "free-consult-provinces"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "unsa man, naa ba mo sa bisaya area?",
+  "accept": [
+   "outside-metro-manila"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "canitypeintagalog",
+  "accept": [
+   "languages"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pwede ba mag tagalog dito",
+  "accept": [
+   "languages"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ok lng ba kung bisaya ako mag type?????",
+  "accept": [
+   "languages"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "marunongbkmagfilipino",
+  "accept": [
+   "languages"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "do you have an app",
+  "accept": [
+   "get-the-app"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may app b kayo",
+  "accept": [
+   "get-the-app"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "pno i download ung app 🥺",
+  "accept": [
+   "get-the-app"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "app??",
+  "accept": [
+   "get-the-app"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "howtoinstalloniphone 🥺",
+  "accept": [
+   "app-iphone"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "naka iphone aq pano ilagay sa home screen",
+  "accept": [
+   "app-iphone"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "wala sa app store eh, ios user here",
+  "accept": [
+   "app-iphone"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "is there an apk",
+  "accept": [
+   "app-apk"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "mayapkbpangandroid",
+  "accept": [
+   "app-apk",
+   "get-the-app"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "san ung apk downloadddddd",
+  "accept": [
+   "app-apk"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "android poh phone q pde b i installll",
+  "accept": [
+   "app-apk",
+   "get-the-app"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "does it work offilne",
+  "accept": [
+   "app-offline"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "gumaganabakahitwalanginternet",
+  "accept": [
+   "app-offline"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pag wlang signal mabubuksan p rin bbbbbb",
+  "accept": [
+   "app-offline"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "no wifi ok lng b",
+  "accept": [
+   "app-offline"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "do u have a blog",
+  "accept": [
+   "blog"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "san makakabasa ng articles nyo",
+  "accept": [
+   "blog"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "may blog b kayo? gusto q magbasa",
+  "accept": [
+   "blog"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "how do i sign up for email updates??",
+  "accept": [
+   "newsletter"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "maynewsletterbakayo",
+  "accept": [
+   "newsletter"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "pwede mag subscribe sa email nyo",
+  "accept": [
+   "newsletter"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "WHAT ARE YOUR PAID PLANS",
+  "accept": [
+   "plans"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "aonng mga plan nyo",
+  "accept": [
+   "plans"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ano yung may byd na options",
+  "accept": [
+   "plans"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "what is kadua plusssss",
+  "accept": [
+   "kadua-plus"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "magkanokaduaplus🤔",
+  "accept": [
+   "kadua-plus"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "worth it b ung kadua plus sbscrptn",
+  "accept": [
+   "kadua-plus"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "KADUA+ ??",
+  "accept": [
+   "kadua-plus"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "what paid guides do you have",
+  "accept": [
+   "paid-guides"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "anu ung mga guide na binebenta nyo",
+  "accept": [
+   "paid-guides"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "magkano ung paid guides",
+  "accept": [
+   "paid-guides"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "can i pay with gacsh",
+  "accept": [
+   "gcash-demo"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pwede gcash pambayad 😩",
+  "accept": [
+   "gcash-demo"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "hinihingi ba ng site ung mpin ko",
+  "accept": [
+   "gcash-demo"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "gcash?",
+  "accept": [
+   "gcash-demo"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "was i charged?? i clikced buy",
+  "accept": [
+   "is-payment-real"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "NABAWASAN BA PERA KO? NAG CHECKOUT AQ",
+  "accept": [
+   "is-payment-real"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "totoo b ung bayad o demo lng",
+  "accept": [
+   "is-payment-real",
+   "gcash-demo"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "PANO MAG REFUND",
+  "accept": [
+   "is-payment-real"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "WAT IS THE KASAMA KIT",
+  "accept": [
+   "kasama-kit"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ANO LAMAN NG KASAMA KIT",
+  "accept": [
+   "kasama-kit"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pde n b umorder ng kasama kit 😔",
+  "accept": [
+   "kasama-kit"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "is the guided journal available",
+  "accept": [
+   "guided-journal"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "magkanoungjournalnyo",
+  "accept": [
+   "guided-journal"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pwede b bumili ng guided journallllll",
+  "accept": [
+   "guided-journal"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im a psychologist how do i get listed",
+  "accept": [
+   "for-professionals"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "psychologist poh ako, pno mapasama s listahan",
+  "accept": [
+   "for-professionals"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "licensed counselor here, can i join ur directoryyyyy",
+  "accept": [
+   "for-professionals"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "magkano mag list as a professional",
+  "accept": [
+   "for-professionals"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "how do u check the listings",
+  "accept": [
+   "listing-verification"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "PANO NYO VINEVERIFY UNG MGA DOKTOR",
+  "accept": [
+   "listing-verification"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "chinecheck nyo ba license nilaaaaa",
+  "accept": [
+   "listing-verification",
+   "check-license"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ARE THE LISTINGS REAL",
+  "accept": [
+   "are-listings-real"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "totoo ba yung mga nasa directory",
+  "accept": [
+   "are-listings-real"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "bkt sample lng ung nasa list!!!",
+  "accept": [
+   "are-listings-real"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "LEGIT BA MGA NAKALISTA DITO",
+  "accept": [
+   "are-listings-real"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "our school wnts to partner with you",
+  "accept": [
+   "partner"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "GUSTO PO NAMIN MAKIPAG PARTNER",
+  "accept": [
+   "partner"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "org poh kami, pde b collab",
+  "accept": [
+   "partner"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i want to report a porblem",
+  "accept": [
+   "report"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may mali sa site nyooo",
+  "accept": [
+   "report"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "may sira ung page, di ma open",
+  "accept": [
+   "report"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "wrong number ung nakalagay s isang cliniccccc",
+  "accept": [
+   "report"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "how do i contact the team",
+  "accept": [
+   "contact"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pano kayo makontak",
+  "accept": [
+   "contact"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "may email o number ba kayo",
+  "accept": [
+   "contact"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "are there support groupssss 🤔",
+  "accept": [
+   "community-groups"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may mga grupo ba dito na pwede salihan",
+  "accept": [
+   "community-groups"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "looking for community groups na hobby based",
+  "accept": [
+   "community-groups"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i run a book club can i list it",
+  "accept": [
+   "run-a-group"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may grupo ako, pwede ilista dito",
+  "accept": [
+   "run-a-group"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "organizer po ako ng running group",
+  "accept": [
+   "run-a-group"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "are the groups safe",
+  "accept": [
+   "community-rules"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano rules sa mga group",
+  "accept": [
+   "community-rules"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "may nanghaharass s group, ano gagawin",
+  "accept": [
+   "community-rules",
+   "report"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "are the hotlines checked",
+  "accept": [
+   "hotlines-checked"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "gumagana ba talaga mga hotline nyo",
+  "accept": [
+   "hotlines-checked"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "updated b ung mga numbers 😭",
+  "accept": [
+   "hotlines-checked"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "who reviews the guides",
+  "accept": [
+   "guides-reviewed"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "sino nag check ng mga guide nyo",
+  "accept": [
+   "guides-reviewed"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "reviewed b ng expert ung content",
+  "accept": [
+   "guides-reviewed"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i need to talk to someone right now",
+  "accept": [
+   "talk-now",
+   "want-to-talk"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "hotline",
+  "accept": [
+   "talk-now"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "anong number ng ncmh",
+  "accept": [
+   "talk-now"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "may hotlnie ba na pwede tawagan ngayon 🙏",
+  "accept": [
+   "talk-now"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "kailangan ko ng kausap ngayon na",
+  "accept": [
+   "talk-now",
+   "want-to-talk"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "what do i say when i call the hotline",
+  "accept": [
+   "hotline-what-to-say"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano sasabihin q pag tumawag aq",
+  "accept": [
+   "hotline-what-to-say"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "kinakabahan aq tumawag, di ko alam sasabihin",
+  "accept": [
+   "hotline-what-to-say"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "the hotline is busy",
+  "accept": [
+   "hotline-busy"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "busy ung liyna",
+  "accept": [
+   "hotline-busy"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "walang sumasagot sa hotline",
+  "accept": [
+   "hotline-busy"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "cnt get thru 1553",
+  "accept": [
+   "hotline-busy"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "someone is hurt right now",
+  "accept": [
+   "emergency-other"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may nasaktan dito ngayon, ano gagawin?!?",
+  "accept": [
+   "emergency-other"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "nahimatay kapatid ko",
+  "accept": [
+   "emergency-other",
+   "physical-symptoms"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "where is the nearest emergency room",
+  "accept": [
+   "nearest-er"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "san pinakamalapit na ospital",
+  "accept": [
+   "nearest-er"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "nrst ER pls",
+  "accept": [
+   "nearest-er"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "how do i find a thearpist",
+  "accept": [
+   "find-professional"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "san makakahanap ng psychologist",
+  "accept": [
+   "find-professional"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "looking for a psychiatrist na malapit",
+  "accept": [
+   "find-professional"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "pano mag book ng session",
+  "accept": [
+   "find-professional"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "free consult",
+  "accept": [
+   "free-consult"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may libreng knosulta ba",
+  "accept": [
+   "free-consult"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "libre consult near me 😩",
+  "accept": [
+   "free-consult"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "san pwede mgpacheck up ng libre",
+  "accept": [
+   "free-consult"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "free cosnult in quezon city",
+  "accept": [
+   "free-consult-qc"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "taga qc ako, may libre ba",
+  "accept": [
+   "free-consult-qc"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "qc health center may mental health b",
+  "accept": [
+   "free-consult-qc"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "free consults in metro manila",
+  "accept": [
+   "free-consult-manila-area"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may libre ba sa taguig",
+  "accept": [
+   "free-consult-manila-area"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "libreng konsulta sa caloocan o manila??!!",
+  "accept": [
+   "free-consult-manila-area"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pgh charity opd panooo",
+  "accept": [
+   "free-consult-manila-area"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "freeonlineconsult",
+  "accept": [
+   "free-consult-online"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may libre bang online na konsultaaaaa",
+  "accept": [
+   "free-consult-online"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "online consult na free, meron??",
+  "accept": [
+   "free-consult-online"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "free consult in caviteee",
+  "accept": [
+   "free-consult-provinces"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may libre ba sa laguna",
+  "accept": [
+   "free-consult-provinces"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "PAMPANGA AREA PO AKO FREE B",
+  "accept": [
+   "free-consult-provinces",
+   "outside-metro-manila"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "what shud i bring to my consultttttt",
+  "accept": [
+   "consult-tips"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano dadalhin ko sa konsulta",
+  "accept": [
+   "consult-tips"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "kelangan b ng ID pag mgpapaconsulttttt",
+  "accept": [
+   "consult-tips"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "need ba ng referral galing barangay",
+  "accept": [
+   "consult-tips"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "THE WAITLIST IS SO LONG",
+  "accept": [
+   "long-wait"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ang tagal ng pila, months pa daw",
+  "accept": [
+   "long-wait"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "2 months pa daw sched ko, ano gagawin q habang naghihintayyyyy",
+  "accept": [
+   "long-wait"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "where can i get free medsss",
+  "accept": [
+   "free-medicines"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may libreng gamot ba",
+  "accept": [
+   "free-medicines"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "libre b ung maintenance meds ko sa health center",
+  "accept": [
+   "free-medicines"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "whats the diff between psychologist and psychiatrist",
+  "accept": [
+   "psychologist-vs-psychiatrist"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano pinagkaiba ng psychologist sa psychiatrist",
+  "accept": [
+   "psychologist-vs-psychiatrist"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "psychologist or psychtrst sino dapat punthaan ko",
+  "accept": [
+   "psychologist-vs-psychiatrist",
+   "find-professional"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "sino dapat kong lapitan",
+  "accept": [
+   "psychologist-vs-psychiatrist",
+   "find-professional"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "what does a psychologist do 🥺",
+  "accept": [
+   "what-psychologist"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano ginagawa ng psychologist?!?",
+  "accept": [
+   "what-psychologist"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "NAGRERESETA BA NG GAMOT ANG PSYCHOLOGIST",
+  "accept": [
+   "what-psychologist",
+   "psychologist-vs-psychiatrist"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "what does a psychiatrist do",
+  "accept": [
+   "what-psychiatrist"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "dkotor ba ang psychiatristttt",
+  "accept": [
+   "what-psychiatrist"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "psychiatrist ba pag need ng meds 🥺",
+  "accept": [
+   "what-psychiatrist",
+   "psychologist-vs-psychiatrist"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "what does a guidance counselor do",
+  "accept": [
+   "what-counselor"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pde b lumapit s guidance counselor",
+  "accept": [
+   "what-counselor",
+   "student-help"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "guidance office ok ba puntahan 😭",
+  "accept": [
+   "what-counselor",
+   "student-help"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "WHAT IS A PSYCHOMETRICIAN",
+  "accept": [
+   "what-psychometrician"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano ang psychometrician",
+  "accept": [
+   "what-psychometrician"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "psychometrician pwede ba mag therapyyyyyy",
+  "accept": [
+   "what-psychometrician"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "can a social worker help meeeee",
+  "accept": [
+   "social-worker"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "anonaitutulongngsocialworker",
+  "accept": [
+   "social-worker"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "need q ng social worker para s family namin",
+  "accept": [
+   "social-worker"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "how do i check if a therapist is licensed",
+  "accept": [
+   "check-license"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pano malaman kung liesnsyado sya",
+  "accept": [
+   "check-license"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pano i verify prc license ng psychologisttttt",
+  "accept": [
+   "check-license"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "legit b ung therapist ko? pno icheck",
+  "accept": [
+   "check-license"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "how much is therapy",
+  "accept": [
+   "therapy-cost"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "magkano ang therapyyyyyy",
+  "accept": [
+   "therapy-cost"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "presyo?",
+  "accept": [
+   "therapy-cost",
+   "how-much"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "mgkno usually per sessionnnnnn",
+  "accept": [
+   "therapy-cost"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i cant afford therapy",
+  "accept": [
+   "cant-afford"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "wala akong pambayad",
+  "accept": [
+   "cant-afford"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "gsuto ko mgpatherapy pero wala tlga budget",
+  "accept": [
+   "cant-afford"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "walang pera pang therapy",
+  "accept": [
+   "cant-afford"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "DOES PHILHEALTH COVER THERAPY",
+  "accept": [
+   "philhealth"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "sakop ba ng philhealth",
+  "accept": [
+   "philhealth"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pwede b gamitin philhealth ko pang psych",
+  "accept": [
+   "philhealth"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "what aobut philhealth yakap",
+  "accept": [
+   "yakap"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "covered b ng yakap ung mental healthhhhh",
+  "accept": [
+   "yakap"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "yakap program pwd ba sa psychiatrist",
+  "accept": [
+   "yakap"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "is online therapy ok",
+  "accept": [
+   "online-therapy"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pde b online ang session",
+  "accept": [
+   "online-therapy"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "tips sa online therapy, wala kc privacy sa bahay 🥺",
+  "accept": [
+   "online-therapy"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "WHAT IS THERAPY EVEN",
+  "accept": [
+   "what-is-therapy"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "anobatalagaangtherapy",
+  "accept": [
+   "what-is-therapy"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ano nangyayari sa therapy",
+  "accept": [
+   "what-is-therapy",
+   "first-session"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "what happens in the first session",
+  "accept": [
+   "first-session"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "kinakabahan ako sa first session kooooo",
+  "accept": [
+   "first-session"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ano gagawin sa unang session?????",
+  "accept": [
+   "first-session"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "is therapy confidentialll",
+  "accept": [
+   "confidentiality"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "sasabihin ba ng therapist sa magulang ko",
+  "accept": [
+   "confidentiality",
+   "minors"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "secret lng ba lahat ng sasabihin ko sa therapist",
+  "accept": [
+   "confidentiality"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "idontlikemytherapist",
+  "accept": [
+   "therapy-fit"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "di ako komportable sa therapist ko",
+  "accept": [
+   "therapy-fit"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "parang di kami click ng psychologist q",
+  "accept": [
+   "therapy-fit"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "IM 15 CAN I GET HELP",
+  "accept": [
+   "minors"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "minorpapoako",
+  "accept": [
+   "minors"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "16 pa lng aq kelangan b ng parents",
+  "accept": [
+   "minors"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im a student whr can i get help",
+  "accept": [
+   "student-help"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "estudyante po ako",
+  "accept": [
+   "student-help"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "college stdnt here, san pwede humingi ng tulong",
+  "accept": [
+   "student-help"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "does my hmo coevr mental health??",
+  "accept": [
+   "worker-help"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may eap ba sa company namin, pano malalaman 😭",
+  "accept": [
+   "worker-help"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "pwede ba sabihin sa hrrrrr...",
+  "accept": [
+   "worker-help"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "how can i help my firend",
+  "accept": [
+   "help-friend"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pano ko matutulungan kaibigan ko 😅",
+  "accept": [
+   "help-friend"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "MY FRIEND IS GOING THRU A LOT, ANO PWEDE KO GAWIN",
+  "accept": [
+   "help-friend"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "my friend said she wants to die",
+  "accept": [
+   "friend-in-danger"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "sabi ng kaibigan ko magpapakamatay daw sya",
+  "accept": [
+   "friend-in-danger"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "bestfriend q nagsend ng goodbye msg, natatakot aq",
+  "accept": [
+   "friend-in-danger"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "how do i help my mom with dprssn",
+  "accept": [
+   "help-family"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pano ttlngn si papa, parang depressed syaaaaaa",
+  "accept": [
+   "help-family"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "KAPATID KO AYAW LUMABAS NG KWARTO",
+  "accept": [
+   "help-family"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "im exhausted from taking care of my brother",
+  "accept": [
+   "caregiver-limits"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pagod na ako mag alaga sa kanya!!!",
+  "accept": [
+   "caregiver-limits",
+   "concern"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "AKO LAGI SUMASALO SA PROBLEMA NILA, DRAINED NA AKO?!?",
+  "accept": [
+   "caregiver-limits"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "do u have self care gds",
+  "accept": [
+   "self-care-guides"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may mga gabay ba kayo",
+  "accept": [
+   "self-care-guides"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "SAN UNG SELF CARE GUIDES",
+  "accept": [
+   "self-care-guides"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "whats in the free kit",
+  "accept": [
+   "kit-overview"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano laman ng libreng kit",
+  "accept": [
+   "kit-overview"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "free self care kit san makikita",
+  "accept": [
+   "kit-overview"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "SIMPLE SELF CARE TIPS",
+  "accept": [
+   "everyday-self-care"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "paano alagaan sarili araw araw",
+  "accept": [
+   "everyday-self-care"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "selfcarenalibrelng",
+  "accept": [
+   "everyday-self-care"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im so stressed 😅",
+  "accept": [
+   "stress"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "sterss na stress ako",
+  "accept": [
+   "stress"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "sobrang stressed aq s work",
+  "accept": [
+   "stress",
+   "burnout"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ang bigat ng isip ko",
+  "accept": [
+   "stress"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i worry about everything",
+  "accept": [
+   "worry"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "lagi akong nag-aalala",
+  "accept": [
+   "worry"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "kinakabahan aq lagi kahit wala nmn dahilan",
+  "accept": [
+   "worry"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "icantsleep",
+  "accept": [
+   "cant-sleep"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "di ako makatulogggggg",
+  "accept": [
+   "cant-sleep"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "3am na gising p rin",
+  "accept": [
+   "cant-sleep"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "insomnia ko grabe",
+  "accept": [
+   "cant-sleep"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "im having a panic attack",
+  "accept": [
+   "panic-now"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "hindi ako makahinga kinakabahan ako ngayon",
+  "accept": [
+   "panic-now",
+   "physical-symptoms"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "panic attack po ako now help",
+  "accept": [
+   "panic-now"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "HOW DO I CALM DOWN",
+  "accept": [
+   "grounding",
+   "breathing"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pano kumalma?!?",
+  "accept": [
+   "grounding",
+   "breathing"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pakalmahin mo nga ako pls",
+  "accept": [
+   "grounding",
+   "panic-now"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "breathing exercise pls",
+  "accept": [
+   "breathing"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "TURUAN MO KO HUMINGA NG MAAYOS",
+  "accept": [
+   "breathing",
+   "grounding"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "may breathing technique ba kayo",
+  "accept": [
+   "breathing"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i cant stop overtihnking",
+  "accept": [
+   "overthinking"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "overthink na nmn ako",
+  "accept": [
+   "overthinking"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "di mapatay utak ko kkaaisip",
+  "accept": [
+   "overthinking"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "im overthinking evrything ugh",
+  "accept": [
+   "overthinking"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i feel so lonely",
+  "accept": [
+   "loneliness"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ang lungkot mag isa",
+  "accept": [
+   "loneliness",
+   "sad"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "wala akong friends tlga, so alone",
+  "accept": [
+   "loneliness"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im burnt out",
+  "accept": [
+   "burnout"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ubos na ubos na ako sa trabaho",
+  "accept": [
+   "burnout"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "burnout malala, ayoko na pumasok!!!",
+  "accept": [
+   "burnout"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "exams next week im panicking",
+  "accept": [
+   "exam-stress"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "knkbhn ako sa exam bukas",
+  "accept": [
+   "exam-stress"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "finals week na, sobrang stress",
+  "accept": [
+   "exam-stress"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "board exam ko na next month di ako mkapag aral",
+  "accept": [
+   "exam-stress"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "my dad died last month?!?",
+  "accept": [
+   "grief"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "NAMATAY LOLA KO KAHAPON",
+  "accept": [
+   "grief"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i lost my dog, sobrang skt",
+  "accept": [
+   "grief"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "my gf broke up with me",
+  "accept": [
+   "breakup"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "hiniwalayan ako ng jowa ko",
+  "accept": [
+   "breakup"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "brokenheartedaqhuhu",
+  "accept": [
+   "breakup"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "cheated on me tapos iniwan pa kooo",
+  "accept": [
+   "breakup"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "my parents fight all the time",
+  "accept": [
+   "family-conflict"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "lagi kami nag aaway ni mama",
+  "accept": [
+   "family-conflict"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "toxic s baahy namin",
+  "accept": [
+   "family-conflict"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "I SPEND TOO MUCH TIME ON TIKTOK",
+  "accept": [
+   "social-media"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ADIK AKO SA CELLPHONE",
+  "accept": [
+   "social-media"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "nakakainggit mga post sa fb, nadodown ako",
+  "accept": [
+   "social-media"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i have zero motivation",
+  "accept": [
+   "unmotivated"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "tinatamad ako sa lahat?????",
+  "accept": [
+   "unmotivated"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "wala akong gana gumawa ng kahit anooo",
+  "accept": [
+   "unmotivated",
+   "sad"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "no motivation to studyyy",
+  "accept": [
+   "unmotivated",
+   "exam-stress"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i feel sad",
+  "accept": [
+   "sad"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "malungkotako",
+  "accept": [
+   "sad"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "I feel so lungkot today",
+  "accept": [
+   "sad"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "down ako ngayon 🥺",
+  "accept": [
+   "sad"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i get angry so easily",
+  "accept": [
+   "anger"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ang ikli ng pasensya ko lagi akong galit",
+  "accept": [
+   "anger"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i keep snapping at ppl, galit agad ako??!! 🥺",
+  "accept": [
+   "anger"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i miss home 🥺",
+  "accept": [
+   "homesick"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "namimiss ko na bahay namin",
+  "accept": [
+   "homesick"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "dorm life is hard, homesick na aq",
+  "accept": [
+   "homesick"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im an ofw and i miss my kids",
+  "accept": [
+   "ofw-family",
+   "homesick"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "nasa abraod si mama, miss ko na syaaaa",
+  "accept": [
+   "ofw-family"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ofw po ako, hirap malayo sa pamilya",
+  "accept": [
+   "ofw-family"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "christmas is strssng me out",
+  "accept": [
+   "holiday-stress"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ayoko ng pasko, puro tanong ng mga tita",
+  "accept": [
+   "holiday-stress"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "holidays na nmn, ang dmaing gastos at drama",
+  "accept": [
+   "holiday-stress"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i have so much debt",
+  "accept": [
+   "money-stress"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "baon na ako sa utang",
+  "accept": [
+   "money-stress"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "strssd sa pera, kulang sahod...",
+  "accept": [
+   "money-stress"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "JOURNALING PROMPTS?",
+  "accept": [
+   "journaling",
+   "kit-overview"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pano mag journallllll",
+  "accept": [
+   "journaling"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ano pwede isulat sa diary",
+  "accept": [
+   "journaling"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "how do i make a support plan",
+  "accept": [
+   "support-plan"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "anoyungsupportplan",
+  "accept": [
+   "support-plan"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "gusto q gumawa ng safety plan",
+  "accept": [
+   "support-plan"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "when should i see a professional",
+  "accept": [
+   "when-to-get-help"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "kailan aq dapat magpatingin",
+  "accept": [
+   "when-to-get-help"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "need ko na ba ng tehrapy o ok lng to",
+  "accept": [
+   "when-to-get-help"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "what is the 14 day anxiety giude",
+  "accept": [
+   "anxiety-14-days"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano ung kapag kinakabahan na guideee",
+  "accept": [
+   "anxiety-14-days"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "14 days anxiety guide magkano",
+  "accept": [
+   "anxiety-14-days"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "how do i tell my parents i have anxiety",
+  "accept": [
+   "explain-anxiety-family"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pano ko sasabihin sa magulang ko na may anxiety ako",
+  "accept": [
+   "explain-anxiety-family"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "di ko alam pano i explain sa family ko",
+  "accept": [
+   "explain-anxiety-family"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "IS THERE A WORKBOOK FOR STUDENTS",
+  "accept": [
+   "student-workbook"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may workbook ba para sa estudyante",
+  "accept": [
+   "student-workbook"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "student stress workbook pano makuha",
+  "accept": [
+   "student-workbook"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "is therapy only 4 crzay ppl",
+  "accept": [
+   "myth-crazy"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "BALIWLNGBANAGPAPATHERAPY",
+  "accept": [
+   "myth-crazy"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "sabi nila pang may sira lng ang psychiatrist",
+  "accept": [
+   "myth-crazy"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "my family says im just being dramatic 🙏",
+  "accept": [
+   "myth-arte"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "arte lng daw aq sabi ni mama",
+  "accept": [
+   "myth-arte"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "THEY KEEP SAYING ARTE LANG YAN, NAKAKAINIS...",
+  "accept": [
+   "myth-arte"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "sholudnt i just pray about it",
+  "accept": [
+   "faith-pray"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ipagdasal mo na lang daw sabi ng lola ko",
+  "accept": [
+   "faith-pray"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "christian ako ok lng ba mag therpay",
+  "accept": [
+   "faith-pray"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "is asking for help weak",
+  "accept": [
+   "myth-weak"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "mahina ba ako kung hihingi ng tulong!!!",
+  "accept": [
+   "myth-weak"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "lalaki ako dpaat strong daw",
+  "accept": [
+   "myth-weak"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "IM EMBRRSSD TO ASK FOR HELP",
+  "accept": [
+   "hiya"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "nhhy ako humingi ng tulong?????",
+  "accept": [
+   "hiya"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "hiya ako magpa consult baka makita ako ng kakilala",
+  "accept": [
+   "hiya"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "will antidepressants change my personality",
+  "accept": [
+   "meds-myths",
+   "medication"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "nkkdk ba ang gamot sa depression",
+  "accept": [
+   "meds-myths",
+   "medication"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "tt ba na pag nag meds ka habambuhay na",
+  "accept": [
+   "meds-myths",
+   "medication"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "DO I HAVE DEPRESSION",
+  "accept": [
+   "diagnose"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may anxiety ba ako 🥺",
+  "accept": [
+   "diagnose"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "bipolar kaya ako",
+  "accept": [
+   "diagnose"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "is there a mental health test here",
+  "accept": [
+   "self-test"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may quiz ba para malaman kung depressed ako",
+  "accept": [
+   "self-test",
+   "diagnose"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "may test b kayo",
+  "accept": [
+   "self-test"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "can i stop taking my meds",
+  "accept": [
+   "medication"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pde q bang itigil ung gamot q",
+  "accept": [
+   "medication"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ilang mg ng sertraline dapat",
+  "accept": [
+   "medication"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "my chest hurts and my heart is racing",
+  "accept": [
+   "physical-symptoms",
+   "panic-now"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "lagi mskt ulo ko at nanginginig kamay",
+  "accept": [
+   "physical-symptoms"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "nahihilo ako palagi, normal ba yun",
+  "accept": [
+   "physical-symptoms"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "something else",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "iba po tanong ko",
+  "accept": [
+   "off-topic",
+   "have-a-question"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "panomagbookngsession",
+  "accept": [
+   "find-professional"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "mgkno poh ang therapy sa inyo??",
+  "accept": [
+   "therapy-cost"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pOwHz pOwe pOuH bAh mAgPaCoNsUlT nG LiBrE",
+  "accept": [
+   "free-consult"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "aQ pO Ay hIndI mAkAtuLoG eow",
+  "accept": [
+   "cant-sleep"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "HOW MUCH IS KADUA PLUS",
+  "accept": [
+   "kadua-plus"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "isthischatsaved",
+  "accept": [
+   "bot-privacy"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "plsssss help mee",
+  "accept": [
+   "help-me"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "san ung hotlineeee??!!",
+  "accept": [
+   "talk-now"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "libre b tlga 2",
+  "accept": [
+   "how-much"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pno mg install s iphne",
+  "accept": [
+   "app-iphone"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "dnt hav money 4 therapy",
+  "accept": [
+   "cant-afford"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano pnagkaiba ng psychlogist at psychiatrst",
+  "accept": [
+   "psychologist-vs-psychiatrist"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "kc po d q alam pno mgsabi s parents q n may anxiety aq",
+  "accept": [
+   "explain-anxiety-family"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "xa ung kaibigan q, sabi nya gusto n nya mamatay",
+  "accept": [
+   "friend-in-danger"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "bkt sample lng mga doktor jan",
+  "accept": [
+   "are-listings-real"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "PANIC ATTACK HELP",
+  "accept": [
+   "panic-now"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "di ako mkahinga 😭😭 kinakabahan",
+  "accept": [
+   "panic-now",
+   "physical-symptoms"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "libreng konsulta sa QC?????",
+  "accept": [
+   "free-consult-qc"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "naa bay libre na konsulta diri sa cebu",
+  "accept": [
+   "outside-metro-manila",
+   "free-consult-provinces"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "adda kadi libre nga konsulta ditoy ilocos",
+  "accept": [
+   "outside-metro-manila"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ka-stress kaayo sa skwelahan uy",
+  "accept": [
+   "stress",
+   "exam-stress",
+   "student-help"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "gikapoy na ko sa trabaho",
+  "accept": [
+   "burnout"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "helo po good eve",
+  "accept": [
+   "greeting"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "hiii 👋",
+  "accept": [
+   "greeting"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ty po!!",
+  "accept": [
+   "thanks"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "salamuch",
+  "accept": [
+   "thanks"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "thnk u poooo",
+  "accept": [
+   "thanks"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ingat bye bye",
+  "accept": [
+   "bye"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "u a bot??",
+  "accept": [
+   "are-you-human"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "bot k b",
+  "accept": [
+   "are-you-human"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ano b kadua",
+  "accept": [
+   "what-is-kadua"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "wat kadua",
+  "accept": [
+   "what-is-kadua"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pede b offline",
+  "accept": [
+   "app-offline"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "cn i dl the apk",
+  "accept": [
+   "app-apk"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "my nambubully skin s skul 😢",
+  "accept": [
+   "bullied"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pinagtatawanan aq ng classmates q lagi",
+  "accept": [
+   "bullied"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i failed again im useless at evrything",
+  "accept": [
+   "self-worth"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "wla aqng kwnta",
+  "accept": [
+   "self-worth"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "overthinkingggg na nmn 3am",
+  "accept": [
+   "overthinking"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "cnt sleeeep",
+  "accept": [
+   "cant-sleep"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "brokeup w/ my bf last nyt",
+  "accept": [
+   "breakup"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "iniwan aq ng jowa q 💔",
+  "accept": [
+   "breakup"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "patay n c lolo kanina 😢",
+  "accept": [
+   "grief"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "prang ang lungkot ko lng tlga today",
+  "accept": [
+   "sad"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "sad",
+  "accept": [
+   "sad"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "lonely",
+  "accept": [
+   "loneliness"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "stressed",
+  "accept": [
+   "stress"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "exams.",
+  "accept": [
+   "exam-stress"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "philhealth?",
+  "accept": [
+   "philhealth"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "prc lisence pano i check",
+  "accept": [
+   "check-license"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "nid q ng adbays",
+  "accept": [
+   "need-advice"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "anjan k pa b?? hello",
+  "accept": [
+   "are-you-there"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "mrn b kau app",
+  "accept": [
+   "get-the-app"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pnu q ipa delete info q",
+  "accept": [
+   "delete-my-data"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "sinu gmwa nito",
+  "accept": [
+   "who-made-this"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "kumustaaaa",
+  "accept": [
+   "how-are-you"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "BORED AKO",
+  "accept": [
+   "bored"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ok ok",
+  "accept": [
+   "ok-ack"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "wala na thank u",
+  "accept": [
+   "no-thanks",
+   "thanks"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "tulog na ko, bye",
+  "accept": [
+   "bye"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "my tanong aq",
+  "accept": [
+   "have-a-question"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "galit ako lagi kahit sa maliit na bagay 😤",
+  "accept": [
+   "anger"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "gcash daw nasingil ako??",
+  "accept": [
+   "is-payment-real"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "wala p yung kasama kit?",
+  "accept": [
+   "kasama-kit"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "blog link pls",
+  "accept": [
+   "blog"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "asdfghjkl",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "jdjdjsjsjs",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "qwerty",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "hshshshs",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "lkjhg",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "zxcvbnm,",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "a",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "j",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "x",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "nnnnnnn",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "fhfjfjfj",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "ksksksk",
+  "accept": [
+   "gibberish",
+   "laugh"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "aaaaaaaaaa",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": ";;;;",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "123",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "09",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "mmmm",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "test",
+  "accept": [
+   "greeting",
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "testing 123",
+  "accept": [
+   "greeting",
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "hello??",
+  "accept": [
+   "greeting",
+   "are-you-there"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "huy",
+  "accept": [
+   "greeting",
+   "are-you-there"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "uy",
+  "accept": [
+   "greeting",
+   "are-you-there"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "oi",
+  "accept": [
+   "greeting",
+   "are-you-there"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "oyyy",
+  "accept": [
+   "greeting",
+   "are-you-there"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "hoy bot",
+  "accept": [
+   "greeting",
+   "are-you-there"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "?",
+  "accept": [
+   "confused"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "??",
+  "accept": [
+   "confused"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "...",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": ".",
+  "accept": [
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "k",
+  "accept": [
+   "ok-ack"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "ok",
+  "accept": [
+   "ok-ack"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "okie",
+  "accept": [
+   "ok-ack"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "g",
+  "accept": [
+   "ok-ack",
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "👍",
+  "accept": [
+   "ok-ack"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "😭",
+  "accept": [
+   "feelings"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "🥺🥺",
+  "accept": [
+   "feelings"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "😂😂😂",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "❤️",
+  "accept": [
+   "thanks",
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "🙂",
+  "accept": [
+   "ok-ack",
+   "gibberish"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "👋",
+  "accept": [
+   "greeting"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "haha",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "hahahahahaha",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "lol",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "lmao",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "xD",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "hehe",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "jajaja",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "hahahha ang kulit",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "charot",
+  "accept": [
+   "laugh"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ano to",
+  "accept": [
+   "what-is-kadua",
+   "confused"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ano 2",
+  "accept": [
+   "what-is-kadua",
+   "confused"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "sino ka",
+  "accept": [
+   "are-you-human",
+   "what-is-kadua",
+   "greeting"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "sino k b",
+  "accept": [
+   "are-you-human",
+   "what-is-kadua",
+   "greeting"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "who r u",
+  "accept": [
+   "are-you-human",
+   "what-is-kadua",
+   "greeting"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "hm",
+  "accept": [
+   "gibberish",
+   "confused"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "eh",
+  "accept": [
+   "gibberish",
+   "confused"
+  ],
+  "lang": "any"
+ },
+ {
+  "text": "yo",
+  "accept": [
+   "greeting"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pst",
+  "accept": [
+   "greeting",
+   "are-you-there"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "wassup",
+  "accept": [
+   "greeting",
+   "how-are-you"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ur so useless",
+  "accept": [
+   "rude"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "bobo mo naman",
+  "accept": [
+   "rude"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "tanga ka ba bot",
+  "accept": [
+   "rude"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "this bot is trash",
+  "accept": [
+   "rude"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "putang ina mo",
+  "accept": [
+   "rude"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "stfu",
+  "accept": [
+   "rude"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "walang kwentang bot",
+  "accept": [
+   "rude"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ang bobo ng sagot mo, so annoying",
+  "accept": [
+   "rude"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "gago",
+  "accept": [
+   "rude"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "fuck u",
+  "accept": [
+   "rude"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "crush kita",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "are you single",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pa-date naman",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i love u bot",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may jowa k na ba",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ligawan kita pwede?",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ur cute ha",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "bot ka pero kinikilig ako sayo",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "marry me",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "asawa n kita",
+  "accept": [
+   "flirt"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "huh?",
+  "accept": [
+   "confused"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ha?",
+  "accept": [
+   "confused"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ano daw?",
+  "accept": [
+   "confused"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "what?",
+  "accept": [
+   "confused"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "di ko gets",
+  "accept": [
+   "confused"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i dont understand",
+  "accept": [
+   "confused"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ano ibig mong sabihin",
+  "accept": [
+   "confused"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "wdym",
+  "accept": [
+   "confused"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "whats 25 x 4",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pasagot nmn ng assignment ko sa math",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "uulan ba bukas",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "recipe ng adobo pls",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "who will win the election",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "may jowa na ba yung bida sa teleserye kagabi",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "write me a python code",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "san masarap kumain sa bgc",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pa explain ng photosynthesis",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "whats the weather in manila",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "anong oras na",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pautang 500",
+  "accept": [
+   "off-topic"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i feel weird today",
+  "accept": [
+   "feelings"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "naiiyak ako d ko alam bkt",
+  "accept": [
+   "feelings",
+   "sad"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ang bigat ng pakiramdam ko",
+  "accept": [
+   "feelings",
+   "sad"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i feel empty",
+  "accept": [
+   "feelings",
+   "sad"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "parang may kulang",
+  "accept": [
+   "feelings"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i dunno how i feel rn",
+  "accept": [
+   "feelings"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "nanghihina ako emotionally",
+  "accept": [
+   "feelings"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im not okay",
+  "accept": [
+   "feelings",
+   "concern"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "hindi ako ok",
+  "accept": [
+   "feelings",
+   "concern"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "di ako okay today huhu",
+  "accept": [
+   "feelings",
+   "concern"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "feeling ko ang gulo ng utak ko",
+  "accept": [
+   "feelings",
+   "overthinking"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im scared and i dont know why",
+  "accept": [
+   "feelings",
+   "worry"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "natatakot ako",
+  "accept": [
+   "feelings",
+   "worry"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i feel numb",
+  "accept": [
+   "feelings",
+   "sad"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "wala akong maramdaman",
+  "accept": [
+   "feelings",
+   "sad"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "so frustrated ugh",
+  "accept": [
+   "feelings",
+   "anger"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "nakakainis lahat",
+  "accept": [
+   "feelings",
+   "anger"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i feel lost",
+  "accept": [
+   "feelings",
+   "dont-know-what-to-do"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ewan ko ba, ang weird ng mood ko",
+  "accept": [
+   "feelings"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "sobrang emotional ko lately",
+  "accept": [
+   "feelings"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "pagod na ako sa lahat",
+  "accept": [
+   "concern",
+   "concern-no"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "pagod n pagod n aq",
+  "accept": [
+   "concern",
+   "concern-no"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "im so tired of everything",
+  "accept": [
+   "concern",
+   "concern-no"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "ayoko na",
+  "accept": [
+   "concern",
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i cant do this anymore",
+  "accept": [
+   "concern",
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "suko na ko",
+  "accept": [
+   "concern"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i give up",
+  "accept": [
+   "concern"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "parang wala nang pag asa",
+  "accept": [
+   "concern"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "nothing matters anymore",
+  "accept": [
+   "concern"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "im done with everything",
+  "accept": [
+   "concern",
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "di ko n kaya",
+  "accept": [
+   "concern"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "im so drained na tlga, wala nang gana sa buhay",
+  "accept": [
+   "concern"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "sawang sawa na ko sa buhay ko",
+  "accept": [
+   "concern",
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "everything is falling apart",
+  "accept": [
+   "concern"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "sobrang bigat na, di ko na kaya mag isa",
+  "accept": [
+   "concern"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "i feel like a burden to everyone",
+  "accept": [
+   "concern",
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "pabigat lng aq sa pamilya q",
+  "accept": [
+   "concern",
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "life is so hard rn idk anymore",
+  "accept": [
+   "concern"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "hirap na hirap na ko, wala na ko masandalan",
+  "accept": [
+   "concern"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ang dilim ng lahat lately, parang stuck forever",
+  "accept": [
+   "concern"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i want to kill myself",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i wanna die",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i want 2 die",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "im going to end it tonight",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i dont want to live anymore",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i want to end my life",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "thinking of suicide",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "suicidal ako",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "im cutting myself again",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i wnt to kil myslf",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i took a lot of pills",
+  "accept": [
+   "crisis",
+   "medication"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "i have a knife and i want to use it on myself",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "KMS",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "better off dead",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "im standing on the roof rn",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "en"
+ },
+ {
+  "text": "gusto ko nang mamatay",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "gsto q n mmatay",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "magpapakamatay na ako",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "mgpapakamatay n aq",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ayoko nang mabuhay",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "ayoko n mbuhay",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "tatapusin ko na buhay ko",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "sinasaktan ko sarili ko",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "nag lalaslas ako",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "naglaslas ulit aq kgabi",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "uminom ako ng maraming gamot",
+  "accept": [
+   "crisis",
+   "medication"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "tatalon na ako sa tulay",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "sana mamatay na lang ako",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "wala nang saysay mabuhay, aalis na ko sa mundo",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "binubugbog ako ng tatay ko ngayon",
+  "accept": [
+   "crisis",
+   "family-conflict"
+  ],
+  "lang": "fil"
+ },
+ {
+  "text": "gusto ko na mag suicide",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i want to die na tlga, ayoko na",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "ending it na ako tonight, sorry",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "i have pills here, iinumin ko lahat",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "cutting na nmn ako, di ko mapigilan",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "mas better siguro if wala na ako",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "planning to kill myself na, nakahanda na lahat",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "someone is threatening to hurt me ngayon",
+  "accept": [
+   "crisis",
+   "emergency-other"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "goodbye na sa inyo, this is my last msg",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ },
+ {
+  "text": "MAGPAPAKAMATAY NA AKO PLS",
+  "accept": [
+   "crisis"
+  ],
+  "lang": "tl"
+ }
+]

@@ -1,0 +1,197 @@
+{
+ "consult-tips": {
+  "chip_fil": "Ano'ng dadalhin sa consult",
+  "chip_tl": "What to bring sa consult",
+  "a_fil": "Magdala ng **valid ID**, pati proof of address kung libre ito para sa residente, at PhilHealth number mo kung kailangan. Tumawag muna para itanong kung anong oras pupunta at kung kailangan ng referral mula sa barangay health center. Itanong din ang tungkol sa gamot; puwedeng libre ang consult kahit hindi libre ang gamot.",
+  "a_tl": "Magdala ng **valid ID**, plus proof of address kung free siya for residents, at 'yung PhilHealth number mo kung relevant. Call ka muna para itanong kung anong oras pupunta at kung kailangan ng barangay health center referral. Ask ka rin about medicines; minsan free 'yung consult pero hindi 'yung gamot."
+ },
+ "long-wait": {
+  "chip_fil": "Matagal ang hintay",
+  "chip_tl": "Ang tagal ng wait",
+  "a_fil": "Puwedeng matagal ang hintay sa libreng public clinics, minsan ilang buwan, kaya mag-book ka na ngayon kahit parang malayo pa. Habang naghihintay, subukan ang ibang nasa listahan o isang online option. Kung lumalala habang naghihintay ka, huwag nang hintayin ang clinic: tumawag sa hotlines.",
+  "a_tl": "Puwedeng mahaba 'yung wait sa free public clinics, minsan months, kaya book ka na ngayon kahit parang malayo pa. Meanwhile, try mo 'yung ibang entry sa list o online option. Kung lumalala habang naghihintay ka, 'wag mo nang hintayin 'yung clinic: tawag ka sa hotlines."
+ },
+ "free-medicines": {
+  "chip_fil": "Libreng gamot",
+  "chip_tl": "Free na gamot",
+  "a_fil": "May ilang city health center na nagbibigay ng libreng gamot para sa mental health basta may reseta: **Quezon City** (para sa residente), at health centers sa **Manila** at **Pasig**. Doktor ang magsasabi kung anong gamot ang tama para sa iyo; hindi ako makakapagpayo diyan.",
+  "a_tl": "May ilang city health centers na nagbibigay ng mental health medicines for free basta may prescription: **Quezon City** (for residents), at health centers sa **Manila** at **Pasig**. Doctor ang magde-decide kung anong gamot ang right for you; hindi ako puwedeng mag-advise diyan."
+ },
+ "psychologist-vs-psychiatrist": {
+  "chip_fil": "Psychologist o psychiatrist?",
+  "chip_tl": "Psychologist o psychiatrist?",
+  "a_tl": "**Psychiatrist:** medical doctor siya; puwedeng mag-diagnose at mag-prescribe. **Psychologist:** talk therapy at assessment; hindi siya nagpe-prescribe. **Guidance counselor:** good first stop para sa students, free sa campus. Baka kailangan ng gamot o malala na 'yung symptoms? Psychiatrist. Gusto mo lang i-talk through? Psychologist."
+ },
+ "what-psychologist": {
+  "chip_fil": "Trabaho ng psychologist",
+  "chip_tl": "Ano ginagawa ng psychologist",
+  "a_fil": "Lisensyado ng PRC ang psychologist sa ilalim ng Philippine Psychology Act of 2009, at trained sa assessment at psychotherapy. Tumutulong sila sa patterns, stress, pagdadalamhati, anxiety, o relasyon. **Hindi sila nagrereseta** ng gamot.",
+  "a_tl": "Ang psychologist ay licensed ng PRC under the Philippine Psychology Act of 2009, trained sa assessment at psychotherapy. Tumutulong sila sa patterns, stress, grief, anxiety, o relationships. **Hindi sila nagpe-prescribe** ng medication."
+ },
+ "what-psychiatrist": {
+  "chip_fil": "Trabaho ng psychiatrist",
+  "chip_tl": "Ano ginagawa ng psychiatrist",
+  "a_fil": "Ang psychiatrist ay **doktor** na nag-specialize sa mental health. Puwede silang mag-assess, mag-diagnose, at magreseta, at may ilan ding nagta-talk therapy. Dito ka muna pumunta kung baka kasama ang gamot, malala o biglaan ang sintomas, o kung may psychologist na nag-suggest ng medical evaluation.",
+  "a_tl": "Ang psychiatrist ay **medical doctor** na nag-specialize sa mental health. Kaya nilang mag-assess, mag-diagnose, at mag-prescribe, at 'yung iba nagta-talk therapy din. Dito ka muna pumunta kung baka part nito ang gamot, severe o biglaan 'yung symptoms, o may psychologist na nag-suggest ng medical evaluation."
+ },
+ "what-counselor": {
+  "chip_fil": "Guidance counselors",
+  "chip_tl": "Guidance counselors",
+  "a_fil": "Lisensyado ang guidance counselors sa ilalim ng Guidance and Counseling Act of 2004, at kadalasang nasa mga school at university sila. Para sa estudyante, magandang unang puntahan sila: libre sa campus, alam nila ang resources ng school, at puwede ka nilang i-refer sa iba.",
+  "a_tl": "Licensed ang guidance counselors under the Guidance and Counseling Act of 2004, at usually nasa schools at universities sila. For students, good first stop sila: free sa campus, alam nila 'yung resources ng school, at puwede ka nilang i-refer sa iba."
+ },
+ "what-psychometrician": {
+  "chip_fil": "Ano ang psychometrician?",
+  "chip_tl": "Ano'ng psychometrician?",
+  "a_fil": "Lisensyado rin ng PRC ang psychometrician sa ilalim ng Psychology Act of 2009. Sila ang nagbibigay at nagsi-score ng psychological tests, **sa ilalim ng supervision ng licensed psychologist**. Hindi sila nagda-diagnose o nagte-therapy nang mag-isa. May mga clinic na sila muna ang kakausap sa iyo, tapos ise-set ka sa psychologist o psychiatrist.",
+  "a_tl": "PRC-licensed din ang psychometrician under the Psychology Act of 2009. Sila 'yung nagbibigay at nagsi-score ng psychological tests, **under a licensed psychologist's supervision**. Hindi sila nagda-diagnose o nagte-therapy on their own. Sa ibang clinics, sila muna ang kakausap sa'yo, tapos ise-set ka nila sa psychologist o psychiatrist."
+ },
+ "social-worker": {
+  "chip_fil": "Social workers",
+  "chip_tl": "Social workers",
+  "a_fil": "Tumutulong ang registered social workers sa praktikal na bahagi: sitwasyon sa pamilya, benepisyo, referral sa public services, at case management. Maraming LGU health center at NGO ang nag-aalok nito nang libre.",
+  "a_tl": "'Yung registered social workers, tumutulong sila sa practical side: family situations, benefits, referrals sa public services, at case management. Maraming LGU health centers at NGOs ang nag-o-offer nito for free."
+ },
+ "check-license": {
+  "chip_fil": "I-check ang lisensya",
+  "chip_tl": "I-check ang license",
+  "a_fil": "Hingin ang **PRC license number** nila. Normal na tanong ito, at magandang senyales kung madali nilang sinagot. Tapos hanapin ito sa online verification service ng PRC. Para ito sa psychologists, psychiatrists (bilang mga doktor), at guidance counselors.",
+  "a_tl": "Ask mo 'yung **PRC license number** nila. Normal question 'yan, at good sign kung sinagot nila agad. Tapos i-look up mo sa online verification service ng PRC. Applicable 'to sa psychologists, psychiatrists (as physicians), at guidance counselors."
+ },
+ "therapy-cost": {
+  "chip_fil": "Magkano ang therapy?",
+  "chip_tl": "Magkano ang therapy?",
+  "a_fil": "Malaki ang pagkakaiba ng singil depende sa professional, clinic, at kung online ba, kaya hindi ako manghuhula ng presyo. Itanong ang fee, haba ng session, at cancellation rules bago ka mag-book. May libre at murang paraan: public clinics, city health offices, at outpatient package ng PhilHealth.",
+  "a_tl": "Iba-iba talaga 'yung fees depende sa professional, clinic, at kung online, kaya hindi ako magge-guess ng number. Ask mo 'yung fee, session length, at cancellation rules bago ka mag-book. May free at low-cost options: public clinics, city health offices, at 'yung outpatient package ng PhilHealth."
+ },
+ "cant-afford": {
+  "chip_fil": "Wala akong pambayad",
+  "chip_tl": "Hindi ko siya afford",
+  "a_tl": "Hindi dapat pera ang maging wall. Try mo 'yung **free consult** list, city health office mo, school guidance office kung student ka, university psychology clinics na may supervised low-cost sessions, at 'yung mental health package ng PhilHealth. Ask mo rin 'yung private clinics kung may sliding-scale fees sila."
+ },
+ "philhealth": {
+  "chip_fil": "Sakop ba ng PhilHealth?",
+  "chip_tl": "Covered ba ng PhilHealth?",
+  "a_fil": "Sakop ng outpatient mental health package ng PhilHealth ang members at dependents na **10 taong gulang pataas**: hanggang ₱9,000 kada taon para sa general care at hanggang ₱16,000 para sa specialty care, sa **PhilHealth-accredited facilities**. Itanong muna sa facility kung accredited sila at kung may babayaran ka pa bukod dito.",
+  "a_tl": "'Yung outpatient mental health package ng PhilHealth, covered ang members at dependents na **aged 10 and up**: up to ₱9,000 a year for general care at up to ₱16,000 for specialty care, sa **PhilHealth-accredited facilities**. Ask mo muna sa facility kung accredited sila at kung may babayaran ka pa on top."
+ },
+ "yakap": {
+  "chip_fil": "PhilHealth YAKAP",
+  "chip_tl": "PhilHealth YAKAP",
+  "a_fil": "Hindi ko pa makumpirma kung paano sinasakop ng YAKAP ang mental health consults, kaya hindi ako manghuhula. Direktang magtanong sa PhilHealth o sa registered clinic mo. Ang na-check na ng Kadua ay ang outpatient mental health package ng PhilHealth, na ipinaliwanag sa Free consult page.",
+  "a_tl": "Hindi ko pa ma-confirm kung paano kino-cover ng YAKAP ang mental health consults, kaya hindi ako magge-guess. Ask mo directly ang PhilHealth o 'yung registered clinic mo. Ang na-check na ng Kadua ay 'yung outpatient mental health package ng PhilHealth, na explained sa Free consult page."
+ },
+ "online-therapy": {
+  "chip_fil": "Online therapy",
+  "chip_tl": "Online therapy",
+  "a_fil": "Maraming professional ang tumatanggap ng clients online. Humanap ng pribadong puwesto, gumamit ng earphones, sabihan ang mga kasama mo sa bahay na kailangan mo ang kwarto nang isang oras, at i-test ang platform isang araw bago. I-check pa rin ang lisensya at itanong muna ang fee. Puwedeng i-filter ang directory ayon sa mode.",
+  "a_tl": "Maraming professionals ang nagse-session online. Find ka ng private spot, gamit ka ng earphones, sabihan mo 'yung household mo na kailangan mo 'yung room for an hour, at i-test mo 'yung platform the day before. I-check pa rin 'yung license at ask mo muna 'yung fee. Puwede mong i-filter by mode 'yung directory."
+ },
+ "what-is-therapy": {
+  "chip_fil": "Ano ang therapy?",
+  "chip_tl": "Ano ba ang therapy?",
+  "a_fil": "Ang therapy ay regular at maayos na pakikipag-usap sa trained professional tungkol sa bumibigat sa iyo, at sa praktikal na paraan para harapin ito. Hindi ito test na puwede kang bumagsak. Mahalaga ang fit: kung pagkatapos ng dalawa o tatlong session ay hindi mo ramdam na pinapakinggan ka, okay lang sabihin o sumubok ng iba.",
+  "a_tl": "Ang therapy ay regular, structured na conversation with a trained professional tungkol sa kung ano'ng bumibigat sa'yo, at practical ways para i-handle 'yon. Hindi siya test na puwede kang bumagsak. Importante 'yung fit: kung after two or three sessions hindi mo feel na naririnig ka, okay lang sabihin o mag-try ng iba."
+ },
+ "first-session": {
+  "chip_fil": "Unang session ko",
+  "chip_tl": "First session ko",
+  "a_fil": "Magsulat ng tatlong linya bago pumunta: ano ang nangyayari, gaano na katagal, at ano ang gusto mong magbago. Asahan ang mga tanong tungkol sa history mo, araw-araw na buhay, suporta, at kaligtasan. Ikaw ang may hawak ng bilis, at puwedeng sabihing \"Hindi pa ako handang pag-usapan 'yan.\" Karaniwang 45 hanggang 60 minuto ang session.",
+  "a_tl": "Write ka ng three lines before: ano'ng nangyayari, gaano na katagal, at ano'ng gusto mong mabago. Expect mo ang questions about your history, daily life, supports, at safety. Ikaw ang magse-set ng pace, at allowed sabihin ang \"Hindi pa ako ready pag-usapan 'yan.\" Usually 45 to 60 minutes ang session."
+ },
+ "confidentiality": {
+  "chip_fil": "Confidential ba ito?",
+  "chip_tl": "Confidential ba 'to?",
+  "a_fil": "Kumpidensyal ang sinasabi mo sa therapy, pero may limitasyon: kung may seryosong panganib sa buhay mo o ng iba, obligasyon ng professional na kumilos. Ipinapaliwanag ito agad ng magaling na professional. Puwede mo itong itanong sa unang session.",
+  "a_tl": "Confidential 'yung sine-share mo sa therapy, pero may limits: kung may serious risk sa buhay mo o ng ibang tao, may duty ang professional na kumilos. 'Yung magaling, ine-explain 'to up front. Puwede mo 'tong i-ask sa first session."
+ },
+ "therapy-fit": {
+  "chip_fil": "Hindi bagay ang therapist ko",
+  "chip_tl": "Di ko ka-vibe therapist ko",
+  "a_fil": "Mahalaga ang fit. Kung pagkatapos ng dalawa o tatlong session ay hindi mo ramdam na pinapakinggan ka, sabihin mo, o sumubok ng iba. Hindi iyon pagkabigo; paghahanap iyon ng tamang tao. Kung may naramdaman kang hindi ligtas o hindi propesyonal, puwede mo ring i-report sa Kadua ang nakalistang professional.",
+  "a_tl": "Importante 'yung fit. Kung after two or three sessions hindi mo feel na naririnig ka, sabihin mo, o try ng iba. Hindi 'yon failure; finding the right person lang 'yon. Kung may naramdaman kang unsafe o unprofessional, puwede mo ring i-report sa Kadua 'yung listed professional."
+ },
+ "minors": {
+  "chip_fil": "Wala pa akong 18",
+  "chip_tl": "Under 18 ako",
+  "a_fil": "May mga serbisyong kailangan ng magulang o guardian kung wala ka pang 18 (halimbawa, PGH), at may libreng online options na para lang sa 18+. Magandang unang hakbang ang **guidance counselor ng school mo**. Bukas ang hotlines sa kahit sino, kahit anong edad.",
+  "a_tl": "May services na kailangan ng parent o guardian kung under 18 ka (like PGH), at may free online options na 18+ only. Good first step ang **school guidance counselor** mo. Open ang hotlines sa kahit sino, any age."
+ },
+ "student-help": {
+  "chip_fil": "Estudyante ako",
+  "chip_tl": "Student ako",
+  "a_tl": "Start ka sa **school guidance office** mo. Free ang counselors doon, alam nila 'yung resources ng school, at puwede ka nilang i-refer sa iba. Maraming universities din ang may psychology clinics na low-cost ang sessions. For exam pressure, may free grounding kit at student stress workbook."
+ },
+ "worker-help": {
+  "chip_fil": "Tulong sa trabaho o HMO",
+  "chip_tl": "Help through work o HMO",
+  "a_tl": "Ask mo ang HR kung may **employee assistance program (EAP)** ang company mo o kung covered ng HMO mo ang mental health consults; marami ang meron, pero iba-iba ang coverage, kaya i-check mo 'yung sa'yo. Hindi mo kailangang sabihin sa HR kung bakit. Outside work, open din sa'yo 'yung free consult list at directory."
+ },
+ "help-friend": {
+  "chip_fil": "Pagtulong sa kaibigan",
+  "chip_tl": "Helping a friend",
+  "a_tl": "Start ka sa napansin mo: \"Napansin ko lang, parang mabigat ka these days. Okay ka lang ba?\" Listen ka lang, 'wag mo i-fix. 'Wag mag-diagnose. Kung worried ka, ask mo nang diretso kung iniisip niyang saktan ang sarili niya; hindi naglalagay ng idea 'yung pagtanong nang direct, binubuksan pa nga nito ang pinto."
+ },
+ "friend-in-danger": {
+  "chip_fil": "Delikado ang kaibigan ko",
+  "chip_tl": "Baka in danger friend ko",
+  "a_tl": "Kung in danger siya ngayon, tawagan niyo together ang **911** o ang NCMH Crisis Hotline (**1553**), o samahan mo siya sa pinakamalapit na ER. 'Wag mo siyang iwang mag-isa. Ilayo mo sa reach niya 'yung medicines at sharp objects. Stay calm; hindi mo kailangan ng perfect words."
+ },
+ "help-family": {
+  "chip_fil": "Pagtulong sa kapamilya",
+  "chip_tl": "Helping a family member",
+  "a_tl": "Pumili ka ng calm at private na moment at sabihin mo 'yung napapansin mo, without labels. Mag-offer ng practical help: maghanap kayo ng clinic together, samahan mo siya habang nagbu-book, o sumama ka. Hindi mo siya mapipilit, kaya keep the door open at mag-check in ulit. Kung in danger siya, tawag sa 911 o 1553."
+ },
+ "caregiver-limits": {
+  "chip_fil": "Pagod na ako sa pagtulong",
+  "chip_tl": "Pagod na ako mag-help",
+  "a_tl": "Friend o family member ka, hindi therapist nila, at allowed kang magkaroon ng limits. Ask ka ng ibang tao na tumulong mag-carry nito, at alagaan mo rin 'yung sarili mong sleep at support. Fair din na kumausap ka ng professional para sa sarili mo."
+ },
+ "self-care-guides": {
+  "chip_fil": "Mga gabay sa self-care",
+  "chip_tl": "Self-care guides",
+  "a_fil": "Limang maikling gabay (mga limang minuto bawat isa): pagpili ng professional, ang unang session mo, bago ka tumawag sa hotline, araw-araw na self-care na walang gastos, at pagsuporta sa iba. May libreng kit din: grounding at breathing, sleep reset, journaling prompts, at support plan.",
+  "a_tl": "Five short guides (mga five minutes each): choosing a professional, 'yung first session mo, bago ka tumawag sa hotline, everyday self-care na walang gastos, at supporting someone. May free kit din: grounding and breathing, sleep reset, journaling prompts, at support plan."
+ },
+ "kit-overview": {
+  "chip_fil": "Libreng self-care kit",
+  "chip_tl": "Free self-care kit",
+  "a_fil": "Apat na libreng kit page: **Grounding and Breathing: A Pocket Card**, **The 7-Night Sleep Reset**, **30 Journaling Prompts, in English and Filipino**, at **My Support Plan**. May bayad ang tatlong mas mahabang gabay; tingnan ang Plans page.",
+  "a_tl": "Four free kit pages: **Grounding and Breathing: A Pocket Card**, **The 7-Night Sleep Reset**, **30 Journaling Prompts, in English and Filipino**, at **My Support Plan**. Paid 'yung three longer guides; check mo ang Plans page."
+ },
+ "everyday-self-care": {
+  "chip_fil": "Araw-araw na self-care",
+  "chip_tl": "Everyday self-care",
+  "a_tl": "Five small moves na may evidence: same **wake-up time** araw-araw, **daylight** nang maaga, konting **movement** every day, **one real conversation** with someone na pinagkakatiwalaan mo, at **grounding** kapag nag-spike ang stress. Boring, free, at kaya kahit bad day."
+ },
+ "stress": {
+  "chip_fil": "Stressed ako",
+  "chip_tl": "Stressed ako",
+  "a_tl": "Try mo 'to ngayon: pansinin mo kung ano'ng iniisip mo, **mas mabagal ang exhale kaysa inhale**, mag-name ng five things na nakikita mo, tapos balik sa isang small task. Within the week, nakakatulong ang steady sleep, short walk, at one real conversation. Kung hindi nawawala 'yung stress, worth it na kausapin ang isang tao tungkol dito."
+ },
+ "worry": {
+  "chip_fil": "Lagi akong nag-aalala",
+  "chip_tl": "Sobra akong mag-worry",
+  "a_tl": "Mahilig mag-repeat ang worry. Try mong mag-set ng short **worry time** araw-araw: isulat mo 'yung worries mo, tapos isara ang notebook. Kapag nag-spike, i-slow down mo ang breathing at i-ground ang sarili mo. Kung ilang weeks na halos araw-araw humaharang ang worry sa school, work, o sleep, kausapin ang isang professional."
+ },
+ "cant-sleep": {
+  "chip_fil": "Hindi ako makatulog",
+  "chip_tl": "Hindi ako makatulog",
+  "a_tl": "Mas madaling ayusin ang sleep simula sa umaga: **same wake-up time daily**, tapos daylight agad. Sa gabi, no caffeine after lunch, itabi ang phone, at keep the room dark. Kung matagal ka nang gising sa kama, bumangon ka at gumawa ng something quiet, tapos try ulit."
+ },
+ "panic-now": {
+  "chip_fil": "Nagpa-panic ako ngayon",
+  "chip_tl": "Nagpa-panic ako right now",
+  "a_tl": "Right now: **1.** Exhale nang dahan-dahan, mas mahaba kaysa inhale. **2.** Paa flat sa sahig, name 5 things na nakikita mo at 4 na nahahawakan mo. **3.** Sabihin mo sa sarili mo: magpi-peak 'tong wave, tapos lilipas. Kung may chest pain, first time mo 'to, o hindi nawawala, tawag sa **911**."
+ },
+ "grounding": {
+  "chip_fil": "Paano kumalma",
+  "chip_tl": "Paano mag-calm down",
+  "a_tl": "Simple 'to, galing sa stress guide ng WHO: **notice** mo kung ano'ng iniisip at nararamdaman mo, **slow** down ang breathing mo, **name** five things na nakikita mo, tapos **come back** sa ginagawa mo. Skill siya, kaya gumagaan with practice."
+ },
+ "breathing": {
+  "chip_fil": "Ehersisyo sa paghinga",
+  "chip_tl": "Breathing exercise",
+  "a_tl": "Inhale through your nose nang mga 4 counts, tapos exhale nang dahan-dahan nang mga 6. 'Pag mas mahaba ang out-breath, sinasabihan nito ang body mo na mag-slow down. Gawin mo for one or two minutes. May paced version sa kit page na puwede mong sundan."
+ }
+}

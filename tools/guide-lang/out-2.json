@@ -1,0 +1,204 @@
+{
+ "get-the-app": {
+  "a_tl": "Yes. Puwede mong i-install ang Kadua as a web app. Sa **Android**, i-tap ang **Install** (o 'yung browser menu mo, then Install app). Sa **iPhone**, buksan mo sa Safari, i-tap ang **Share**, then **Add to Home Screen**. Coming soon na rin 'yung Android APK download.",
+  "chip_fil": "Kunin ang app",
+  "chip_tl": "Get the app"
+ },
+ "app-iphone": {
+  "a_fil": "Sa iPhone o iPad: buksan ang Kadua sa **Safari**, i-tap ang **Share** button, tapos **Add to Home Screen**. Bubukas siya na parang app. Wala pa ang Kadua sa App Store; sa susunod na phase pa ang store listings.",
+  "a_tl": "Sa iPhone or iPad: open mo ang Kadua sa **Safari**, i-tap ang **Share** button, then **Add to Home Screen**. Magbubukas siya like an app. Wala pa sa App Store ang Kadua; later phase pa 'yung store listings.",
+  "chip_fil": "I-install sa iPhone",
+  "chip_tl": "Install sa iPhone"
+ },
+ "app-apk": {
+  "a_fil": "Para sa Android, pinakamabilis ang **Install** mula sa browser mo. Paparating ang downloadable na **APK** sa Get the app page, kasama ang steps para sa \"allow installs from this source\" prompt. Sa susunod na phase pa ang Play Store at App Store listings.",
+  "a_tl": "For Android, pinakamabilis 'yung **Install** from your browser. May downloadable **APK** na coming sa Get the app page, with steps para sa \"allow installs from this source\" prompt. Planned for a later phase pa 'yung Play Store at App Store listings.",
+  "chip_fil": "Android APK",
+  "chip_tl": "Android APK"
+ },
+ "app-offline": {
+  "a_fil": "Oo. Kapag na-install mo ang app, o binisita mo ang site kahit isang beses, naka-save na ang bawat page para magamit offline, **kasama ang Immediate Help**. Bubukas ang hotline numbers kahit walang signal. Pero kailangan pa rin ng phone signal para makatawag.",
+  "a_tl": "Yes. Once na-install mo 'yung app, o na-visit mo 'yung site kahit once, saved na for offline use ang bawat page, **Immediate Help included**. Nagbubukas 'yung hotline numbers kahit walang signal. Pero para makatawag, kailangan pa rin ng phone signal.",
+  "chip_fil": "Gumagana ba offline?",
+  "chip_tl": "Gumagana ba 'to offline?"
+ },
+ "blog": {
+  "a_fil": "Oo, may blog ang Kadua na may bagong post linggo-linggo tungkol sa araw-araw na mental wellness, nakasulat sa simpleng English na may mga linyang Filipino, at may nakalistang sources.",
+  "a_tl": "Yes, may blog ang Kadua, may new post every week about everyday mental wellness topics, written in plain English na may Filipino lines, at naka-list 'yung sources.",
+  "chip_fil": "Basahin ang blog",
+  "chip_tl": "Read the blog"
+ },
+ "newsletter": {
+  "a_fil": "May **libreng lingguhang sulat** ang Kadua: isang post o guide tuwing Lunes. Mag-sign up sa blog o sa home page; email mo lang ang hinihingi. Habang hindi pa naka-connect ang inbox ng Kadua, naka-**demo mode** ang sign-ups, kaya wala pang naipapadala.",
+  "a_tl": "May **free weekly letter** ang Kadua: isang post o guide every Monday. Sign up ka sa blog o sa home page; email mo lang 'yung kailangan. Habang hindi pa connected 'yung inbox ng Kadua, naka-**demo mode** muna ang sign-ups, so wala pang nase-send.",
+  "chip_fil": "Updates sa email",
+  "chip_tl": "Email updates"
+ },
+ "plans": {
+  "a_fil": "**Libreng gamitin** ang Kadua. May optional na bayad na extras: ang **Kadua Plus** subscription at mga single paid guide. Sa susunod na phase pa ang Kasama Kit (₱799) at guided journal (₱349). Puwedeng magbago ang presyo, kaya tingnan ang Plans page. **Demo lang** ang payment sa ngayon.",
+  "a_tl": "**Free to use** ang Kadua. Optional paid extras: 'yung **Kadua Plus** subscription at single paid guides. Sa later phase pa darating ang Kasama Kit (₱799) at guided journal (₱349). Puwedeng magbago ang prices, so check mo ang Plans page. **Demo only** pa ang payment ngayon.",
+  "chip_fil": "Plans at bayad na options",
+  "chip_tl": "Plans at paid options"
+ },
+ "kadua-plus": {
+  "a_fil": "Ang **Kadua Plus** ay ang optional na bayad na subscription, ₱149 kada buwan sa ngayon (puwedeng magbago ang presyo; nasa Plans page ang kasalukuyan). Lahat ng nasa site ngayon ay mananatiling libre kahit wala nito. **Demo** pa lang ang checkout, kaya walang perang gumagalaw.",
+  "a_tl": "Ang **Kadua Plus** ay 'yung optional paid subscription, ₱149 a month for now (puwedeng magbago ang prices; nasa Plans page 'yung current). Lahat ng nasa site today, free pa rin kahit wala ka nito. **Demo** pa lang ang checkout, so walang perang gumagalaw.",
+  "chip_fil": "Ano ang Kadua Plus?",
+  "chip_tl": "Ano 'yung Kadua Plus?"
+ },
+ "paid-guides": {
+  "a_fil": "Tatlong paid guide, ₱99 bawat isa sa ngayon (tingnan ang Plans para sa kasalukuyang presyo): **Kapag Kinakabahan: 14 Days of Practice for Everyday Worry**, **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety**, at **Kasama sa Pag-aaral: A Stress Workbook for Students**.",
+  "a_tl": "Tatlong paid guides, ₱99 each for now (check mo ang Plans para sa current price): **Kapag Kinakabahan: 14 Days of Practice for Everyday Worry**, **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety**, at **Kasama sa Pag-aaral: A Stress Workbook for Students**.",
+  "chip_fil": "Mga bayad na guide",
+  "chip_tl": "Paid guides"
+ },
+ "gcash-demo": {
+  "a_fil": "**Demo lang** ang GCash checkout sa Kadua. Walang perang gumagalaw at hindi nito hihingin ang GCash number, MPIN, o OTP mo. Kung may page o message na humihingi niyan sa pangalan ng Kadua, huwag mong ibigay, at i-report mo.",
+  "a_tl": "**Demo only** 'yung GCash checkout sa Kadua. Walang perang gumagalaw at hindi nito hihingin ang GCash number, MPIN, o OTP mo. Kung may page o message na humihingi niyan in Kadua's name, 'wag mong ibigay, at i-report mo.",
+  "chip_fil": "Pagbayad gamit ang GCash",
+  "chip_tl": "Pagbayad with GCash"
+ },
+ "is-payment-real": {
+  "a_fil": "Hindi. **Demo** ang checkout, kaya walang na-charge at walang kailangang i-refund. Nandiyan lang ito para ipakita kung paano gagana ang pagbabayad. Kung may perang talagang nawala sa account mo, hindi iyon dahil sa Kadua; kontakin mo nang diretso ang bangko mo o ang GCash.",
+  "a_tl": "No. **Demo** lang 'yung checkout, so walang na-charge at wala ring kailangang i-refund. Nandiyan siya para ipakita kung paano gagana 'yung payment. Kung may pera talagang nawala sa account mo, hindi 'yun through Kadua; contact mo directly ang bank mo o GCash.",
+  "chip_fil": "Na-charge ba ako?",
+  "chip_tl": "Na-charge ba ako?"
+ },
+ "kasama-kit": {
+  "a_fil": "Ang **Kasama Kit** (₱799) ay planong self-care item para sa susunod na phase, gagawin lang kung sapat ang may gusto nito at kumpirmado na ang suppliers at delivery. Walang kahit anong ibinebenta ang Kadua na papalit sa propesyonal na treatment.",
+  "a_tl": "Ang **Kasama Kit** (₱799) ay planned self-care item for a later phase, gagawin lang kung enough people ang may gusto at confirmed na 'yung suppliers at delivery. Walang ibinebenta ang Kadua na magre-replace sa professional treatment, ever.",
+  "chip_fil": "Ang Kasama Kit",
+  "chip_tl": "Ang Kasama Kit"
+ },
+ "guided-journal": {
+  "a_fil": "May **guided journal** (₱349) na planado para sa susunod na phase. Hindi mo kailangang hintayin: libre ang **30 Journaling Prompts, in English and Filipino** at gagana sa kahit anong notebook.",
+  "a_tl": "May **guided journal** (₱349) na planned for a later phase. Hindi mo kailangang hintayin 'yun: free ang **30 Journaling Prompts, in English and Filipino** at works siya sa kahit anong notebook.",
+  "chip_fil": "Guided journal",
+  "chip_tl": "Guided journal"
+ },
+ "for-professionals": {
+  "a_fil": "Puwedeng mag-apply ang mga lisensyadong propesyonal at organisasyon sa Find Support page. Bawat listing ay dumadaan sa PRC license check, contact check, at spot-check ng adviser. **Libre ang mga unang listing habang pilot.** Pagkatapos ng pilot, **₱4,990 kada taon** ang verified listing.",
+  "a_tl": "Licensed professionals at organizations, puwedeng mag-apply sa Find Support page. Every listing dumadaan sa PRC license check, contact check, at adviser spot-check. **Free ang first listings during the pilot.** After the pilot, **₱4,990 a year** ang verified listing.",
+  "chip_fil": "Propesyonal ako",
+  "chip_tl": "Professional ako"
+ },
+ "listing-verification": {
+  "a_fil": "Bago lumabas ang isang listing: may application, **PRC license check** online, check kung talagang naaabot sila sa phone o booking link, at kumpirmadong kasalukuyang singil. May lisensyadong adviser na nag-i-spot-check ng kahit isa sa bawat limang listing kada buwan. May petsa ng huling check ang bawat listing.",
+  "a_tl": "Bago mag-appear ang isang listing: may application, **PRC license check** online, check kung talagang naaabot sila through the phone o booking link, at confirmed ang current fees. May licensed adviser na nag-spot-check ng at least one in five listings every month. Nakalagay sa bawat listing 'yung last-checked date.",
+  "chip_fil": "Paano sinusuri ang listings",
+  "chip_tl": "Paano chine-check listings"
+ },
+ "are-listings-real": {
+  "a_fil": "Hindi pa. Ang directory ay nagpapakita ng **malinaw na naka-label na sample entries** para ipakita kung paano ito gumagana. Lalabas lang ang totoong listings pagkatapos ng verification. Habang wala pa, nasa Free consult page ang mga totoong public clinic na na-check, at kumpirmado ang hotlines.",
+  "a_tl": "Not yet. Ang nasa directory ngayon ay **clearly labelled sample entries** para makita mo kung paano siya gumagana. Lalabas lang 'yung real listings after verification. Meanwhile, nasa Free consult page 'yung real public clinics na na-check na, at confirmed ang hotlines.",
+  "chip_fil": "Totoo ba ang listings?",
+  "chip_tl": "Real ba ang listings?"
+ },
+ "partner": {
+  "a_fil": "Puwedeng kontakin ng mga school, organisasyon, at grupo ang team sa report and contact form; piliin ang **partner inquiry**. Ang mga propesyonal na gusto ng listing ay mag-apply sa Find Support. Ang hobby groups ay mag-apply sa Community page.",
+  "a_tl": "Schools, organizations, at groups, puwede n'yong i-reach ang team through the report and contact form; piliin ang **partner inquiry**. Professionals na gusto ng listing, mag-apply sa Find Support. Hobby groups naman, sa Community page mag-apply.",
+  "chip_fil": "Makipag-partner sa Kadua",
+  "chip_tl": "Partner with Kadua"
+ },
+ "report": {
+  "a_tl": "Thanks sa pag-flag. Sabihin mo kung ano 'yung mali at saang page, at mag-add ka lang ng email kung gusto mo ng reply. Hindi 24/7 binabantayan ang inbox, so kung kailangan mo ng help ngayon, gamitin mo ang hotlines.",
+  "chip_fil": "Mag-report ng problema",
+  "chip_tl": "Report a problem"
+ },
+ "contact": {
+  "a_fil": "Gamitin ang **report and contact form** (link sa baba ng bawat page, o i-tap ang Report a problem dito). Piliin ang category na bagay: contact, partner inquiry, privacy request, o maling detalye. Walang phone line ang Kadua; para sa urgent na tulong, gamitin ang hotlines.",
+  "a_tl": "Use mo 'yung **report and contact form** (link sa bottom ng bawat page, o i-tap ang Report a problem dito). Piliin 'yung category na fit: contact, partner inquiry, privacy request, o wrong detail. Walang phone line ang Kadua; for urgent help, gamitin mo ang hotlines.",
+  "chip_fil": "Kontakin ang team",
+  "chip_tl": "Contact the team"
+ },
+ "community-groups": {
+  "a_fil": "Sa Community page, naka-grupo ang mga activity sa categories tulad ng sports, arts and crafts, music, reading, games, faith and service, peer support, at campus groups. **Sine-set up pa ang partner listings**; puwede kang mag-sign up para malaman mo kapag may bukas nang grupo malapit sa iyo.",
+  "a_tl": "Sa Community page, naka-group 'yung activities into categories like sports, arts and crafts, music, reading, games, faith and service, peer support, at campus groups. **Partner listings are still being set up**; puwede kang mag-sign up para malaman mo kapag open na 'yung groups near you.",
+  "chip_fil": "Mga community group",
+  "chip_tl": "Community groups"
+ },
+ "run-a-group": {
+  "a_fil": "Ayos. Gamitin ang **I run a group** sa Community page. Ilalista lang ng Kadua ang isang grupo pagkatapos makausap ang organizer at magkasundo sa participation rules: magkita sa public na lugar o platform, may report link sa bawat listing, at crisis routing papunta sa Immediate Help.",
+  "a_tl": "Nice. Use mo 'yung **I run a group** sa Community page. Nili-list lang ng Kadua ang group after makausap ang organizer at mag-agree sa participation rules: meet in public places o platforms, may report link sa every listing, at crisis routing to Immediate Help.",
+  "chip_fil": "May pinapatakbo akong grupo",
+  "chip_tl": "I run a group"
+ },
+ "community-rules": {
+  "a_fil": "Bawat nakalistang grupo ay may organizer na may pangalan at nakausap na ng Kadua. Bawal ang harassment, bawal ipagkalat ang private info ng iba, at walang medical advice sa pagitan ng members. Public ang mga meeting. Napupunta ang reports sa moderation contact at inaaksyunan sa loob ng 24 oras. Hindi therapy ang peer support.",
+  "a_tl": "Every listed group may named organizer na nakausap na ng Kadua. No harassment, bawal i-share ang private info ng iba, at walang medical advice between members. Public ang meetings. 'Yung reports, napupunta sa moderation contact at inaaksyunan within 24 hours. Hindi therapy ang peer support.",
+  "chip_fil": "Rules at safety ng grupo",
+  "chip_tl": "Group rules at safety"
+ },
+ "hotlines-checked": {
+  "a_fil": "Bawat number ay chine-check sa sariling page ng operator o sa may petsang news report bago ilabas, at chine-check ulit kada 90 araw. Hindi isinasama ang mga number na hindi makumpirma. Nakalagay sa page ang petsa ng huling check.",
+  "a_tl": "Every number, chine-check sa sariling page ng operator o sa dated news report bago i-live, at rechecked every 90 days. 'Yung numbers na hindi ma-confirm, hindi isinasama. Naka-show sa page 'yung last-checked date.",
+  "chip_fil": "Chine-check ba ang hotlines?",
+  "chip_tl": "Checked ba ang hotlines?"
+ },
+ "guides-reviewed": {
+  "a_fil": "Bawat guide ay isinusulat mula sa public health guidance (WHO, batas at ahensya ng Pilipinas) na may sources sa dulo. Binabasa ito ng isang qualified na mental health adviser bago markahang reviewed, at ang mga guide na naghihintay pa ay may **Review status: pending** sa itaas.",
+  "a_tl": "Every guide, drafted from public health guidance (WHO, Philippine law at agencies) na may sources sa dulo. May qualified mental health adviser na nagbabasa bago siya i-mark as reviewed, at 'yung guides na naghihintay pa, may **Review status: pending** sa top.",
+  "chip_fil": "Sino nagre-review ng guides?",
+  "chip_tl": "Sino nagre-review ng guides?"
+ },
+ "talk-now": {
+  "a_tl": "May makakausap kang real person ngayon, 24/7. **NCMH Crisis Hotline: 1553** (toll-free landline) or **0919-057-1553**. Kung in danger ka right now: **911**. Hindi mo kailangan ng right words. \"Hindi ko alam kung paano magsimula\" ay okay nang first line.",
+  "chip_fil": "Makipag-usap sa tao ngayon",
+  "chip_tl": "Talk to someone now"
+ },
+ "hotline-what-to-say": {
+  "a_tl": "Responder ang sasagot. Itatanong nila kung ano'ng nangyayari at kung safe ka right now. Puwede kang mag-speak in any language, at i-share lang 'yung comfortable ka. Okay lang umiyak o mag-silent. \"Hindi ko alam kung bakit ako tumawag, pero hindi ako okay\" ay complete opening na.",
+  "chip_fil": "Ano'ng sasabihin ko sa tawag?",
+  "chip_tl": "Ano'ng sasabihin ko sa call?"
+ },
+ "hotline-busy": {
+  "a_tl": "Kapag busy, ibig sabihin may iba ring tumatawag. Try mo 'yung next number sa Immediate Help page (may mobile lines ang NCMH, at may 24/7 line ang In Touch). Kung in danger ka, call **911** o pumunta sa nearest ER. Habang naghihintay, ask mo ang isang tao near you na samahan ka.",
+  "chip_fil": "Busy ang linya",
+  "chip_tl": "Busy 'yung line"
+ },
+ "emergency-other": {
+  "a_tl": "Call **911** now, o dalhin mo siya sa nearest emergency room. Samahan mo siya. Hindi emergency service ang Kadua, pero free ang 911 at nationwide, 24/7.",
+  "chip_fil": "May nasaktan ngayon",
+  "chip_tl": "May nasaktan ngayon"
+ },
+ "nearest-er": {
+  "a_fil": "Tumatanggap ng walk-in ang kahit anong emergency room ng ospital, hindi kailangan ng appointment. Kung urgent, tumawag sa **911**. Para sa hindi urgent na consult, may mapa sa Free consult page na may **Nearest to me** button.",
+  "a_tl": "Kahit anong hospital emergency room, tumatanggap ng walk-ins, no appointment needed. Kung urgent, call **911**. For non-urgent consults, may map sa Free consult page na may **Nearest to me** button.",
+  "chip_fil": "Pinakamalapit na ER",
+  "chip_tl": "Nearest ER"
+ },
+ "find-professional": {
+  "a_tl": "Sa **Find support** directory, puwede kang mag-filter by type, mode (online o in person), area, at fee. Sample entries muna ang nandoon ngayon habang dumadaan sa verification 'yung real ones, so para sa real place today, try mo 'yung **Free consult** list. Hindi sure kung sino ang kailangan mo? Start ka sa choosing guide.",
+  "chip_fil": "Maghanap ng propesyonal",
+  "chip_tl": "Find a professional"
+ },
+ "free-consult": {
+  "a_tl": "Yes, may free options. Nasa **Free consult** page 'yung checked places: public hospitals like NCMH (free online consult) at PGH (charity OPD), city health centers (free for residents only 'yung iba), at free online sessions. Naka-indicate sa bawat isa kung para kanino siya free. Call ahead at mag-book nang maaga; puwedeng matagal ang wait.",
+  "chip_fil": "Libreng consult malapit",
+  "chip_tl": "Free consult near me"
+ },
+ "free-consult-qc": {
+  "a_fil": "Kung nakatira ka sa **Quezon City**, may libreng mental health consultation, screening, counseling, at referral sa city health centers, pati libreng maintenance medicines kapag may reseta. Magdala ng valid ID na may QC address. May anim din na Mental Wellness Access Hubs. QC Helpline: **122**.",
+  "a_tl": "Kung nakatira ka sa **Quezon City**, nag-o-offer ang city health centers ng free mental health consultation, screening, counseling, at referral, plus free maintenance medicines kapag may prescription. Magdala ka ng valid ID na may QC address. May six Mental Wellness Access Hubs din. QC Helpline: **122**.",
+  "chip_fil": "Libreng consult sa QC",
+  "chip_tl": "Free consult sa QC"
+ },
+ "free-consult-manila-area": {
+  "a_fil": "Kasama sa mga na-check na entry sa Metro Manila ang **NCMH** sa Mandaluyong (libreng online consult), **PGH** sa Manila (charity OPD, mag-book sa OCRA), **Caloocan Calm Space**, **Taguig** City Health Office (para sa residente), at QC health centers. I-filter ayon sa city sa Free consult page para sa oras at kung paano mag-book.",
+  "a_tl": "'Yung checked Metro Manila entries: **NCMH** sa Mandaluyong (free online consult), **PGH** sa Manila (charity OPD, book sa OCRA), **Caloocan Calm Space**, **Taguig** City Health Office (for residents), at QC health centers. I-filter mo by city sa Free consult page para sa hours at kung paano mag-book.",
+  "chip_fil": "Libreng consult, Metro Manila",
+  "chip_tl": "Free consults sa Metro Manila"
+ },
+ "free-consult-online": {
+  "a_fil": "Mga libreng online option sa listahan: libreng online consult ng **NCMH** sa psychiatrist para sa adults (bumubukas ang form nang 8 a.m. tuwing working days at mabilis mapuno) at isa o dalawang libreng session ng **Ateneo Bulatao Center** para sa kahit sinong Pilipino na 18+. Wala sa dalawa ang crisis line.",
+  "a_tl": "Free online options sa list: **NCMH** free online consult with a psychiatrist for adults (nagbubukas 'yung form ng 8 a.m. on working days at mabilis mapuno) at 'yung one or two free sessions ng **Ateneo Bulatao Center** para sa any Filipino 18+. Hindi crisis line ang alinman sa dalawa.",
+  "chip_fil": "Libreng online consult",
+  "chip_tl": "Free online consults"
+ },
+ "free-consult-provinces": {
+  "a_fil": "Sa labas ng Metro Manila, may mga na-check na libreng entry sa listahan sa **Cavite** (Tagaytay, General Trias, Carmona), **Laguna** (Calamba, Biñan), at **Pampanga** (provincial center, by referral). Wala pang kumpirmado sa Rizal. I-filter ayon sa area sa Free consult page.",
+  "a_tl": "Outside Metro Manila, may checked free entries sa list sa **Cavite** (Tagaytay, General Trias, Carmona), **Laguna** (Calamba, Biñan), at **Pampanga** (provincial center, by referral). Wala pang confirmed sa Rizal. I-filter mo by area sa Free consult page.",
+  "chip_fil": "Cavite, Laguna, Pampanga",
+  "chip_tl": "Cavite, Laguna, Pampanga"
+ }
+}

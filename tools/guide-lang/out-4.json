@@ -1,0 +1,170 @@
+{
+ "overthinking": {
+  "chip_fil": "Hindi ako makatigil mag-isip",
+  "chip_tl": "Di ko ma-stop mag-overthink",
+  "a_tl": "Ilabas mo sa head mo at isulat sa paper. Write mo 'yung thought, tapos one line: **\"What can I do about this today?\"** Kung wala, i-park mo muna for tomorrow's worry time. Nakakatulong din mag-move ng body for ten minutes para ma-break 'yung loop."
+ },
+ "loneliness": {
+  "chip_fil": "Pakiramdam ko nag-iisa ako",
+  "chip_tl": "Lonely ako",
+  "a_tl": "Common ang loneliness, at mas madali siyang ayusin in small steps kaysa sa malalaking hakbang. Mag-message ka sa isang tao today, kahit walang particular na topic. Try mo 'yung group na built around sa bagay na enjoy mo na, kung saan hindi pag-uusap ang main point. Kung kailangan mo ng kausap tonight, sumasagot ang hotlines 24/7."
+ },
+ "burnout": {
+  "chip_fil": "Ubos na ako",
+  "chip_tl": "Burned out na ako",
+  "a_tl": "Nabubuo ang burnout sa matagal na stress na walang sapat na recovery. Protect mo muna 'yung basics: tulog, pagkain, at real break araw-araw. Isulat mo kung ano ang pinaka-nakaka-drain sa'yo at isang bagay na puwede mong i-drop o ipa-help. Kung weeks na, makakatulong ang professional, at baka covered ito ng HR o HMO mo."
+ },
+ "exam-stress": {
+  "chip_fil": "Stress sa exam",
+  "chip_tl": "Exam stress",
+  "a_tl": "Hatiin mo sa small blocks: 25 to 45 minutes ng study, tapos short break palayo sa screen. Huwag isakripisyo ang tulog; mas malaki ang kapalit ng all-nighter kaysa sa nakukuha mo. Before ng exam, nakakatulong ang slow breathing sa kaba. Kung constant ang pressure sa school, free ang guidance office mo."
+ },
+ "grief": {
+  "chip_fil": "Namatayan ako",
+  "chip_tl": "May nawala sa'kin",
+  "a_tl": "I'm sorry. Walang tamang schedule ang grief, at dumarating siya in waves. Ituloy mo 'yung basics (tulog, pagkain, ilang tao), at hayaan mong pag-usapan mo siya. Makakatulong mag-write ng letter para sa kanya. Kung months na at hirap ka pa ring mag-function, puwede kang samahan ng psychologist para harapin ito."
+ },
+ "breakup": {
+  "chip_fil": "Kaka-break lang namin",
+  "chip_tl": "Dumadaan ako sa breakup",
+  "a_tl": "Masakit talaga ang breakups. For now: sumandal ka sa friend, keep mo 'yung routine mo, at mag-break ka muna sa pag-check ng profile niya (okay lang mag-mute). Isulat mo 'yung nararamdaman mo instead na i-send. Kung after a few weeks hindi pa rin gumagaan 'yung lungkot, makakatulong ang makipag-usap sa someone."
+ },
+ "family-conflict": {
+  "chip_fil": "Problema sa bahay",
+  "chip_tl": "Problems sa bahay",
+  "a_tl": "Nakakapagod ang family conflict kapag hindi ka makaalis. Pumili ka ng calm moments para mag-usap, gumamit ng \"I\" sentences, at okay lang mag-step away sa away. Makakatulong ang support plan para alam mo kung sino ang lalapitan. Kung may nananakit sa'yo, hindi 'yan family matter na kailangan mong tiisin mag-isa: tumawag sa **911** o 1553."
+ },
+ "social-media": {
+  "chip_fil": "Sobra na sa social media",
+  "chip_tl": "Too much social media",
+  "a_tl": "Ginawa ang feeds para hindi ka tumigil sa pag-scroll. Try mo ang small limits: walang phone sa first at last 30 minutes ng araw, i-mute 'yung accounts na nagpapa-worse ng feeling mo, at palitan ang isang scroll session ng walk o call. Pansinin mo kung ano'ng feel mo after, hindi habang nag-i-scroll."
+ },
+ "unmotivated": {
+  "chip_fil": "Wala akong gana",
+  "chip_tl": "Walang motivation",
+  "a_tl": "Kadalasan, dumarating ang motivation after mong mag-start, hindi before. Pumili ka ng task na sobrang liit na parang silly (two minutes, isang lababo ng hugasin). Magpa-araw ka at gumalaw nang konti. Kung two weeks or more na na halos wala ka nang interest sa lahat, worth it na ipa-check sa professional."
+ },
+ "sad": {
+  "chip_fil": "Malungkot ako",
+  "chip_tl": "Down ako ngayon",
+  "a_tl": "Thanks at sinabi mo. Normal ang low days, at nakakatulong ang small things: daylight, short walk, isang message sa taong trusted mo. Kung two weeks or more na, most days, at off ang tulog mo o wala kang interest sa mga bagay, kumausap ng professional. Kung naiisip mong ayaw mo nang mabuhay, tumawag sa 1553 now."
+ },
+ "anger": {
+  "chip_fil": "Mabilis akong magalit",
+  "chip_tl": "Ang bilis kong magalit",
+  "a_tl": "Signal ang anger, hindi flaw. Kapag umaakyat na, mag-step away ka, huminga palabas nang slowly, at maghintay bago ka mag-reply o mag-send ng kahit ano. Later, isulat mo kung ano ang nag-trigger. Kung natatakot kang may masaktan ka o masaktan mo ang sarili mo, tumawag sa 911 o 1553 now."
+ },
+ "homesick": {
+  "chip_fil": "Nami-miss ko ang bahay",
+  "chip_tl": "Homesick ako",
+  "a_tl": "Normal ang ma-miss ang bahay, lalo na sa simula. Mag-set ng regular call time with family, bumuo ng isang small routine sa bagong lugar, at humanap ng isang group na pupuntahan mo. Usually gumagaan ito habang nagiging familiar sa'yo ang bagong lugar."
+ },
+ "ofw-family": {
+  "chip_fil": "OFW at layo sa pamilya",
+  "chip_tl": "OFW at family distance",
+  "a_tl": "Mahirap ang distance sa both sides. Mas okay ang regular at short calls kaysa rare pero mahahaba, mag-share ng small daily things, hindi lang big news, at sumandal sa mga taong malapit sa'yo. Philippines-based ang lists ng Kadua; kung nasa abroad ka, maghanap ng support kung saan ka nakatira."
+ },
+ "holiday-stress": {
+  "chip_fil": "Stress sa holidays",
+  "chip_tl": "Holiday stress",
+  "a_tl": "May dalang pressure ang holidays: pera, mga tanong ng family, mag-isa ka habang nagpo-post ang lahat. Mag-prepare ng short exit line para sa mahirap na usapan, mag-set ng budget, at mag-keep ng isang quiet hour para sa sarili mo. Open ang NCMH Crisis Hotline 24 hours, kasama ang holidays."
+ },
+ "money-stress": {
+  "chip_fil": "Stress sa pera",
+  "chip_tl": "Money stress",
+  "a_tl": "Real stress ang money stress. Isulat mo lahat sa iisang lugar, pumili ng isang next step, at kumausap ng isang taong trusted mo. Puwede kang ituro ng social worker sa LGU mo sa public assistance. Kung kailangan mo ng care pero wala kang pambayad, may free consults."
+ },
+ "journaling": {
+  "chip_fil": "Mga tanong pang-journal",
+  "chip_tl": "Journaling prompts",
+  "a_tl": "Best ang journaling kapag short at regular. Try mo: ano'ng nangyari today, ano'ng naramdaman mo, at isang bagay na nakatulong kahit konti. Marami pa sa free prompts page, at puwede ang kahit anong notebook o notes app mo."
+ },
+ "support-plan": {
+  "chip_fil": "Gumawa ng support plan",
+  "chip_tl": "Make a support plan",
+  "a_tl": "Ang support plan ay short list na fini-fill in mo sa good day para sa bad day: signs na nadudulas ka na, ano'ng nakakatulong, mga taong puwede mong i-message, at ang hotlines. Gagabayan ka ng free kit page."
+ },
+ "when-to-get-help": {
+  "chip_fil": "Kailan dapat magpatulong",
+  "chip_tl": "Kailan dapat humingi ng help",
+  "a_tl": "Magandang line: **two weeks or more**, most days, na sobrang off ang tulog mo, wala ka nang interest sa mga dati mong gusto, nahihirapan ka sa school o work, o lumalayo ka sa lahat. 'Yan na ang point para tumigil sa pag-manage mag-isa. May thoughts ka ba na ayaw mo nang mabuhay? Pumunta sa Immediate Help now."
+ },
+ "anxiety-14-days": {
+  "chip_fil": "Gabay sa kaba sa 14 araw",
+  "chip_tl": "Anxiety in 14 days guide",
+  "a_fil": "Ang **Kapag Kinakabahan: 14 Days of Practice for Everyday Worry** ay bayad na guide: isang maliit na gawain araw-araw sa loob ng dalawang linggo, batay sa CBT self-help. Hindi nito pinapalitan ang therapy. Tingnan ang Plans page para sa presyo; demo pa lang ang checkout sa ngayon.",
+  "a_tl": "Ang **Kapag Kinakabahan: 14 Days of Practice for Everyday Worry** ay paid guide: isang small task a day for two weeks, built on CBT self-help. Hindi nito rine-replace ang therapy. Check mo ang Plans page para sa price; demo pa lang ang checkout for now."
+ },
+ "explain-anxiety-family": {
+  "chip_fil": "Paano ipaliwanag sa pamilya",
+  "chip_tl": "Pag-explain sa family",
+  "a_fil": "Pumili ng kalmadong oras, ikuwento ang nangyayari araw-araw (tulog, focus, gaano kadalas), at sabihin kung ano ang kailangan mo sa kanila. May scripts sa English at Taglish ang bayad na guide na **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety**, kasama ang para sa \"arte lang yan.\"",
+  "a_tl": "Pumili ka ng calm moment, i-share mo 'yung nangyayari day to day (tulog, focus, gaano kadalas), at sabihin mo kung ano'ng kailangan mo sa kanila. May scripts in English at Taglish ang paid guide na **Paano Ko Ipapaliwanag: Talking to Your Family About Anxiety**, kasama 'yung para sa \"arte lang yan.\""
+ },
+ "student-workbook": {
+  "chip_fil": "Workbook para sa estudyante",
+  "chip_tl": "Student stress workbook",
+  "a_fil": "Ang **Kasama sa Pag-aaral: A Stress Workbook for Students** ay bayad na workbook para sa senior high at college: workload, mga problema, exams, tulog, at libreng suporta. Tingnan ang Plans page para sa presyo. Magandang simula rin ang guidance office mo at ang libreng grounding card.",
+  "a_tl": "Ang **Kasama sa Pag-aaral: A Stress Workbook for Students** ay paid workbook para sa senior high at college: workload, problems, exams, sleep, at free support. Check mo ang Plans page para sa price. Good start din ang guidance office mo at 'yung free grounding card."
+ },
+ "myth-crazy": {
+  "chip_fil": "Pang-baliw lang ba therapy?",
+  "chip_tl": "Is therapy pang-baliw lang?",
+  "a_fil": "Hindi. Nagpapatingin ang mga tao sa propesyonal dahil sa stress, pagluluksa, breakup, school, trabaho, o pamilya, gaya ng pagpapatingin sa doktor para sa ubo bago pa lumala. Praktikal na hakbang ang humingi ng tulong nang maaga.",
+  "a_tl": "Hindi. Nagpapa-consult ang mga tao sa professionals for stress, grief, breakups, school, work, o family, same lang sa pagpunta sa doctor para sa ubo bago lumala. Practical move ang humingi ng help early."
+ },
+ "myth-arte": {
+  "chip_fil": "Sabi nila arte lang ito",
+  "chip_tl": "Sabi nila arte lang daw",
+  "a_tl": "Real ang nararamdaman mo, kahit tawagin pa itong **arte** ng mga tao sa paligid mo. Apektado ng mental health ang tulog, focus, at body din. Hindi mo kailangan ng permission ng kahit sino para maghanap ng support, at nandiyan ang free options para sa'yo."
+ },
+ "faith-pray": {
+  "chip_fil": "Pananampalataya at tulong",
+  "chip_tl": "Faith at pagpapatulong",
+  "a_tl": "Puwedeng maging real source of strength ang faith, at maraming kumakapit dito. Hindi kailangang i-replace ito ng professional help; maraming tao ang ginagawa ang pareho. Puwede mo ring itanong sa professional kung comfortable siyang isama ang faith mo sa sessions ninyo."
+ },
+ "myth-weak": {
+  "chip_fil": "Kahinaan ba ang magpatulong?",
+  "chip_tl": "Weak ba humingi ng help?",
+  "a_tl": "Ang pag-handle nito mag-isa nang matagal ang hard way, hindi ang strong way. Skill ang pag-reach out. Kahit sino, anumang gender o age, puwedeng maubos, at usually, kapag maaga kang nagpatulong, mas kaunti ang damage later."
+ },
+ "hiya": {
+  "chip_fil": "Nahihiya akong magtanong",
+  "chip_tl": "Nahihiya akong mag-ask",
+  "a_tl": "Common ang hiya, at maraming tao ang napipigilan nitong humingi ng help. Confidential ang sessions, at ikaw ang magde-decide kung sino ang makakaalam. Option ang online consults kung worried kang may makakita sa'yo sa clinic."
+ },
+ "meds-myths": {
+  "chip_fil": "Mga tanong tungkol sa gamot",
+  "chip_tl": "Questions about meds",
+  "a_fil": "Makatwiran ang mga tanong na 'yan, at para ito sa **psychiatrist o doktor**. Hindi ako puwedeng magbigay ng medical advice. Isulat ang mga alalahanin mo at dalhin sa konsulta; ipapaliwanag ng mabuting doktor kung paano gumagana ang gamot, ang side effects, at gaano katagal mo itong iinumin.",
+  "a_tl": "Fair questions 'yan, at para 'yan sa **psychiatrist o doctor**. Hindi ako puwedeng magbigay ng medical advice. Isulat mo 'yung worries mo at dalhin sa consult; ie-explain ng good doctor kung paano gumagana ang gamot, ang side effects, at gaano katagal mo ito iinumin."
+ },
+ "diagnose": {
+  "chip_fil": "May kondisyon ba ako?",
+  "chip_tl": "May condition ba ako?",
+  "a_tl": "Hindi ako puwedeng mag-diagnose, at walang chatbot o online quiz na dapat gumawa nito. Qualified professional lang ang puwede, after ka niyang makausap nang maayos. Puwedeng mag-assess at mag-diagnose ang **psychiatrist**; puwede ring mag-assess ang **psychologist**. Nasa list ang free consults."
+ },
+ "self-test": {
+  "chip_fil": "May test ba?",
+  "chip_tl": "May test ba?",
+  "a_fil": "Walang test o quiz ang Kadua. Sa propesyonal ginagawa ang tamang screening, at may ilang libreng clinic sa listahan na gumagawa nito nang walang bayad (halimbawa, ang Quezon City health centers at Caloocan Calm Space).",
+  "a_tl": "Hindi nagra-run ng tests o quizzes ang Kadua. Sa professional nangyayari ang proper screening, at may ilang free clinics sa list na ginagawa ito nang libre (Quezon City health centers at Caloocan Calm Space, for example)."
+ },
+ "medication": {
+  "chip_fil": "Tanong sa gamot",
+  "chip_tl": "Medicine questions",
+  "a_fil": "Hindi ako puwedeng magpayo tungkol sa gamot, dosis, o pagtigil. Pakitanong sa **psychiatrist, doktor, o pharmacist**. Huwag ihinto nang mag-isa ang gamot na nireseta sa'yo nang hindi kinakausap ang doktor mo. Kung sobra ang nainom mo ng kahit ano, tumawag sa **911** ngayon.",
+  "a_tl": "Hindi ako puwedeng mag-advise about medicines, doses, o pagtigil. Please ask a **psychiatrist, doctor, o pharmacist**. Huwag mong i-stop ang prescribed na gamot on your own nang hindi kinakausap ang doctor mo. Kung sobra ang nainom mo ng kahit ano, tumawag sa **911** now."
+ },
+ "physical-symptoms": {
+  "chip_fil": "Sintomas sa katawan",
+  "chip_tl": "Body symptoms",
+  "a_tl": "Kailangang ipa-check sa doctor ang body symptoms, kaya hindi ko masasabi kung ano'ng cause. Kung may chest pain, hirap huminga, o nahimatay, tumawag sa **911** o pumunta sa ER. Kung hindi, magpa-check sa doctor o sa health center mo."
+ },
+ "off-topic": {
+  "chip_fil": "Iba pa",
+  "chip_tl": "Iba pa",
+  "a_fil": "Labas na 'yan sa kaya ko. Ang alam ko lang ay tungkol sa Kadua at paghahanap ng suporta para sa mental wellness. Gusto mo ba ng tulong sa isa sa mga ito?",
+  "a_tl": "Outside na 'yan sa kaya kong gawin. Ang alam ko lang ay about Kadua at paghahanap ng mental wellness support. Gusto mo ng help sa isa sa mga ito?"
+ }
+}

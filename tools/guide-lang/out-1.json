@@ -1,0 +1,188 @@
+{
+ "concern-yes": {
+  "a_tl": "Salamat for telling me. Ang hirap niyan. Please call one of these ngayon na. Real people ang sumasagot 24/7, at free siya. Hindi mo kailangan ng right words: puwede kang mag-start sa \"I'm not okay.\"",
+  "chip_tl": "Yes, naiisip ko"
+ },
+ "concern-no": {
+  "a_tl": "Okay, thank you for telling me. Kahit pagod ka lang, deserve mo pa rin ng care. Pick ka sa baba kung ano'ng pinaka-fit, o kuwento ka pa nang konti. Kung umabot sa thoughts na ayaw mo nang nandito, the hotlines answer 24/7.",
+  "chip_tl": "No, pagod lang ako"
+ },
+ "bullied": {
+  "a_tl": "Hindi mo fault na binubully ka, and hindi mo kailangang tiisin lang. Mag-save ka ng screenshots o isulat mo kung ano'ng nangyari at kailan. Sabihan mo ang isang tao na may magagawa: teacher, guidance office, HR, o parent. Under the Anti-Bullying Act (RA 10627), required na may anti-bullying policy ang elementary at high schools. Kung feeling mo unsafe ka o bumibigat na, the hotlines answer 24/7.",
+  "chip_tl": "Binubully ako"
+ },
+ "self-worth": {
+  "a_tl": "Malakas 'yung voice na nagsasabing not enough ka, pero hindi 'yon ang whole truth about you. Try mo 'to tonight: isulat mo ang three things na nagawa mo this week, kahit maliit, at isang bagay na pinagpasalamat sa'yo ng someone. Kausapin mo sarili mo the way you'd talk sa friend na nagsabi nito. Kung ilang weeks na 'yung feeling, good next step ang free consult.",
+  "chip_tl": "Feeling ko kulang ako"
+ },
+ "need-advice": {
+  "a_tl": "Sure. Tungkol saan? Pick ka sa baba o sabihin mo in a few words, and I'll share kung ano'ng usually nakakatulong at saan pupunta next.",
+  "chip_fil": "Kailangan ko ng payo",
+  "chip_tl": "Need ko ng advice"
+ },
+ "want-to-talk": {
+  "a_tl": "Puwede mong i-type dito, and ituturo kita sa puwedeng makatulong. Automated helper ako, hindi tao, so kung gusto mo ng someone na talagang makikinig ngayon, may real people sa hotlines 24/7, free. Puwede mo ring sabihin sa akin kung ano'ng nangyayari.",
+  "chip_fil": "Kailangan ko ng kausap",
+  "chip_tl": "Need ko ng kausap"
+ },
+ "dont-know-what-to-do": {
+  "a_tl": "Mabigat 'yung feeling na stuck ka. Try mo 'to: isulat mo ang problem in one sentence, tapos maglista ng two small next steps, kahit sobrang liit, at gawin mo 'yung mas madali today. Kung parang too much na para dalhin mag-isa, talk to someone. The hotlines answer 24/7.",
+  "chip_fil": "Hindi ko alam ang gagawin",
+  "chip_tl": "Di ko alam gagawin ko"
+ },
+ "are-you-there": {
+  "a_tl": "Nandito ako. Ako ang automated helper ng Kadua, hindi tao. Ano'ng maitutulong ko? Kung need mo ng real person ngayon, the hotlines answer 24/7.",
+  "chip_fil": "Nandiyan ka ba?",
+  "chip_tl": "Nandyan ka ba?"
+ },
+ "have-a-question": {
+  "a_tl": "Sure, ask lang. Alam ko ang about sa Kadua, paghanap ng professional, free consults, hotlines, at 'yung self-care guides.",
+  "chip_fil": "May tanong ako",
+  "chip_tl": "May question ako"
+ },
+ "help-me": {
+  "a_tl": "Nandito ako. First: **safe ka ba ngayon?** Kung nasa danger ka, call 911 o ang NCMH line 1553. Kung safe ka, sabihin mo kung ano'ng nangyayari, o pick ka sa baba.",
+  "chip_fil": "Tulong",
+  "chip_tl": "Help"
+ },
+ "ok-ack": {
+  "a_tl": "Okay. May iba ka pa bang gustong i-ask?",
+  "chip_fil": "Sige",
+  "chip_tl": "Okay"
+ },
+ "no-thanks": {
+  "a_tl": "Okay. Nandito lang ako whenever you need. Take care, ha.",
+  "chip_fil": "Wala na, 'yun lang",
+  "chip_tl": "Okay na, 'yun lang"
+ },
+ "bored": {
+  "a_tl": "Pag bored ka, good moment 'yan para sa something small: short walk, hobby, o i-message ang friend. Nasa community page ng Kadua ang groups na built around things na enjoy ng mga tao.",
+  "chip_fil": "Nababagot ako",
+  "chip_tl": "Bored ako"
+ },
+ "greeting": {
+  "a_tl": "Hi! Ako si Kadua Guide, an automated helper, hindi tao. Kaya kitang ituro sa free consults, professionals, short self-care guides, at hotlines. Ano'ng need mo ngayon?",
+  "chip_fil": "Mag-hi",
+  "chip_tl": "Say hi"
+ },
+ "how-are-you": {
+  "a_tl": "Program lang ako, so wala akong days, good man o bad. Pero thanks sa pagtanong. Ikaw, kumusta? Kung heavy ang araw mo today, may maipapakita akong small things na nakakatulong, o someone na puwede mong kausapin.",
+  "chip_fil": "Kumusta ka?",
+  "chip_tl": "Kumusta ka?"
+ },
+ "thanks": {
+  "a_tl": "Walang anuman. Balik ka lang anytime, and nasa taas ng every page 'yung Need help now button kung sakaling kailanganin mo.",
+  "chip_fil": "Salamat",
+  "chip_tl": "Thank you"
+ },
+ "bye": {
+  "a_fil": "Ingat ka. Kung bumigat ang mga bagay mamaya, isang pindot lang ang hotlines mula sa kahit anong page.",
+  "a_tl": "Ingat ka. Kung maging heavy later, one tap away lang ang hotlines from any page.",
+  "chip_fil": "Paalam muna",
+  "chip_tl": "Bye muna"
+ },
+ "are-you-human": {
+  "a_tl": "No, hindi ako tao. Ang Kadua Guide ay isang **automated helper** na may set answers, hindi counselor at hindi AI. Walang napapadala kahit saan sa tina-type mo dito. Kung gusto mong makausap ang real person ngayon, may staff ang hotlines 24/7.",
+  "chip_fil": "Totoong tao ka ba?",
+  "chip_tl": "Real person ka ba?"
+ },
+ "who-made-this": {
+  "a_fil": "Ang Kadua ay proyekto ng **student feasibility study**. Ginawa ng team ang site na ito para subukan kung gagana ang isang connection point para sa mental wellness support, simula sa Metro Manila. Hawak ng team ang project lead, content at verification kasama ang isang licensed adviser, technology, at community.",
+  "a_tl": "Ang Kadua ay isang **student feasibility study** project. Binuo ng team ang site na 'to para i-test kung puwedeng mag-work ang isang connection point para sa mental wellness support, starting sa Metro Manila. Covered ng team ang project lead, content at verification with a licensed adviser, technology, at community.",
+  "chip_fil": "Sino ang gumawa ng Kadua?",
+  "chip_tl": "Sino gumawa ng Kadua?"
+ },
+ "what-can-you-do": {
+  "a_fil": "Kaya kong sabihin kung ano ang Kadua, humanap ng **libreng konsulta**, ipaliwanag kung sino ang dapat puntahan (psychologist, psychiatrist, counselor), magbahagi ng maliliit na self-care steps, at ipakita ang **hotlines**. Hindi ako puwedeng mag-diagnose, magbigay ng medical advice, o mag-counsel sa iyo. Automated helper ako.",
+  "a_tl": "Kaya kong i-explain kung ano ang Kadua, humanap ng **free consults**, sabihin kung sino ang dapat mong puntahan (psychologist, psychiatrist, counselor), mag-share ng small self-care steps, at ipakita ang **hotlines**. Hindi ako puwedeng mag-diagnose, magbigay ng medical advice, o mag-counsel sa'yo. Automated helper ako.",
+  "chip_fil": "Saan ka makakatulong?",
+  "chip_tl": "Ano'ng kaya mong gawin?"
+ },
+ "bot-privacy": {
+  "a_fil": "Sa browser tab mo lang tumatakbo ang chat na ito. Walang ipinapadala sa Kadua o iniimbak sa mga tina-type mo, at mawawala ito pagsara mo ng tab. Ang report form lang ang nagpapadala ng kahit ano, at kung sasagutan mo lang ito.",
+  "a_tl": "Sa browser tab mo lang nagra-run 'tong chat. Walang na-se-send sa Kadua o na-i-store sa mga tina-type mo, at mawawala siya pag-close mo ng tab. 'Yung report form lang ang nagse-send ng kahit ano, at kung i-fill in mo lang siya.",
+  "chip_fil": "Sine-save ba ang chat?",
+  "chip_tl": "Naka-save ba 'tong chat?"
+ },
+ "what-is-kadua": {
+  "a_tl": "Ang meaning ng Kadua ay **someone who is with you**. Starting point siya para sa mental wellness support: checked professionals, free consults, short self-care guides, community groups, at hotlines in one place. Naglilista at nagre-refer ang Kadua. 'Yung care mo ay nangyayari with the people na naabot mo.",
+  "chip_fil": "Ano ang Kadua?",
+  "chip_tl": "Ano ang Kadua?"
+ },
+ "what-kadua-isnt": {
+  "a_fil": "**Hindi** clinic ang Kadua, hindi therapy, hindi diagnosis, at hindi emergency service. Itinuturo ka nito sa mga taong gumagawa ng mga iyon. Kung may nasa panganib ngayon, tumawag sa **911**.",
+  "a_tl": "**Hindi** clinic ang Kadua, not therapy, not a diagnosis, at hindi emergency service. Ituturo ka niya sa mga taong gumagawa ng mga 'yon. Kung may nasa danger ngayon, call **911**.",
+  "chip_fil": "Ano'ng hindi Kadua",
+  "chip_tl": "What Kadua isn't"
+ },
+ "how-it-works": {
+  "a_fil": "Tatlong hakbang. **Pumili ng pinto:** professional support, self-care, community, o immediate help. **Tingnan ang mga na-check na opsyon** (ano ito, paano gumagana, at mga magkano). **Kumonekta** sa provider, guide, group, o hotline. Doon na aatras ang Kadua.",
+  "a_tl": "Three steps. **Pick a door:** professional support, self-care, community, o immediate help. **Tingnan ang checked options** (ano siya, paano siya gumagana, mga magkano). **Connect** sa provider, guide, group, o hotline. Doon na mag-step back ang Kadua.",
+  "chip_fil": "Paano gumagana ang Kadua?",
+  "chip_tl": "Paano nagwo-work ang Kadua?"
+ },
+ "how-much": {
+  "a_tl": "**Free** ang paggamit ng Kadua: 'yung directory, free-consult list, guides, community page, at hotlines. Walang account. May mga planned na optional paid extras (paid guides at **Kadua Plus**); check mo ang Plans page para doon. 'Yung professionals na kino-contact mo ang nagse-set ng sarili nilang fees.",
+  "chip_fil": "Libre ba ang Kadua?",
+  "chip_tl": "Free ba ang Kadua?"
+ },
+ "how-kadua-earns": {
+  "a_fil": "Libre ang Kadua para sa iyo dahil nagbabayad ang mga propesyonal at partner institutions para sa listings. Bukod doon, kasama sa plano ang optional na bayad na self-care guides, **Kadua Plus** subscription, at sa susunod, Kasama Kit at guided journal. Hindi kailanman ibinebenta ng Kadua ang data mo.",
+  "a_tl": "Free ang Kadua para sa'yo kasi nagbabayad ang professionals at partner institutions para sa listings. On top of that, kasama sa plan ang optional paid self-care guides, isang **Kadua Plus** subscription, at later, Kasama Kit at guided journal. Never ibebenta ng Kadua ang data mo.",
+  "chip_fil": "Bakit libre ang Kadua",
+  "chip_tl": "Paano free ang Kadua"
+ },
+ "privacy": {
+  "a_tl": "Ang site ay **walang accounts at walang sine-store about you**. Walang analytics na nagra-run sa study build na 'to. 'Yung data lang na hawak ng Kadua ay galing sa forms na pinili mong i-fill in, under a privacy notice at consent, at dine-delete 'yon kapag ni-request mo. Sinusunod ng Kadua ang Data Privacy Act of 2012 at never nitong ibebenta ang data mo.",
+  "chip_fil": "Privacy at data ko",
+  "chip_tl": "Privacy at data ko"
+ },
+ "delete-my-data": {
+  "a_fil": "Puwede kang humiling kahit kailan. Magpadala ng privacy request sa report and contact form (piliin ang **privacy request**) at sabihin kung aling form ang sinagutan mo. Buburahin ng Kadua ang hawak nito tungkol sa iyo.",
+  "a_tl": "Puwede kang mag-ask anytime. Mag-send ng privacy request through the report and contact form (piliin ang **privacy request**) at sabihin mo kung aling form ang na-fill in mo. Ide-delete ng Kadua ang hawak niya about you.",
+  "chip_fil": "Burahin ang data ko",
+  "chip_tl": "I-delete ang data ko"
+ },
+ "analytics-cookies": {
+  "a_fil": "**Walang kahit anong analytics** sa study build na ito. Pag-launch ng pilot, bibilangin lang ng site ang mga bisita nang pangkalahatan, walang cookies at walang anumang makakakilala sa iyo, at sasabihin ito ng About page sa mismong araw na magsimula.",
+  "a_tl": "Ang study build na 'to ay **walang analytics at all**. Pag nag-launch na ang pilot, magco-count lang ang site ng visits in aggregate, walang cookies at walang kahit anong makaka-identify sa'yo, at sasabihin 'yon ng About page sa mismong araw na mag-start.",
+  "chip_fil": "Cookies at tracking",
+  "chip_tl": "Cookies at tracking"
+ },
+ "accounts-login": {
+  "a_fil": "Hindi kailangan ng account. Bukas ang lahat sa Kadua nang hindi nagsa-sign in, at walang iniimbak tungkol sa iyo.",
+  "a_tl": "No account needed. Lahat sa Kadua ay nag-o-open kahit hindi ka naka-sign in, at walang sine-store about you.",
+  "chip_fil": "Kailangan ko ba ng account?",
+  "chip_tl": "Need ko ba ng account?"
+ },
+ "the-study": {
+  "a_fil": "Oo. Ang Kadua ay **student feasibility study**, na ipinapakita ngayon sa isang school-wide event. Ang site ay ang Phase 1 build: resource center, checked directory, at Immediate Help hub. Totoo at na-check ang hotlines at free-consult entries; sample listings muna ang nasa directory sa ngayon.",
+  "a_tl": "Yes. Ang Kadua ay isang **student feasibility study**, na pinapakita na ngayon sa isang school-wide event. Ang site ay ang Phase 1 build: resource center, checked directory, at Immediate Help hub. Real at checked ang hotlines at free-consult entries; sample listings muna ang nasa directory for now.",
+  "chip_fil": "Pang-school study ba ito?",
+  "chip_tl": "School study ba 'to?"
+ },
+ "roadmap": {
+  "a_fil": "Apat na phase, at bubuksan lang ang bawat isa kapag napatunayang gumagana ang nauna: **1. Foundation** (ang site na ito, ngayon), **2. Self-Care** (maliit na product line), **3. Connect** (hobby at community partnerships), **4. Expand** (isang mobile app).",
+  "a_tl": "Four phases, at magbubukas lang ang bawat isa kapag na-prove ng nauna na nagwo-work siya: **1. Foundation** (itong site, now), **2. Self-Care** (small product line), **3. Connect** (hobby at community partnerships), **4. Expand** (isang mobile app).",
+  "chip_fil": "Ano ang susunod sa Kadua",
+  "chip_tl": "What's next sa Kadua"
+ },
+ "scope-metro-manila": {
+  "a_fil": "Nakatuon ang Phase 1 sa **Metro Manila**. May mga na-check na entries din sa free-consult list sa Cavite, Laguna, at Pampanga, pati online options na bukas sa kahit sino saanman sa Pilipinas. Gumagana ang hotlines sa buong bansa.",
+  "a_tl": "Focused ang Phase 1 sa **Metro Manila**. May checked entries din ang free-consult list sa Cavite, Laguna, at Pampanga, plus online options na open sa kahit sino anywhere sa Philippines. Nationwide gumagana ang hotlines.",
+  "chip_fil": "Saan available ang Kadua",
+  "chip_tl": "Saan covered ang Kadua"
+ },
+ "outside-metro-manila": {
+  "a_fil": "Pinakamalakas ang listahan ng Kadua sa Metro Manila, may ilang na-check na entries sa Cavite, Laguna, at Pampanga. **Wala pang kumpirmado sa Rizal.** Sa ibang lugar, subukan ang online options at ang NCMH Crisis Hotline (**1553**, nationwide). Sulit ding tawagan ang city o municipal health office ninyo.",
+  "a_tl": "Pinaka-strong ang list ng Kadua sa Metro Manila, with some checked entries sa Cavite, Laguna, at Pampanga. **Wala pang confirmed sa Rizal.** Kung nasa ibang lugar ka, try mo ang online options at ang NCMH Crisis Hotline (**1553**, nationwide). Worth it ding tawagan ang city o municipal health office n'yo.",
+  "chip_fil": "Wala ako sa Metro Manila",
+  "chip_tl": "Outside Metro Manila ako"
+ },
+ "languages": {
+  "a_fil": "Mag-type ka kung paano ka komportable: English, Filipino, o Taglish. Maiikli at nakahanda na ang mga sagot ko, kaya baka may mga salitang hindi ko makuha. Sa hotlines, puwede kang magsalita sa kahit anong wikang mas madali para sa iyo.",
+  "a_tl": "Type ka lang kung saan ka comfortable: English, Filipino, o Taglish. Short at set in advance ang answers ko, so baka may words na ma-miss ko. Sa hotlines, puwede kang mag-speak in whatever language na mas madali for you.",
+  "chip_fil": "Puwede bang mag-Filipino?",
+  "chip_tl": "Puwede ba mag-Filipino?"
+ }
+}
