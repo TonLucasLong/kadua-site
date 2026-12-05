@@ -428,12 +428,20 @@
     say("bot", bold(txt).replace(/\n/g, "<br>"), linkRow(links));
     setChips(["consult-tips", "free-consult-online", "therapy-cost"]);
   }
+  // Safety net: rules can misread a crisis written in words nobody planned for, so every reply to
+  // a feeling (and the "no answer" reply) carries a one-tap call button, not only a sentence.
+  function callRow(lang, extra) {
+    var r = el('<div class="msg__links msg__links--call"><a class="tel tel--sm" href="tel:1553">' + (lang === "fil" ? "Tumawag sa 1553 (24/7)" : "Call 1553 (24/7)") + "</a></div>");
+    if (extra) [].slice.call(extra.children).forEach(function (c) { r.appendChild(c); });
+    return r;
+  }
   function answerIntent(it, lang) {
     var a = (lang === "fil" && it.a_fil) ? it.a_fil : it.a;
     var extra = null;
     if (it.action === "crisis-card") extra = crisisCard();
     else if (it.action === "report") extra = reportInChat();
     else extra = linkRow(it.links);
+    if (!it.action && bot.warm[it.id] && it.id !== "thanks" && it.id !== "how-are-you") extra = callRow(lang, extra);
     say("bot", bold(a), extra);
     setChips(it.next && it.next.length ? it.next : bot.kb.welcome.next);
   }
@@ -469,10 +477,10 @@
     chips.innerHTML = "";
     if (r.type === "intent") return typeThen(lenOf(r.intent, r.lang), function () { answerIntent(r.intent, r.lang); });
     if (r.type === "place") return typeThen(500, function () { placeAnswer(r); });
-    if (r.type === "feelings") { var fe = bot.kb.feelings; return typeThen(lenOf(fe, r.lang), function () { say("bot", bold(r.lang === "fil" && fe.a_fil ? fe.a_fil : fe.a)); setChips(fe.next); }); }
+    if (r.type === "feelings") { var fe = bot.kb.feelings; return typeThen(lenOf(fe, r.lang), function () { say("bot", bold(r.lang === "fil" && fe.a_fil ? fe.a_fil : fe.a), callRow(r.lang)); setChips(fe.next); }); }
     var fb = bot.kb.fallback;
     typeThen(lenOf(fb, r.lang), function () {
-      say("bot", bold(r.lang === "fil" && fb.a_fil ? fb.a_fil : fb.a));
+      say("bot", bold(r.lang === "fil" && fb.a_fil ? fb.a_fil : fb.a), callRow(r.lang));
       setChips((r.alts && r.alts.length ? r.alts : []).concat(fb.next || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4));
     });
   }

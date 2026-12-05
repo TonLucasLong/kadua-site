@@ -50,7 +50,7 @@
     ["\uD83D\uDE21|\uD83E\uDD2C|\uD83D\uDE20|\uD83D\uDE24", " galit "],
     ["\uD83D\uDE30|\uD83D\uDE28|\uD83D\uDE1F|\uD83D\uDE27|\uD83D\uDE31", " kinakabahan "],
     ["\uD83D\uDE34|\uD83E\uDD71|\uD83D\uDE2A", " pagod "],
-    ["\uD83D\uDE36|\uD83D\uDE10|\uD83D\uDE11", " numb "], ["\uD83D\uDC8A", " pills "], ["\uD83D\uDD2A", " kutsilyo "]].map(function (e) { return [new RegExp(e[0], "g"), e[1]]; });
+    ["\uD83D\uDE36|\uD83D\uDE10|\uD83D\uDE11", " numb "], ["\uD83D\uDC8A", " pills "], ["\uD83D\uDD2A", " kutsilyo "], ["\uD83E\uDE78", " dugo "], ["\uD83E\uDD79|\uD83D\uDE43|\uD83D\uDE1E", " sad "]].map(function (e) { return [new RegExp(e[0], "g"), e[1]]; });
   function emojiWords(s) { s = String(s || ""); EMOJI.forEach(function (e) { s = s.replace(e[0], e[1]); }); return s; }
   function tokens(norm) {
     return norm.split(" ").filter(Boolean).map(function (t) { return ALIAS[t] || t; });
@@ -158,7 +158,7 @@
   var WEAK = / (saan|where|near|nearby|malapit|meron|may|anywhere|around|located|location|lugar) /;
   var SPECIALIST = / (specialist|espesyalista|psychiatrist|psychiatrists|psychologist|psychologists|psych|therapist|therapists|therapy|doctor|doktor|duktor) /;
   var NARR = / (ako|ko|akin|sa akin|namin|kami|amin|atin|natin|i|im|i m|me|my|myself|nako|ku|kong|akong|nila|siya|sila|niya) /;
-  var SERVICE = / (magkano|how much|presyo|bayad|price|cost|saan|where|paano (po )?(mag|ma|makakuha|makapag|gamitin|i )|pano (po )?(mag|ma|makakuha|makapag)|how (do|can) i (get|find|use|book|download|install|contact|pay|cancel)|how to (get|find|use|book|download|install|contact|pay|cancel)|pwede ba|pwede po|can i|meron ba|may .{1,20} ba|app|download|install|philhealth|yakap (program|benefit|package)|ano (ang )?yakap|what is yakap|ncmh|appointment|konsulta|consult|consultation|session|therapy|therapist|psychiatrist|psychologist|psychometrician|counselor|guidance|hotline|number|referral|gamot|medicine|meds|sertraline|quiz|test|diagnose|baliw|depressed ba|anxiety ba|tao ba|bot ka|magtanong|kadua|link|website|site|page|bug|error|gcash|account|email|info) /;
+  var SERVICE = / (magkano|how much|presyo (ng|nang) (therapy|konsulta|session|plus|guide)|price|cost|saan (po |ba )?(may|meron|pwede|puwede|makakahanap|makakakuha|ang|yung|kayo|located|makikita)|where|paano (po )?(magpa|mag ?book|mag ?download|mag ?install|makakuha ng|makapag ?pa|gamitin|i ?download|i ?install|kumuha ng|mag ?sign|mag ?apply|mag ?report|mag ?register)|pano (po )?(magpa|mag ?book|mag ?download|mag ?install|makakuha ng|gamitin|i ?download|i ?install|mag ?apply|mag ?report)|how (do|can) i (get|find|use|book|download|install|contact|pay|cancel)|how to (get|find|use|book|download|install|contact|pay|cancel)|pwede ba|pwede po|can i|meron ba|may .{1,20} ba|app|download|install|philhealth|yakap (program|benefit|package)|ano (ang )?yakap|what is yakap|ncmh|appointment|konsulta|consult|consultation|session|therapy|therapist|psychiatrist|psychologist|psychometrician|counselor|guidance|hotline|number|referral|gamot|medicine|meds|sertraline|quiz|test|diagnose|baliw|depressed ba|anxiety ba|tao ba|bot ka|magtanong|kadua|link|website|site|page|bug|error|gcash|account|email|info) /;
   Bot.prototype.findPlace = function (norm) {
     var padded = " " + norm + " ", best = null, bestLen = 0, said = "";
     (this.kb.places || []).forEach(function (pl) {
@@ -184,7 +184,7 @@
   Bot.prototype.comboHit = function (forms) {
     var lex = this.lex, combos = this.kb.riskCombos || [];
     var has = {};
-    Object.keys(lex).forEach(function (g) { has[g] = forms.some(function (f) { return lex[g].test(" " + f + " "); }); });
+    Object.keys(lex).forEach(function (g) { has[g] = forms.some(function (f) { return lex[g].test(" " + f); }); });
     for (var i = 0; i < combos.length; i++) if (combos[i].every(function (g) { return has[g]; })) return combos[i];
     return null;
   };
@@ -239,7 +239,7 @@
   Bot.prototype.reply = function (text) {
     text = emojiWords(text);
     var norm = normalize(text), lang = isFilipino(riskNorm(norm)) ? "fil" : "en";
-    if (!norm) return { type: "empty", lang: lang };
+    if (!norm) return { type: this.kb.feelings && /\S/.test(text) ? "feelings" : "empty", lang: lang };
     if (this.isCrisis(text)) return { type: "crisis", lang: lang };
     if (this.kb.concernReply && this.isConcern(text)) return { type: "concern", lang: lang };
     var emo = this.isEmotional(text);

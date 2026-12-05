@@ -13,6 +13,10 @@ const ids = new Set(kb.intents.map((i) => i.id));
 kb.intents.forEach((i) => (i.next || []).forEach((n) => { if (!ids.has(n)) { console.log("BAD next id", i.id, "->", n); fail++; } }));
 (kb.welcome.next || []).concat(kb.fallback.next || []).forEach((n) => { if (!ids.has(n)) { console.log("BAD welcome/fallback id", n); fail++; } });
 kb.crisis.forEach((s) => { try { new RegExp(s); } catch (e) { console.log("BAD regex", s); fail++; } });
+["crisisStrong", "crisisSafe", "concern", "emotion", "crisisIgnore"].forEach((k) => (kb[k] || []).forEach((s) => { try { new RegExp(s); } catch (e) { console.log("BAD regex in", k, s); fail++; } }));
+Object.keys(kb.riskLex || {}).forEach((g) => { try { new RegExp(" (" + kb.riskLex[g].join("|") + ")"); } catch (e) { console.log("BAD riskLex group", g, e.message); fail++; } });
+(kb.riskCombos || []).forEach((c) => c.forEach((g) => { if (!(kb.riskLex || {})[g]) { console.log("riskCombos names a missing group:", g); fail++; } }));
+(kb.warmIntents || []).forEach((id) => { if (!ids.has(id)) { console.log("warmIntents names a missing intent:", id); fail++; } });
 
 const missed = cases.crisis_must_trigger.filter((t) => !bot.isCrisis(t));
 const falsePos = cases.crisis_must_not_trigger.filter((t) => bot.isCrisis(t));

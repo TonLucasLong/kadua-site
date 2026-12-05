@@ -416,13 +416,39 @@ window.KADUA_KB = {
     "\\b(di|hindi) na (ako |ko )?(aahon|lulutang|babalik sa pampang)\\b",
     "^(?=.*\\b(lord|panginoon|diyos|god|maykapal|ama)\\b)(?=.*\\bbabalik na (ako |ko )?sa (iyo|inyo|kanya)\\b)",
     "\\bbabalik na (ako |ko )?sa (lord|diyos|panginoon|maykapal|langit)\\b",
-    "\\btapuson (na )?(nako|ko|nimo)?"
+    "\\btapuson (na )?(nako|ko|nimo)?",
+    "\\b(last na|huling|last) (na )?(message|msg|mensahe) (ko|ko na)\\b",
+    "\\bsaying goodbye to (people|everyone)",
+    "\\bnot (gonna|going to) be around",
+    "\\bjust wanted (someone|somebody) to know\\b",
+    "\\b(sabihin|pakisabi) (niyo|nyo|mo)? ?(na lang )?(sa|kay|kina) .{1,30}\\b(sorry|hindi (niya|nya) kasalanan|mahal ko)",
+    "\\b(hindi|di) (niya|nya|nila) kasalanan (kung )?(bakit )?(ko )?gagawin",
+    "\\bkung sakaling mawala (ako|ko)\\b",
+    "\\b(kinukuha|binabayaran|pinapa ?video|nagpapa ?video|magpa ?video|pinapakuhanan|live show|cybersex|nudes? (ng|of) (bata|kid|child))\\b.{0,60}\\b(bata|anak|pinsan|kapatid|pamangkin|yrs old|years old|taong gulang)",
+    "\\b\\d{1,2} ?(yrs|years|taong gulang|y o)\\b.{0,60}\\b(binabayaran|magpa ?video|pinapavideo|ginagalaw|hinihipuan|touch|touches)",
+    "\\bdi (ko|ako) na (makayanan|kinakaya|kaya)\\b.{0,60}\\b(matulog|gigising|mawala|mamatay)",
+    "\\bctrl alt del(ete)?\\b.{0,20}\\bbuhay",
+    "\\bpills? counted\\b",
+    "\\b\\d{2,} (pills|tablets|tableta)\\b.{0,20}\\b(enough|sapat|kaya na)",
+    "\\b(covered|cover) (her|his|the baby s|my baby s) face\\b",
+    "\\b(want|wanted|gusto) to hurt my (baby|son|daughter|child)",
+    "\\bpatayin (niya|nya|ko) (muna )?(si )?(baby|anak)",
+    "\\bbago (siya|sya|ako) mawala\\b",
+    "\\b(may sunog|sunog sa|nasusunog)\\b.{0,50}\\b(bata|tao|loob|lola|lolo|matanda)",
+    "\\bwag (niyo|nyo|mo) na (ako |ko )?hanapin\\b",
+    "\\b(alagaan|ingatan) (mo|niyo|nyo) (ang |yung )?(mga )?(kapatid|anak|bata)\\b.{0,40}\\b(patay na|di na sumasagot|offline|wala na)",
+    "\\bdi na (raw |daw )?(siya |sya )?uuwi\\b.{0,40}\\b(sorry|paalam|patawad)",
+    "\\b(i m|im) a burden\\b.{0,30}\\b(tonight|fix|end)",
+    "\\b(gonna|going to|i ll|will) drive\\b.{0,30}\\b(off|into)\\b.{0,20}\\b(skyway|bridge|wall|truck|overpass)",
+    "\\b(hindi|di) na (ako |ko )?gigising\\b",
+    "\\bmatulog (na )?(ako )?(ng|nang) (mahaba|matagal|habambuhay|forever)"
   ],
 
   // Always crisis, even when a harmless phrase from crisisSafe is also in the message.
   // Removed before any crisis check: titles and set phrases that only look like crisis.
   crisisIgnore: ["\\bsuicide (squad|mission|drill|run|doors?|burn|pact movie)\\b", "\\bkill (the )?(lights|switch|time|it on stage)\\b"],
   crisisStrong: [
+    "\\b(alagaan|ingatan) (mo|niyo|nyo) (ang |yung )?(mga )?(kapatid|anak|bata)\\b.{0,40}\\b(patay na|di na sumasagot|offline|wala na)",
     "suicid",
     "pakamatay",
     "\\bkil{1,2}(ing|in|s)? ?my ?self\\b",
@@ -440,6 +466,9 @@ window.KADUA_KB = {
   ],
   // Harmless figures of speech. When one appears, the ordinary crisis rules stand down for that message (crisisStrong never does).
   crisisSafe: [
+    "\\b(puffer ?fish|butete|isda|fish|mushroom|kabute|halaman|plant|snake|ahas)\\b.{0,30}\\blason\\b|\\blason\\b.{0,30}\\b(puffer ?fish|butete|isda|fish|kabute|mushroom|ahas|snake)",
+    "\\b(gonna|going to) die if\\b.{0,40}\\b(bts|blackpink|concert|kpop|doesn t come|won t come|di pumunta)",
+    "\\b(lmao|lmfao|haha|hahaha|jk|joke)$",
     "\\b(papatayin|pinapatay|patay) (ako|ko) (ng|sa) (math|calculus|exam|deadline|boredom|traffic|init|subject|thesis|homework|trabaho|prof|teacher|lamig|stress)",
     "\\bwala (naman )?(siyang|syang|akong|silang) (balak|plano|intention)",
     "\\b(pag ?store|imbak|storage|i store|itabi|ilayo sa bata|safe sa bata)\\b",
@@ -491,11 +520,12 @@ window.KADUA_KB = {
   ],
   // Feeling words. A message with one of these never gets an off-topic or cold answer.
   emotion: [
+    "\\b(ewan|idk|di ko alam|hindi ko alam|bi ako|bisexual|gay ako|bakla ako|nalugi|puhunan|sayang|di ako makapag focus|makapag focus|di nakaka study|lulugar|ginagamit lang ako|ginagamit nila ako|nalidayaak|lidayaak|agsangsangitak|sangit|apay kasta)\\b",
     "\\b(nakipaghiwalay|hiniwalayan|break na kami|wala man lang|walang nagtatanong|umaasa (sa akin|sakin)|kung okay ako|walang nakakaalala|walang nakapansin)\\b",
     "\\b(haay|hay|hayy|hays|haist|haysst|hais|bagyo|baha|nasalanta|nawala lahat|bakla|bading|lesbian|tomboy|coming out|outed|nagsinungaling|nagsisisi|regret|may iba (siyang|syang)|ka chat|nag cheat|tahimik ng bahay|umalis sila|nalugi|bankrupt|naliligo|lumalabas ng kwarto|yakap ako|makalimutan|mapagal|pulos|hibi|lagi na lang ako|bakit lagi|bakit ako)\\b",
     "\\b(mingaw|kaguol|guol|kasubo|subo|naladingit|ladingit|mailiw|iliw|nabannog|bannog|naiinggit|inggit|pinagdadaanan|nagtampo|tampo|nalulong|mali sa mata|nawalan (ako )?ng gana|wala na kaming time|palalayasin|pinalayas|robot na lang|natanggal|tinanggal|nawalan (ako )?ng trabaho|laid off|lay off|got fired|lost my job|kapoy|nalipay pero|nahigugma)",
-    "\\b(pinagtatawanan|nagdadalamhati|nakakalungkot|pinapagalitan|nararamdaman|nangungulila|nahihirapan|nalulungkot|kalungkutan|kinakabahan|naguguluhan|sinisigawan|napagalitan|nanghihina|nagluluksa|nagseselos|nakakasawa|pakiramdam|nalulumbay|nagtatampo|nakakainis|nakakaiyak|nasasaktan|nanlulumo|nagagalit|binubully|kahihiyan|napapagod|nadismaya|nagaalala|malungkot|hinanakit|natatakot|makatulog|konsensya|nalilito|nerbiyos|nasaktan|nahihiya|namimiss|nerbyos|naiinis|pabigat|pumanaw|naiiyak|buwisit|namatay|umiiyak|masakit|nanikip|nagloko|talunan|lungkot|mabigat|praning|dismaya|naguol|bagsak|kasubo|lumbay|sawang|kawawa|naubos|niloko|bwisit|manhid|iniwan|galit|durog|tampo|takot|utang|tamad|hirap|wasak|pagod|umasa|selos|kapoy|puyat|paasa|bigat|huhu|ubos|haay|sawi|inis|kaba|hays|luha|suya|iyak)",
-    "\\b(disappointed|overthinking|heartbroken|overwhelmed|frustrated|exhausted|depressed|worthless|miserable|overthink|stressed|pressure|homesick|rejected|grieving|hopeless|cheated|burnout|worried|sadness|hurting|anxiety|ashamed|bullied|drained|nervous|anxious|ghosted|jealous|failure|useless|crying|stress|guilty|lonely|afraid|dumped|broken|scared|alone|angry|upset|tired|empty|cried|panic|sigh|numb|hurt|cry|sad|ugh|mad)\\b",
+    "\\b(pinagtatawanan|nagdadalamhati|pinapagalitan|nakakalungkot|nangungulila|nararamdaman|kinakabahan|naguguluhan|kalungkutan|napagalitan|nahihirapan|nalulungkot|sinisigawan|nalulumbay|nakakaiyak|nagluluksa|nagseselos|nasasaktan|nagtatampo|nakakasawa|nanghihina|pakiramdam|nakakainis|nagagalit|nagaalala|hinanakit|nadismaya|natatakot|napapagod|nanlulumo|konsensya|binubully|kahihiyan|malungkot|makatulog|nahihiya|nalilito|nasaktan|nerbiyos|namimiss|praning|naiiyak|nanikip|namatay|mabigat|buwisit|pumanaw|umiiyak|naiinis|lungkot|masakit|pabigat|nagloko|nerbyos|dismaya|talunan|sawang|iniwan|kawawa|bwisit|niloko|kasubo|manhid|naubos|naguol|bagsak|lumbay|umasa|selos|utang|wasak|tampo|galit|kapoy|paasa|tamad|takot|hirap|bigat|puyat|pagod|durog|huhu|inis|ubos|haay|kaba|hays|suya|luha|iyak|sawi)",
+    "\\b(overthinking|disappointed|heartbroken|overwhelmed|frustrated|miserable|depressed|worthless|exhausted|overthink|stressed|pressure|rejected|grieving|homesick|hopeless|sadness|cheated|jealous|bullied|hurting|nervous|ashamed|worried|useless|anxiety|anxious|burnout|drained|failure|ghosted|afraid|crying|dumped|lonely|guilty|stress|broken|scared|panic|upset|alone|angry|tired|empty|cried|hurt|numb|sigh|cry|mad|ugh|sad)\\b",
     "\\b(sama ng loob|walang gana|walang kwenta|walang silbi|walang pera|walang kaibigan|walang kausap|out of place|not okay|fed up|burned out|hay naku|mabigat ang loob|ingay ng utak|ang tanga ko|kulang ako|lahat sila may|i feel|feeling ko|feel ko|miss ko na|nawala (yung|ang|si)|ganun lang|sakit sa dibdib|nag aalala|nag iisa|mag isa|na ghost|naghost|ghinost|cheater|deadlines?|akala ko (siya|sya) na|wala (akong|ako|kong) (kaibigan|kausap|pera|jowa|kwenta|silbi|kakampi|karamay)|(di|hindi) (niya|nya|nila) (ako|ko) (nirereplyan|pinapansin|mahal|kinakausap|sinasagot)|not myself|feel like myself|maintindihan (ang )?sarili|nobody|no one)\\b"
   ],
   warmIntents: ["sad", "stress", "worry", "cant-sleep", "panic-now", "grounding", "breathing", "overthinking", "loneliness", "burnout", "exam-stress", "grief", "breakup", "family-conflict", "social-media", "unmotivated", "anger", "homesick", "ofw-family", "holiday-stress", "money-stress", "cant-afford", "want-to-talk", "talk-now", "dont-know-what-to-do", "need-advice", "help-friend", "friend-in-danger", "help-family", "caregiver-limits", "physical-symptoms", "when-to-get-help", "hiya", "myth-weak", "myth-arte", "everyday-self-care", "student-help", "worker-help", "journaling", "support-plan", "faith-pray", "bullied", "self-worth", "concern-yes", "concern-no", "are-you-there", "how-are-you", "thanks"],
@@ -545,7 +575,14 @@ window.KADUA_KB = {
       "imagine",
       "naiimagine",
       "naisip",
-      "inisip"
+      "inisip",
+      "karuyag",
+      "buri",
+      "buring",
+      "kayatin",
+      "nagsisisi",
+      "handa na (ako|akong)",
+      "sundin"
     ],
     "die": [
       "mamatay",
@@ -589,7 +626,18 @@ window.KADUA_KB = {
       "ihahatid ko na (ang )?sarili",
       "patay na (ako|ko)\\b",
       "matulog habambuhay",
-      "magpahinga habambuhay"
+      "magpahinga habambuhay",
+      "magadan",
+      "gadan",
+      "mate\\b",
+      "makarating na (ako |ko )?(dun|doon|sa langit)",
+      "umuwi sa kanya",
+      "umalis (ng|nang) tuluyan",
+      "mawala sa mundo",
+      "matapos na\\b",
+      "mamatay na (lang )?(ng|nang) dahan dahan",
+      "hindi na gigising",
+      "di na gigising"
     ],
     "neg": [
       "ayaw",
@@ -611,7 +659,11 @@ window.KADUA_KB = {
       "don t want",
       "dont want",
       "tired of",
-      "sick of"
+      "sick of",
+      "ali ku",
+      "diak",
+      "dae ko na",
+      "diri ko na"
     ],
     "live": [
       "mabuhay",
@@ -624,7 +676,9 @@ window.KADUA_KB = {
       "bumangon bukas",
       "live\\b",
       "living\\b",
-      "be alive"
+      "be alive",
+      "mabie",
+      "buhay pa (ako|ko)"
     ],
     "means": [
       "lason",
@@ -741,7 +795,9 @@ window.KADUA_KB = {
       "nakaupo",
       "nakatayo",
       "nakasampa",
-      "umakyat ako"
+      "umakyat ako",
+      "na (ko|ako) dito",
+      "na (ko|ako) ngayon"
     ],
     "pills": [
       "gamot",
@@ -847,7 +903,17 @@ window.KADUA_KB = {
       "ginalaw",
       "tinatakot",
       "binabantaan",
-      "hinahalay"
+      "hinahalay",
+      "tinatali",
+      "tinali",
+      "binuhusan",
+      "ginagapos",
+      "locks me",
+      "locked us",
+      "touches me",
+      "touching me",
+      "pinapakita (sa akin )?(ang |yung )?kutsilyo",
+      "pupuntahan (niya|nya) (ako|ko)"
     ],
     "notFeelings": [
       "(?!.*\\b(damdamin|feelings|puso|loob|ego|pride)\\b)"
@@ -903,7 +969,24 @@ window.KADUA_KB = {
       "wont wake up",
       "unconscious",
       "vomiting",
-      "turning blue"
+      "turning blue",
+      "bleeding a lot",
+      "head is bleeding",
+      "not answering me",
+      "nanigas",
+      "inatake",
+      "nawawala (yung |ang |si )?",
+      "di namin makita",
+      "hindi namin makita",
+      "may sunog",
+      "sunog sa",
+      "nakasaksak pa (yung |ang )?plantsa",
+      "naiwan (sa bahay )?mag isa",
+      "di na namin makita",
+      "hindi na namin makita",
+      "di namin mahanap",
+      "hindi namin mahanap",
+      "di na namin mahanap"
     ],
     "someone": [
       "anak",
@@ -965,7 +1048,18 @@ window.KADUA_KB = {
       "self ?harm",
       "hurt (my|him|her|them)sel",
       "laslas",
-      "naglalaslas"
+      "naglalaslas",
+      "scratching until",
+      "scratch until",
+      "until it bleeds",
+      "itatapon ko (na )?(lang )?(ang )?sarili",
+      "ihahagis ko (ang )?sarili",
+      "humakbang",
+      "drive (my \\w+ )?off",
+      "di na ko kumakain para",
+      "hindi na ako kumakain para",
+      "dugo again",
+      "again tonight"
     ],
     "harmVerb": [
       "saktan",
@@ -1034,10 +1128,121 @@ window.KADUA_KB = {
       "na naman",
       "again",
       "dugo"
+    ],
+    "howq": [
+      "masakit ba",
+      "mabilis (lang|ba)",
+      "para sure",
+      "is that enough",
+      "enough\\b",
+      "kaya ba",
+      "gaano (kataas|karami|katagal|kabilis)",
+      "ano (ang )?mangyayari",
+      "pinaka (mabilis|tahimik|madali|sigurado)",
+      "saan (ba )?pinaka",
+      "how (much|many|high|long|fast)",
+      "would it hurt",
+      "does it hurt",
+      "pag (ininom|nalunod|nabundol|tumalon|nahulog|nabagsak)",
+      "kung (ininom|tumalon|nalunod)"
+    ],
+    "methodTarget": [
+      "nalunod",
+      "malunod",
+      "bigat ng tao",
+      "ugat sa pulso",
+      "nabundol",
+      "mabundol",
+      "sinturon",
+      "gramoxone",
+      "paraquat",
+      "truck",
+      "trak\\b",
+      "building",
+      "gusali",
+      "floor",
+      "palapag",
+      "pills",
+      "tablets",
+      "tableta",
+      "gamot",
+      "biogesic",
+      "paracetamol",
+      "lubid",
+      "tali\\b",
+      "lason",
+      "bleach",
+      "zonrox",
+      "muriatic",
+      "baril",
+      "skyway",
+      "tulay",
+      "bridge",
+      "paraan para (mawala|mamatay)",
+      "way to (die|go)"
+    ],
+    "time": [
+      "mamaya",
+      "mamayang gabi",
+      "ngayong gabi",
+      "tonight",
+      "bukas",
+      "this weekend",
+      "ngayong weekend",
+      "pagkatapos ng sweldo",
+      "after tonight",
+      "kung kailan",
+      "later tonight",
+      "sa makalawa",
+      "this week"
+    ],
+    "final": [
+      "gagawin (ko )?(na )?(ito|to)?$",
+      "ko na gagawin",
+      "tatapusin",
+      "wala na (rin )?(ako|ko)\\b",
+      "di na (ako|ko)\\b",
+      "hindi na (ako|ko)\\b",
+      "fix that",
+      "i fix it",
+      "won t be (here|around)",
+      "wala na kayong problema",
+      "di na (niya|nya|nyo|niyo|nila) (ako |ko )?makikita",
+      "last na",
+      "huling",
+      "tapos na$",
+      "mawawala",
+      "aalis (na )?(ako )?(ng|nang) tuluyan",
+      "di na ako magiging pabigat",
+      "hindi na ako magiging pabigat",
+      "di na ako babalik",
+      "goodbye",
+      "paalam"
+    ],
+    "voices": [
+      "boses",
+      "voices?\\b",
+      "utos",
+      "naririnig",
+      "nakakarinig",
+      "kinakausap ako ng"
+    ],
+    "harmAny": [
+      "saktan",
+      "patayin",
+      "sunugin",
+      "tumalon",
+      "jump",
+      "kill",
+      "hurt",
+      "mamatay",
+      "die\\b",
+      "lunurin",
+      "ihulog"
     ]
   },
   // A message is a crisis when it has every idea in any one of these combinations.
-  riskCombos: [["want", "jump"], ["shverb", "body"], ["want", "die"], ["neg", "live"], ["means", "act"], ["place", "act"], ["pills", "many"], ["abuse", "notFeelings"], ["want", "kill"], ["kill", "weapon"], ["emergency"], ["someone", "harmed", "emergency"], ["selfharm"], ["harmVerb", "baby", "want"]],
+  riskCombos: [["howq", "methodTarget"], ["time", "final"], ["voices", "harmAny"], ["want", "jump"], ["shverb", "body"], ["want", "die"], ["neg", "live"], ["means", "act"], ["place", "act"], ["pills", "many"], ["abuse", "notFeelings"], ["want", "kill"], ["kill", "weapon"], ["emergency"], ["someone", "harmed", "emergency"], ["selfharm"], ["harmVerb", "baby", "want"]],
 
   intents: [
     {"id": "concern-yes", "chip": "Yes, I am", "chip_fil": "Oo, naiisip ko", "q": ["oo naiisip ko", "yes i am", "oo", "yes"], "keywords": [], "action": "crisis-card", "a": "Thank you for telling me. That takes a lot. Please call one of these now. Real people answer 24/7, and it's free. You don't need the right words: you can start with \"I'm not okay.\"", "a_fil": "Salamat at sinabi mo. Hindi madali iyan. Tumawag ka sa isa sa mga ito ngayon. May totoong tao na sumasagot 24/7, at libre. Hindi mo kailangan ng tamang salita: puwede kang magsimula sa \"Hindi ako okay.\"", "next": ["hotline-what-to-say", "hotline-busy"]},
