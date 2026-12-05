@@ -8,6 +8,9 @@
 :root {
   /* Brand palette, exactly as the guidelines give it */
   --brand-blue:  #3770bf;
+  /* Fill for blue behind lime or light text: 4% deeper than brand blue so small lime text reaches
+     WCAG AA 4.5:1 (lime on #3770bf is 3.9:1, on #3166ae 4.5:1). Brand blue stays for text and lines. */
+  --brand-blue-fill: #3166ae;
   --brand-lime:  #cef26d;
   --brand-sky:   #8dc2ff;
   --brand-paper: #f3f6ff;
@@ -18,7 +21,7 @@
   --color-ink:          var(--brand-blue);
   --color-ink-2:        #2f62a8;
   --color-rule:         #cfdcf3;
-  --color-accent:       var(--brand-blue);
+  --color-accent:       var(--brand-blue-fill);
   --color-accent-ink:   #2f62a8;
   --color-accent-soft:  #eaf8c6;
   --color-accent-mid:   var(--brand-blue);

@@ -27,7 +27,7 @@
     </ul>
     <div class="nav__right">
       <a class="btn btn--urgent" href="immediate-help.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> Need help now</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nav-toggle__label">Menu</span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nav-toggle__label">Menu</span></button>
     </div>
   </div>
   <nav class="sheet" id="site-menu" aria-label="Sections">
@@ -48,7 +48,7 @@
   <section class="wrap page-hero">
     <div data-reveal>
       <h1>Community and hobbies</h1>
-      <p class="lede">Feeling connected is part of wellbeing, and it's easier to connect around something you enjoy. Kadua curates hobby and interest groups, community organizations, and events, and shows you how to join. Groups are listed only after we've talked to the organizers and agreed on the rules.</p>
+      <p class="lede">Feeling connected is part of feeling well, and it's easier to meet people over something you enjoy. Kadua picks hobby groups, community organizations, and events, and shows you how to join. A group is listed only after we've talked to its organizers and they've agreed to the rules.</p>
     </div>
     <div class="page-hero__photo d2" data-reveal><picture><source type="image/webp" srcset="img/music-session-480.webp 480w, img/music-session-800.webp 800w, img/music-session-1600.webp 1600w" sizes="(min-width: 56rem) 35vw, 100vw"><img src="img/music-session-1600.jpg" srcset="img/music-session-800.jpg 800w, img/music-session-1600.jpg 1600w" sizes="(min-width: 56rem) 35vw, 100vw" width="800" height="534" alt="People singing and playing instruments together in a warm room" data-photo></picture></div>
   </section>
@@ -57,6 +57,7 @@
     <div class="wrap">
       <div class="notice" role="note" data-reveal><strong>Partner listings are being set up.</strong> The groups below are samples that show how joining works. They're invented, and saving a spot sends nothing. Each category gets real groups as partner organizers come on board and agree to the participation rules.</div>
       <div id="my-groups" class="myreq" hidden></div>
+      <h2 class="visually-hidden">Group categories</h2>
       <ul class="cards cards--3 mt-lg" id="communities"></ul>
     </div>
   </section>
@@ -77,8 +78,8 @@
         <ul class="checks">
           <li><strong>Organizers are known to us.</strong> Every listed group has a named organizer we've spoken with and a way to reach them.</li>
           <li><strong>Be kind, stay safe.</strong> No harassment, no sharing of other people's private information, no medical advice from members to members.</li>
-          <li><strong>Report anything.</strong> Every listing will carry a report link. Reports go to Kadua's moderation contact, are logged, and are acted on within 24 hours, with the organizer looped in.</li>
-          <li><strong>Peer support is not therapy.</strong> Support groups listed here are run by partner organizations with their own facilitators, who handle a member in distress and point to <a href="immediate-help.html">Immediate Help</a>; the listing agreement says so. Groups are for adults; a member who may be a minor is referred to the organizer and to school or family support.</li>
+          <li><strong>Report anything.</strong> Every listing will have a report link. Reports go to Kadua's moderator, get logged, and get acted on within 24 hours. The organizer is told too.</li>
+          <li><strong>Peer support is not therapy.</strong> Support groups here are run by partner organizations with their own facilitators. If a member is in distress, the facilitator handles it and points them to <a href="immediate-help.html">Immediate Help</a>. The listing agreement says so. Groups are for adults. If a member may be a minor, they're referred to the organizer and to school or family support.</li>
           <li><strong>Public first.</strong> Meetings happen in public places or on public platforms, and new members are told what to expect before they join.</li>
         </ul>
       </div>
@@ -109,7 +110,7 @@
         <p class="muted max-40">Kadua is a connection point, not a clinic or an emergency service. If someone is in danger right now, call <a href="tel:911">911</a>.</p>
       </div>
       <div>
-        <h3>Sections</h3>
+        <h2>Sections</h2>
         <ul>
           <li><a href="find-support.html">Find support</a></li>
           <li><a href="free-consult.html">Free consultation</a></li>
@@ -120,7 +121,7 @@
         </ul>
       </div>
       <div>
-        <h3>Kadua</h3>
+        <h2>Kadua</h2>
         <ul>
           <li><a href="about.html">About Kadua</a></li>
           <li><a href="plans.html">Plans and paid guides</a></li>

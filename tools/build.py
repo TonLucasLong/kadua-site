@@ -57,7 +57,7 @@ def header(p, cur):
     </ul>
     <div class="nav__right">
       <a class="btn btn--urgent" href="{p}immediate-help.html">{PHONE} Need help now</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" ><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nav-toggle__label">Menu</span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nav-toggle__label">Menu</span></button>
     </div>
   </div>
   <nav class="sheet" id="site-menu" aria-label="Sections">
@@ -77,7 +77,7 @@ def footer(p):
         <p class="muted max-40">Kadua is a connection point, not a clinic or an emergency service. If someone is in danger right now, call <a href="tel:911">911</a>.</p>
       </div>
       <div>
-        <h3>Sections</h3>
+        <h2>Sections</h2>
         <ul>
           <li><a href="{p}find-support.html">Find support</a></li>
           <li><a href="{p}free-consult.html">Free consultation</a></li>
@@ -88,7 +88,7 @@ def footer(p):
         </ul>
       </div>
       <div>
-        <h3>Kadua</h3>
+        <h2>Kadua</h2>
         <ul>
           <li><a href="{p}about.html">About Kadua</a></li>
           <li><a href="{p}plans.html">Plans and paid guides</a></li>
@@ -209,7 +209,10 @@ def load(folder):
 
 def md(text):
     h = markdown.markdown(text, extensions=["tables", "sane_lists", "attr_list", "nl2br"])
-    h = h.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
+    # Wide tables scroll sideways on a phone. tabindex lets a keyboard user scroll them; each gets its own name.
+    n = iter(range(1, 999))
+    h = re.sub("<table>", lambda m: f'<div class="table-scroll" tabindex="0" role="region" aria-label="Table {next(n)}, scrolls sideways"><table>', h)
+    h = h.replace("</table>", "</table></div>")
     return h
 
 
@@ -375,10 +378,10 @@ def build_selfcare(kit):
 
 
 def letter_band(p=""):
-    return '''<section class="section"><div class="wrap"><div class="letter-band" data-reveal>
+    return '''<aside class="section" aria-label="Weekly email"><div class="wrap"><div class="letter-band" data-reveal>
   <div><h2>One useful read every Monday</h2><p>The new blog post or guide, in your inbox once a week. Free, short, and you can leave any time.</p></div>
   <div data-letter></div>
-</div></div></section>'''
+</div></div></aside>'''
 
 
 def build_blog(posts):
@@ -437,6 +440,7 @@ def build_blog(posts):
   </section>
   <section class="section pt-0"><div class="wrap">
     <div class="tagbar" id="blog-tags" aria-label="Filter by topic">{tagbtn}</div>
+    <h2 class="visually-hidden">All posts</h2>
     <ul class="cards cards--3" id="blog-list">
 {cards}
     </ul>
@@ -490,6 +494,7 @@ def build_plans(paid):
   </div></section>
   <section class="section pt-0"><div class="wrap">
     <p class="demo-banner">Payments are a demo during the study. Nothing is charged and no payment details are asked for.</p>
+    <h2 class="visually-hidden">Plans</h2>
     <ul class="plans">
       <li data-reveal><div class="plan"><h3>Free</h3><p class="plan__price">&#8369;0</p>
         <ul class="checks"><li>Verified hotlines and Immediate Help</li><li>Directory and free-consult finder</li><li>The free self-care kit and every guide</li><li>The weekly blog and letter</li><li>Kadua Guide chat</li></ul>
@@ -548,7 +553,7 @@ def build_checkout():
   <div class="checkout" id="checkout">
     <p class="demo-banner">This is a payment demo for the Kadua feasibility study. No money moves.</p>
     <div data-step="1">
-      <h2>Checkout</h2>
+      <h1 class="h2">Checkout</h1>
       <dl><dt>Item</dt><dd data-co-name></dd><dt>About</dt><dd data-co-desc></dd><dt>Amount</dt><dd data-co-amount></dd></dl>
       <div class="amounts" data-co-amounts hidden>
         <p class="mt-md"><b>Choose an amount</b></p>

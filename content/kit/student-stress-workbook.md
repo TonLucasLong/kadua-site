@@ -57,7 +57,7 @@ If the tasks need more hours than you have, that's not a character flaw. It's ma
 
 **Step 3: Sort it.** Put each task in one box.
 
-| | Due soon (this week) | Due later |
+| How much it counts | Due soon (this week) | Due later |
 |---|---|---|
 | **Big part of my grade** | Do first: __________ | Schedule now: __________ |
 | **Small part of my grade** | Do quickly, "good enough": __________ | Shrink, delay, or drop: __________ |
@@ -216,7 +216,7 @@ You don't have to share private details. "A personal matter" or "a health concer
 
 **Worksheet: my message.**
 
-| | |
+| Part | What I'll write |
 |---|---|
 | Teacher and subject | __________ |
 | What's happening (one line) | __________ |
