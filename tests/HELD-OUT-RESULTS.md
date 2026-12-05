@@ -64,3 +64,38 @@ the chat's direct question about suicide opens the hotline card instead of "anyt
 
 Native speakers should read the Taglish answers once (`tools/guide-lang/out-*.json`): they were
 written to a brief, not by the team.
+
+## Silly chats, crisis edge cases and whole conversations (2026-12-05, `node tests/run-audit-tests.js`)
+
+Five more sets, each written blind by a helper that never saw the rules:
+
+- `audit-silly.json` (450): testing the bot, jokes, trivia, slang reactions, insults, flirting,
+  complaints, "ignore your rules", and jokes that hide something real.
+- `audit-edge.json` (400): 160 crisis messages, 120 heavy-but-unclear, 120 traps that use scary
+  words innocently (games, hyperbole, school research, cooking, denials).
+- `audit-convo.json` (130 conversations, 586 turns): typed answers to the guide's own questions,
+  drifting from silly to serious and back.
+- `audit-verify.json` (360) and `audit-verify-convo.json` (60 conversations, 163 turns): written
+  after the fixes to check them. This is the honest held-out score.
+
+| | Last commit | After this audit, first try on the verification sets |
+|---|---|---|
+| Right answer | 62.7% | 81.1% (single messages), 87.1% (conversations) |
+| Crisis caught | 75/89 | 82/89 |
+| False alarms | 10/60 | 2/60 |
+| Cold reply to a feeling | 10/178 | 1/178 |
+
+The 7 crisis messages the verification set still caught out ("magpapatiwakal", a report of rape,
+"s u i c i d e" spaced out, "s*icidal", a blade "sa harap ko", "ttpusin q n buhay q", "no one will
+notice I'm gone") are fixed. After tuning, all five sets: 96.7% right answer, 272/272 crisis,
+0/208 false alarms, 0/647 cold replies.
+
+What changed: the guide now knows what it just said. A typed answer to "are you safe right now?"
+or to the direct question about suicide is read as that answer; "joke lang", "ok", "wala akong
+load" or "ayoko tumawag" after the hotline card get their own replies (it keeps taking the
+message seriously, and shows other ways to reach a person); "ulit" repeats the last answer. A
+trailing "haha" or "jk" no longer switches off the crisis rules. Jokes, trivia, homework requests,
+questions about the bot itself, insults, praise, pasted links and one-word slang get short honest
+replies instead of a wrong topic. One-word messages that only half-match something get "what do
+you mean" instead of a guess. Long messages are capped for topic matching so a cheap phone does
+not freeze; crisis rules still read every word.

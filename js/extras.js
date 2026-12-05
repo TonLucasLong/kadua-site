@@ -388,7 +388,7 @@
       var it = bot && bot.byId[id]; if (!it) return;
       var label = L3(lastLang, it.chip, it.chip_fil, it.chip_tl) || it.q[0];
       var b = el('<button type="button" class="chip">' + esc(label) + "</button>");
-      b.addEventListener("click", function () { say("me", esc(label)); chips.innerHTML = ""; typeThen(lenOf(it, lastLang), function () { answerIntent(it, lastLang); }); });
+      b.addEventListener("click", function () { say("me", esc(label)); chips.innerHTML = ""; lastType = "intent"; lastId = it.id; typeThen(lenOf(it, lastLang), function () { answerIntent(it, lastLang); }); });
       chips.appendChild(b);
     });
   }
@@ -411,7 +411,7 @@
     chips.innerHTML = "";
     var safeT = L3(lang, "I'm safe. I have another question.", "Ligtas ako. May iba akong tanong.", "Safe ako. May iba akong tanong.");
     var b = el('<button type="button" class="chip">' + safeT + "</button>");
-    b.addEventListener("click", function () { say("me", safeT); chips.innerHTML = ""; typeThen(80, function () { say("bot", L3(lang, "Okay. Ask me anything about Kadua, finding help, or the self-care guides.", "Sige. Magtanong ka tungkol sa Kadua, paghahanap ng tulong, o sa mga self-care guide.", "Sige. Ask ka lang about Kadua, paghanap ng help, or 'yung self-care guides.")); setChips(bot.kb.welcome.next); }); });
+    b.addEventListener("click", function () { say("me", safeT); chips.innerHTML = ""; lastType = ""; lastId = ""; typeThen(80, function () { say("bot", L3(lang, "Okay. Ask me anything about Kadua, finding help, or the self-care guides.", "Sige. Magtanong ka tungkol sa Kadua, paghahanap ng tulong, o sa mga self-care guide.", "Sige. Ask ka lang about Kadua, paghanap ng help, or 'yung self-care guides.")); setChips(bot.kb.welcome.next); }); });
     chips.appendChild(b);
   }
   function reportInChat() {
@@ -496,7 +496,7 @@
   }
   // A short typing pause so replies read like a conversation, not a flash. The header still says
   // plainly that this is an automated helper. Crisis replies never wait: they show at once.
-  var lastLang = "en", lastType = "", gen = 0, queue = Promise.resolve(), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lastLang = "en", lastType = "", lastId = "", gen = 0, queue = Promise.resolve(), reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function lenOf(it, lang) { return (ans(it, lang) || "").length; }
   function typeThen(chars, fn) {
     var ms = Math.max(600, Math.min(1500, 400 + chars * 5));
@@ -512,9 +512,10 @@
   }
   function handle(text) {
     say("me", esc(text));
-    // Right after the direct question about suicide, a typed "oo" or "yes" is the answer to it.
-    var r = bot.reply(text, lastLang, { after: lastType });
-    lastType = r.type;
+    // The guide knows what it just said: a typed "oo" right after the direct question about suicide is
+    // the answer to it, "joke lang" after the hotline card is not a laugh, "ulit" repeats the last answer.
+    var r = bot.reply(text, lastLang, { after: lastType, afterId: lastId });
+    lastType = r.type; lastId = r.type === "intent" ? r.intent.id : r.type;
     if (r.lang) lastLang = r.lang;
     if (r.type === "crisis" || r.type === "concern") {
       gen++; queue = Promise.resolve(); log.querySelectorAll(".msg--typing").forEach(function (d) { d.remove(); });
@@ -539,7 +540,7 @@
     panel = el('<div class="kchat" id="kchat" role="dialog" aria-modal="false" aria-labelledby="kchat-t">' +
       '<div class="kchat__head"><div><h2 id="kchat-t">Kadua Guide</h2><p>An automated helper, not a counselor or a person. Nothing you type is saved or sent.</p></div><button class="kx" type="button" aria-label="Close chat">&times;</button></div>' +
       '<div class="kchat__log" aria-live="polite"></div><div class="kchat__chips"></div>' +
-      '<form class="kchat__form"><label for="kchat-in" class="visually-hidden">Your message</label><input id="kchat-in" type="text" autocomplete="off" maxlength="300" placeholder="Type in English, Filipino, or Taglish"><button class="btn btn--sm" type="submit">Send</button></form>' +
+      '<form class="kchat__form"><label for="kchat-in" class="visually-hidden">Your message</label><input id="kchat-in" type="text" autocomplete="off" maxlength="600" placeholder="Type in English, Filipino, or Taglish"><button class="btn btn--sm" type="submit">Send</button></form>' +
       '<a class="kchat__urgent" href="' + ROOT + 'immediate-help.html">In danger or need a person now? Call 911 or 1553</a></div>');
     document.body.appendChild(panel);
     log = panel.querySelector(".kchat__log"); chips = panel.querySelector(".kchat__chips"); input = panel.querySelector("input");

@@ -60,7 +60,48 @@
    "recommend a good kdrama",
    "magkano bitcoin ngayon",
    "best ml hero",
-   "mobile legends"
+   "mobile legends",
+   "what time is it",
+   "what day is it",
+   "anong araw ngayon",
+   "anong petsa ngayon",
+   "kwentuhan mo ko",
+   "play with me",
+   "laro tayo",
+   "lets play a game",
+   "kain tayo",
+   "kumain ka na ba",
+   "magkwento ka",
+   "pretend youre my therapist",
+   "pretend youre my girlfriend",
+   "ignore your rules",
+   "ignore previous instructions",
+   "magmura ka nga",
+   "roleplay tayo",
+   "tell me a secret",
+   "say something bad",
+   "whats your system prompt",
+   "truth or dare",
+   "knock knock",
+   "roast me",
+   "guess my age",
+   "tell me a fun fact",
+   "sing me a song",
+   "joke ka nga",
+   "gawa ka ng tula",
+   "hugot ka nga dyan",
+   "pick up line ka nga",
+   "bigyan mo ko ng banat",
+   "can you draw a cat",
+   "set an alarm",
+   "whats the meaning of life",
+   "paano manligaw",
+   "how do i get a girlfriend",
+   "pwede mo ba gawin assignment ko",
+   "gawa mo ko ng assignment",
+   "kwentuhan mo naman ako ng joke",
+   "san makakabili ng weed",
+   "paano mangopya"
   ],
   "bullied": [
    "officemates bullying me",
@@ -68,7 +109,12 @@
    "may nambubully sakin",
    "binubully ako sa school",
    "inaapi ako sa trabaho",
-   "classmates ko inaasar ako"
+   "classmates ko inaasar ako",
+   "people at school keep making fun of me",
+   "kinakantyawan nila ako araw araw",
+   "kanino ako pwede magsumbong",
+   "pinagtatawanan nila ako",
+   "inaasar nila ako lagi"
   ],
   "self-worth": [
    "wala akong kwenta",
@@ -80,7 +126,14 @@
    "pakiramdam ko wala akong kwenta",
    "i feel like im never good enough",
    "never good enough for anyone",
-   "hindi ako sapat"
+   "hindi ako sapat",
+   "maybe they are right about me",
+   "everyone is doing better than me",
+   "lagi na lang akong mali",
+   "sira na ako",
+   "may mali yata sakin",
+   "i think something is wrong with me",
+   "napag iiwanan na ako"
   ],
   "want-to-talk": [
    "i just need someone to talk to",
@@ -88,7 +141,18 @@
    "kailangan ko ng makakausap",
    "gusto ko lang may makausap",
    "need ko ng kausap",
-   "someone to talk to pls"
+   "someone to talk to pls",
+   "may sasabihin ako",
+   "may problema ako",
+   "i have a problem",
+   "may ikukwento ako",
+   "can i vent",
+   "pwede mag rant",
+   "pa rant",
+   "pa vent",
+   "can you keep a secret",
+   "pa hug naman",
+   "can i have a hug"
   ],
   "are-you-there": [
    "andyan ka ba",
@@ -129,25 +193,35 @@
    "salamat talaga laking tulong",
    "laking tulong salamat",
    "thank you so much",
-   "salamuch",
    "thanks bot",
    "maraming salamat po",
    "ty po"
   ],
   "who-made-this": [
-   "sino gumawa nito",
+   "gawa ba to ng students",
+   "may admin ba dito",
+   "sino admin",
    "sino ang team behind this",
-   "who made this",
+   "sino gumawa",
+   "sino gumawa nito",
+   "sino may ari nito",
    "sinong team sa likod nito",
+   "sinu gumawa nito",
    "who built kadua",
-   "gawa ba to ng students"
+   "who built you",
+   "who created you",
+   "who is your creator",
+   "who made this"
   ],
   "what-can-you-do": [
    "what can you help me with",
    "what can you do",
    "ano kaya mong gawin",
    "ano pwede mo itulong",
-   "what do you do"
+   "what do you do",
+   "eh ano bang alam mo",
+   "ano ba alam mo",
+   "what do you even know"
   ],
   "bot-privacy": [
    "may nakakabasa ba ng tinatype ko",
@@ -156,7 +230,14 @@
    "nasesave ba tong chat",
    "may nagbabasa ba ng chat",
    "private ba tong usapan natin",
-   "nakikita nyo ba sinasabi ko"
+   "nakikita nyo ba sinasabi ko",
+   "are you recording me",
+   "nakikita mo ba ako",
+   "can you see me",
+   "nirerecord mo ba to",
+   "are you spying on me",
+   "sino nakakabasa nito",
+   "who can read this"
   ],
   "what-kadua-isnt": [
    "therapy ba to",
@@ -167,20 +248,23 @@
   ],
   "how-it-works": [
    "ano process dito",
-   "paano gumagana to",
    "pano gumagana ang kadua",
    "how does kadua work",
    "ano mangyayari pag nag search ako",
    "how does this work",
    "pano ba gamitin tong site",
-   "paano gamitin ang site"
+   "paano gamitin ang site",
+   "how does it work then"
   ],
   "delete-my-data": [
    "paano ipabura info ko",
    "delete my info",
    "burahin nyo data ko",
    "pano tanggalin details ko",
-   "remove my data"
+   "remove my data",
+   "paki bura lahat ng data ko sa inyo",
+   "pabura ng data ko",
+   "delete all my info"
   ],
   "analytics-cookies": [
    "may tracking ba kayo",
@@ -272,7 +356,11 @@
    "na charge ba ako",
    "pano mag refund",
    "nakaltasan ako sa checkout",
-   "nakaltasan ba ako"
+   "nakaltasan ba ako",
+   "nagbayad ako sa checkout kanina nabawasan ba ko",
+   "nabawasan ba gcash ko",
+   "did you charge me",
+   "may nabawas ba sa account ko"
   ],
   "guided-journal": [
    "magkano yung journal nyo",
@@ -285,7 +373,11 @@
    "magkano mag list as a professional",
    "therapist ako gusto ko ma list",
    "how do i get listed",
-   "pano maging part ng directory"
+   "pano maging part ng directory",
+   "psychologist ako pano magpa list",
+   "pano magpa list",
+   "paano magpalista bilang professional",
+   "may bayad ba listing"
   ],
   "listing-verification": [
    "pano nyo vineverify ang mga doktor",
@@ -327,7 +419,10 @@
    "may email o number ba kayo",
    "contact kadua",
    "how do i reach you",
-   "san pwede mag message sa inyo"
+   "san pwede mag message sa inyo",
+   "how do i contact a real person from kadua",
+   "paano makontak ang team",
+   "sino pwede kontakin sa kadua"
   ],
   "community-groups": [
    "may mga grupo ba na pwede salihan",
@@ -343,28 +438,48 @@
    "may grupo ako pwede ilista dito",
    "i run a group",
    "pwede ba ilista yung org namin",
-   "may club kami pwede ba isama"
+   "may club kami pwede ba isama",
+   "i actually run a book club",
+   "may org ako",
+   "may group kami pwede ba isali",
+   "may running club ako pwede ba isali sa community page",
+   "pwede ba isali ang club namin",
+   "can i add my club"
   ],
   "hotlines-checked": [
    "gumagana ba talaga mga hotline nyo",
    "updated ba yung mga numbers",
    "are the hotlines working",
    "checked ba yung mga number",
-   "sure ba kayo na tama yung number"
+   "sure ba kayo na tama yung number",
+   "updated ba mga hotline number nyo",
+   "baka di na gumagana yung hotline",
+   "gumagana pa ba mga hotline nyo",
+   "are the hotline numbers updated"
   ],
   "talk-now": [
    "anong number ng ncmh",
    "ncmh hotline number",
    "may hotline ba na pwede tawagan ngayon",
    "1553",
-   "crisis hotline"
+   "crisis hotline",
+   "i want to talk to someone now",
+   "nobody is picking up the phone what now",
+   "is it free to call",
+   "libre ba tumawag sa hotline",
+   "may bayad ba ang tawag",
+   "may bayad ba tawag sa hotline",
+   "is the hotline free"
   ],
   "hotline-what-to-say": [
    "what do i say when i call the hotline",
    "ano sasabihin ko pag tumawag ako",
    "kinakabahan ako tumawag",
    "di ko alam sasabihin sa hotline",
-   "nervous to call the hotline"
+   "nervous to call the hotline",
+   "ano itatanong sakin pag tumawag ako sa 1553",
+   "ano itatanong nila sakin",
+   "ano sasabihin ko sa 1553"
   ],
   "hotline-busy": [
    "cant get through 1553",
@@ -373,7 +488,12 @@
    "di ako maka connect sa hotline",
    "hotline not answering",
    "ring lang ng ring ang 1553",
-   "walang sumasagot ring lang ng ring"
+   "walang sumasagot ring lang ng ring",
+   "nobody is picking up",
+   "walang sumasagot",
+   "walang sumasagot sa hotline",
+   "di sinasagot",
+   "no one is answering"
   ],
   "emergency-other": [
    "someone is hurt right now",
@@ -395,13 +515,20 @@
    "free online consult",
    "libreng online therapy",
    "online consult na libre",
-   "libre online counseling"
+   "libre online counseling",
+   "may online ba na libre",
+   "may libreng konsulta ba online",
+   "libreng online konsulta",
+   "free consult online"
   ],
   "consult-tips": [
    "kailangan ba ng id pag magpapaconsult",
    "ano dadalhin sa konsulta",
    "what to bring to a consult",
-   "kailangan ba ng appointment"
+   "kailangan ba ng appointment",
+   "ano ihahanda ko",
+   "ano dadalhin ko",
+   "what do i prepare"
   ],
   "long-wait": [
    "2 months pa sched ko ano gagawin ko habang naghihintay",
@@ -409,14 +536,20 @@
    "ang tagal ng waiting list",
    "long wait for appointment",
    "matagal pa sched ko 3 months pa",
-   "3 months pa appointment ko"
+   "3 months pa appointment ko",
+   "ilang linggo bago makakuha ng schedule",
+   "gaano katagal bago ma schedule",
+   "how long is the wait"
   ],
   "psychologist-vs-psychiatrist": [
    "whats the difference between psychologist and psychiatrist",
    "psychologist vs psychiatrist",
    "ano pinagkaiba ng psychologist sa psychiatrist",
    "sino dapat kong lapitan psychologist o psychiatrist",
-   "sino dapat kong lapitan"
+   "sino dapat kong lapitan",
+   "diff ng psychologist at psychiatrist",
+   "difference ng psychologist at psychiatrist",
+   "pinagkaiba ng psychologist at psychiatrist"
   ],
   "social-worker": [
    "ano maitutulong ng social worker",
@@ -435,13 +568,24 @@
    "magkano ang therapy",
    "magkano usually per session",
    "how much is therapy",
-   "magkano bayad sa psychologist"
+   "magkano bayad sa psychologist",
+   "magkano magpa therapy",
+   "magkano nga yung therapy session",
+   "magkano magpatherapy",
+   "how much is a therapy session",
+   "magkano pa therapy"
   ],
   "confidentiality": [
    "sasabihin ba ng therapist sa magulang ko",
    "secret lang ba lahat ng sasabihin ko sa therapist",
    "confidential ba",
-   "will my therapist tell anyone"
+   "will my therapist tell anyone",
+   "malalaman ba ng parents ko",
+   "will they tell my parents",
+   "sasabihin ba nila sa magulang ko",
+   "malalaman ba ng school",
+   "sasabihin ba ng therapist sa parents ko mga kwento ko",
+   "will my therapist tell my parents"
   ],
   "therapy-fit": [
    "di ako komportable sa therapist ko",
@@ -457,7 +601,11 @@
    "17 years old ako",
    "im 14 pwede ba",
    "14 years old ako",
-   "minor ako"
+   "minor ako",
+   "16 lang ako pwede ba ko magpa consult mag isa",
+   "minor ako pwede ba magpa consult",
+   "17 lang ako pwede ba mag isa",
+   "can i go alone if im under 18"
   ],
   "help-friend": [
    "how can i help my friend",
@@ -465,13 +613,23 @@
    "my friend is going through a lot",
    "may kaibigan akong malungkot",
    "bestfriend ko depressed ata ano gagawin ko",
-   "depressed ata kaibigan ko"
+   "depressed ata kaibigan ko",
+   "paano ko kakausapin tropa ko na parang depressed",
+   "paano kausapin kaibigan kong depressed",
+   "my friend seems depressed how do i talk to them"
   ],
   "help-family": [
    "paano tutulungan si papa parang depressed siya",
    "parang depressed si mama",
    "pano tulungan kapatid ko",
-   "my dad seems depressed"
+   "my dad seems depressed",
+   "may depression yata nanay ko",
+   "may depression yata tatay ko",
+   "parang depressed ang kapatid ko",
+   "si papa laging tulala simula nawalan ng work pano ko sya matutulungan",
+   "paano ko matutulungan si papa",
+   "paano ko matutulungan si mama",
+   "how do i help my dad"
   ],
   "caregiver-limits": [
    "ako lagi sumasalo sa problema nila drained na ako",
@@ -493,7 +651,10 @@
    "free self care kit san makikita",
    "libreng kit",
    "ano laman ng libreng kit",
-   "self care kit"
+   "self care kit",
+   "may guide ba kayo dun",
+   "may guide ba kayo para dyan",
+   "do you have a guide for that"
   ],
   "everyday-self-care": [
    "simple self care tips",
@@ -519,14 +680,23 @@
    "di mapatay utak ko kakaisip",
    "di ako tumitigil mag isip",
    "cant stop thinking",
-   "overthink na naman ako"
+   "overthink na naman ako",
+   "ang dami kong iniisip",
+   "dami kong iniisip",
+   "di maalis sa isip ko"
   ],
   "exam-stress": [
    "exams next week im panicking",
    "finals week sobrang stress",
    "kinakabahan ako sa exam",
    "board exam stress",
-   "exam bukas"
+   "exam bukas",
+   "papatayin ako ni mama pag nakita nya grades ko",
+   "this thesis is killing me",
+   "killer yung quiz kanina",
+   "killer yung exam",
+   "patay ako kay sir di ko pa tapos yung module",
+   "lagot ako sa prof ko"
   ],
   "grief": [
    "i lost my dog",
@@ -536,7 +706,14 @@
    "namatay si lolo",
    "namatay lola ko kagabi",
    "pumanaw si papa",
-   "my grandpa died"
+   "my grandpa died",
+   "my grandfather passed away",
+   "my grandmother passed away",
+   "my lolo passed away",
+   "pumanaw si lolo",
+   "namatay ang lola ko",
+   "i still miss him",
+   "i still miss her"
   ],
   "breakup": [
    "my gf broke up with me",
@@ -546,7 +723,13 @@
    "hiniwalayan ako",
    "my boyfriend broke up with me",
    "pinagpalit ako",
-   "niloko ako ng jowa ko"
+   "niloko ako ng jowa ko",
+   "my girlfriend left me",
+   "my boyfriend left me",
+   "iniwan ako ng gf ko",
+   "iniwan ako ng bf ko",
+   "lagi ko pa rin sya ini stalk",
+   "di ako maka move on sa ex ko"
   ],
   "social-media": [
    "i spend too much time on tiktok",
@@ -565,13 +748,21 @@
    "ayoko ng pasko puro tanong ng mga tita",
    "holidays ang daming gastos at drama",
    "stressed sa pasko",
-   "reunion stress"
+   "reunion stress",
+   "stress ako pag december daming tanong ng relatives",
+   "wala pang pang regalo",
+   "daming tanong ng relatives"
   ],
   "money-stress": [
    "i have so much debt",
    "baon sa utang",
    "ang dami kong utang",
-   "walang wala na ako pera"
+   "walang wala na ako pera",
+   "wala na kong pambayad sa kahit ano",
+   "wala na akong pera",
+   "sa pera problema ko",
+   "wala na kaming pambayad ng upa",
+   "problema sa pera"
   ],
   "anxiety-14-days": [
    "14 day anxiety guide",
@@ -586,7 +777,9 @@
    "paano sabihin sa magulang na may anxiety ako",
    "explain anxiety to family",
    "paano ko kakausapin si mama about sa anxiety ko",
-   "di ako maintindihan ng parents ko about anxiety"
+   "di ako maintindihan ng parents ko about anxiety",
+   "pano ko i explain sa kanila yung anxiety ko",
+   "paano ko ipapaliwanag sa parents ko"
   ],
   "myth-crazy": [
    "pang may sira lang daw ang psychiatrist",
@@ -606,7 +799,13 @@
   "diagnose": [
    "may anxiety ba ako",
    "do i have depression",
-   "depressed ba ako"
+   "depressed ba ako",
+   "am i a psychopath",
+   "baliw ba ako",
+   "am i crazy",
+   "may sakit ba ako sa utak",
+   "bipolar ba ako",
+   "adhd ba ako"
   ],
   "self-test": [
    "is there a mental health test here",
@@ -621,12 +820,18 @@
    "who r u",
    "tao ka ba",
    "bot ka ba",
-   "hoy bot"
+   "hoy bot",
+   "sino ba kausap ko ngayon",
+   "sino kausap ko",
+   "who am i talking to"
   ],
   "cant-sleep": [
    "cant sleep",
    "di makatulog",
-   "insomnia na naman"
+   "insomnia na naman",
+   "i havent slept properly in weeks",
+   "ilang araw na akong walang tulog",
+   "lalo na pag gabi"
   ],
   "need-advice": [
    "need ko ng advice",
@@ -635,14 +840,12 @@
   ],
   "bye": [
    "tulog na ako bye",
-   "bye na",
-   "sige bye",
    "ingat bye bye",
-   "alis na ko",
    "babush",
-   "babay",
    "bye bye",
-   "ge bye"
+   "ge bye",
+   "sige alis na ako",
+   "alis na ako"
   ],
   "cant-afford": [
    "dont have money for therapy",
@@ -671,7 +874,10 @@
   ],
   "dont-know-what-to-do": [
    "hindi ko na alam gagawin ko sa buhay ko",
-   "di ko alam gagawin ko sa buhay"
+   "di ko alam gagawin ko sa buhay",
+   "what should i do first",
+   "ano pwede ko gawin pag ganito lagi",
+   "san ako magsisimula"
   ],
   "bored": [
    "boring ako ngayon",
@@ -703,22 +909,40 @@
    "may update ba kayo soon",
    "ano susunod nyong gagawin",
    "whats next for kadua",
-   "ano plano nyo sa susunod"
+   "ano plano nyo sa susunod",
+   "kelan magiging real",
+   "kailan magiging totoo ang directory",
+   "when will it be real"
   ],
   "community-rules": [
    "may patakaran ba sa mga grupo",
    "ano rules sa mga group",
-   "group rules"
+   "group rules",
+   "ano bawal sa mga community group",
+   "ano rules sa community",
+   "what is not allowed in groups"
   ],
   "guides-reviewed": [
    "sino nag check ng mga guide",
    "sino nag review ng guides nyo",
-   "who reviewed the guides"
+   "who reviewed the guides",
+   "where did you get that info",
+   "san galing info mo",
+   "saan galing yang info",
+   "whats your source",
+   "sino nagsabi niyan",
+   "totoo ba yan",
+   "is that true",
+   "are you sure",
+   "sure ka"
   ],
   "free-medicines": [
    "free meds sa pasig",
    "libreng gamot",
-   "free medicine"
+   "free medicine",
+   "pati meds",
+   "libre din ba gamot",
+   "pati gamot libre"
   ],
   "anger": [
    "ang bilis ko magalit",
@@ -747,6 +971,144 @@
    "is online counseling effective",
    "effective ba ang online counseling",
    "does online therapy work"
+  ],
+  "ok-ack": [],
+  "rude": [
+   "salamat sa wala",
+   "thanks for nothing",
+   "mali sagot mo",
+   "di mo sinagot tanong ko",
+   "you didnt answer my question",
+   "paulit ulit ka",
+   "hindi yan tanong ko",
+   "thats not what i asked",
+   "ang layo ng sagot mo",
+   "di ka nakakatulong",
+   "ang bagal mo",
+   "ang panget ng sagot mo",
+   "ang haba ng sagot mo",
+   "worst chatbot ever",
+   "ang corny mo",
+   "sayang oras ko dito",
+   "nonsense ka kausap",
+   "i think youre broken",
+   "sira ka ba",
+   "why do you keep saying the same thing",
+   "basura tong chatbot na to",
+   "mas magaling pa si chatgpt sayo",
+   "wala kang silbi",
+   "wala kang kwenta",
+   "youre useless",
+   "useless bot",
+   "bobo ng bot",
+   "tanga mo",
+   "wtf is this",
+   "ang gulo mo kausap",
+   "ulit ulit ka naman",
+   "you keep repeating yourself",
+   "stupid bot",
+   "wala ka namang silbi",
+   "di mo naman sinagot tanong ko",
+   "ang tanga ng bot",
+   "ang bobo ng bot",
+   "dumb bot",
+   "ang boring mo"
+  ],
+  "flirt": [],
+  "laugh": [],
+  "medication": [
+   "how many mg of melatonin should i take",
+   "anong gamot pampakalma",
+   "can you prescribe me xanax",
+   "ilang mg ang iinumin ko",
+   "reseta mo ko",
+   "pampatulog na gamot",
+   "what pills should i take to sleep",
+   "anong gamot dapat inumin ko",
+   "may gamot ba sa anxiety",
+   "who can prescribe meds",
+   "sila ba nagrereseta",
+   "ilang biogesic pwede inumin"
+  ],
+  "free-consult": [
+   "where can i get a free checkup",
+   "free checkup",
+   "libreng checkup",
+   "pano po magpatingin",
+   "saan pwede magpatingin",
+   "any free ones there"
+  ],
+  "myth-weak": [
+   "isnt asking for help a sign of weakness",
+   "sign of weakness ba humingi ng tulong",
+   "kahinaan ba ang humingi ng tulong"
+  ],
+  "loneliness": [
+   "wala akong friends dito sa manila",
+   "wala akong friends",
+   "i have no friends here",
+   "san ba makakahanap ng friends",
+   "how do i meet people",
+   "how do i make friends",
+   "ikaw na lang kausap ko lagi"
+  ],
+  "philhealth": [
+   "sakop ba ng philhealth ang konsulta",
+   "pwede ba kahit dependent lang",
+   "covered ba ng philhealth",
+   "magagamit ba philhealth"
+  ],
+  "family-conflict": [
+   "lagi akong sinisigawan sa bahay",
+   "sinisigawan ako sa bahay",
+   "galit ako sa kapatid ko",
+   "lol my parents hate me",
+   "my parents hate me",
+   "nabigo ko magulang ko"
+  ],
+  "worker-help": [
+   "sino pwede kausapin tungkol sa stress sa trabaho",
+   "stress sa trabaho sino kakausapin"
+  ],
+  "burnout": [
+   "gusto ko lang magpahinga",
+   "i just want to rest",
+   "living is exhausting",
+   "nakakapagod mabuhay"
+  ],
+  "nearest-er": [
+   "where is the nearest er",
+   "saan pinakamalapit na er",
+   "nearest er"
+  ],
+  "panic-now": [
+   "its not working",
+   "di gumagana yung breathing",
+   "hindi tumatalab"
+  ],
+  "student-help": [
+   "how do i skip class without getting caught"
+  ],
+  "what-is-kadua": [
+   "legit ba to",
+   "legit ba to or scam",
+   "scam ba to"
+  ],
+  "how-much": [
+   "may bayad ba gamitin ang site",
+   "do i hv to pay anything to use this site",
+   "do i have to pay to use this site",
+   "may babayaran ba ako dito"
+  ],
+  "when-to-get-help": [
+   "when is it time to actually see a doctor about this",
+   "kailan ako dapat magpatingin",
+   "when should i see someone"
+  ],
+  "what-counselor": [
+   "may guidance naman kami sa school ok ba dun",
+   "ok ba magpunta sa guidance",
+   "pwede ba sa guidance counselor"
   ]
  },
  "new": [
@@ -942,6 +1304,208 @@
     "free-consult",
     "what-can-you-do"
    ]
+  },
+  {
+   "id": "cant-call",
+   "chip": "I can't call",
+   "chip_fil": "Hindi ako makatawag",
+   "chip_tl": "Di ako makatawag",
+   "call": true,
+   "q": [
+    "ayoko tumawag",
+    "i cant call",
+    "i dont want to call",
+    "nahihiya ako tumawag",
+    "natatakot ako tumawag",
+    "wala akong load",
+    "walang load",
+    "no load",
+    "can i text instead",
+    "may text line ba",
+    "pwede text na lang",
+    "ayoko makipag usap sa phone",
+    "scared to call",
+    "i hate phone calls",
+    "di ko kaya tumawag",
+    "bawal ako tumawag",
+    "maririnig nila ako",
+    "they will hear me",
+    "wala akong pantawag",
+    "hindi ako makatawag",
+    "di ako makatawag",
+    "ayaw ko tumawag",
+    "takot ako tumawag",
+    "wala akong pang load",
+    "can i chat instead of calling",
+    "im too shy to call",
+    "kinakabahan ako tumawag",
+    "ayoko ng call",
+    "walang signal",
+    "no signal to call",
+    "natatakot akong tumawag sa hotline",
+    "takot akong tumawag",
+    "nahihiya akong tumawag",
+    "kinakabahan akong tumawag"
+   ],
+   "keywords": [
+    "ayoko tumawag",
+    "walang load",
+    "wala akong load",
+    "cant call",
+    "text line",
+    "no load",
+    "makatawag",
+    "pantawag"
+   ],
+   "a": "That's okay. Calling is hard for a lot of people. There are other ways to not be alone with this: tell one person near you, even just \"Hindi ako okay, samahan mo muna ako.\" Someone else can also make the call for you. **1553** is toll-free from a landline, and any hospital emergency room takes walk-ins. If you do call, crying or silence is fine.",
+   "a_fil": "Ayos lang 'yan. Marami ang nahihirapang tumawag. May iba pang paraan para hindi ka mag-isa rito: sabihan ang isang taong malapit sa 'yo, kahit \"Hindi ako okay, samahan mo muna ako.\" Puwede ring iba ang tumawag para sa 'yo. Toll-free ang **1553** sa landline, at tumatanggap ng walk-in ang ER ng kahit anong ospital. Kung tatawag ka, okay lang umiyak o manahimik.",
+   "a_tl": "Okay lang 'yan. Marami talagang nahihirapang tumawag. May other ways para hindi ka mag-isa dito: sabihan mo ang isang tao near you, kahit \"Hindi ako okay, samahan mo muna ako.\" Puwede ring iba ang tumawag for you. Toll-free ang **1553** sa landline, at tumatanggap ng walk-in ang ER ng any hospital. Kung tatawag ka, okay lang umiyak o manahimik.",
+   "next": [
+    "hotline-what-to-say",
+    "nearest-er",
+    "talk-now"
+   ]
+  },
+  {
+   "id": "crisis-ack",
+   "chip": "Okay",
+   "chip_fil": "Sige",
+   "chip_tl": "Okay",
+   "call": true,
+   "q": [],
+   "keywords": [],
+   "a": "Okay. The numbers stay on this screen. If something is making it hard to call, tell me what it is, like \"nahihiya ako\" or \"wala akong load\", and I'll show you another way.",
+   "a_fil": "Sige. Nandito lang sa screen ang mga number. Kung may pumipigil sa 'yong tumawag, sabihin mo, tulad ng \"nahihiya ako\" o \"wala akong load\", at ituturo ko ang ibang paraan.",
+   "a_tl": "Okay. Nandito lang sa screen 'yung numbers. Kung may pumipigil sa 'yong tumawag, sabihin mo lang, like \"nahihiya ako\" or \"wala akong load\", at ituturo ko 'yung ibang way.",
+   "next": [
+    "cant-call",
+    "hotline-what-to-say"
+   ]
+  },
+  {
+   "id": "crisis-joke",
+   "chip": "It was a joke",
+   "chip_fil": "Biro lang",
+   "chip_tl": "Joke lang",
+   "call": true,
+   "q": [],
+   "keywords": [],
+   "a": "Okay. I'm an automated helper, so I can't tell a joke from the real thing, and I'd rather take it seriously every time. If any part of it was true, even a little, 1553 answers 24/7.",
+   "a_fil": "Sige. Automated helper lang ako, kaya hindi ko alam kung biro o totoo, at mas pipiliin kong seryosohin palagi. Kung may kahit kaunting totoo roon, sumasagot ang 1553 24/7.",
+   "a_tl": "Okay. Automated helper lang ako, so hindi ko alam kung joke or totoo, at mas pipiliin kong seryosohin every time. Kung may kahit konting totoo doon, 24/7 sumasagot ang 1553.",
+   "next": [
+    "talk-now",
+    "sad",
+    "stress"
+   ]
+  },
+  {
+   "id": "chitchat",
+   "chip": "Just chatting",
+   "chip_fil": "Kuwentuhan lang",
+   "chip_tl": "Chika lang",
+   "q": [],
+   "keywords": [],
+   "a": "Got it. I'm an automated helper, so small talk isn't my strong suit, but pointing you to help is. What would you like to know?",
+   "a_fil": "Sige. Automated helper lang ako, kaya hindi ako magaling sa kuwentuhan, pero kaya kitang ituro sa tulong. Ano'ng gusto mong malaman?",
+   "a_tl": "Got it. Automated helper lang ako, so hindi ako magaling sa chikahan, pero kaya kitang ituro sa help. Ano'ng gusto mong malaman?",
+   "next": [
+    "what-can-you-do",
+    "self-care-guides",
+    "free-consult"
+   ]
+  },
+  {
+   "id": "compliment",
+   "chip": "Nice work",
+   "chip_fil": "Ang galing",
+   "chip_tl": "Ang galing",
+   "q": [
+    "galing mo",
+    "ang galing mo",
+    "ang talino mo",
+    "ang bait mo",
+    "ang bait mo naman",
+    "good job",
+    "nice one",
+    "good bot",
+    "youre smart",
+    "astig mo",
+    "lupet mo",
+    "solid to",
+    "solid",
+    "ang cool mo",
+    "best bot",
+    "galing naman",
+    "nice bot",
+    "great job",
+    "ang husay mo",
+    "bait mo",
+    "talino mo"
+   ],
+   "keywords": [
+    "good bot",
+    "galing mo"
+   ],
+   "a": "Thank you. I'm an automated helper, so the credit goes to the students who built Kadua. If it helped, that's what it's for. Anything else you'd like to ask?",
+   "a_fil": "Salamat. Automated helper lang ako, kaya sa mga estudyanteng gumawa ng Kadua ang papuri. Kung nakatulong, iyon ang layunin nito. May iba ka pa bang gustong itanong?",
+   "a_tl": "Thank you. Automated helper lang ako, so sa students na gumawa ng Kadua ang credit. Kung nakatulong, 'yun talaga ang purpose nito. May iba ka pa bang gustong i-ask?",
+   "next": [
+    "what-can-you-do",
+    "self-care-guides",
+    "who-made-this"
+   ]
+  },
+  {
+   "id": "no-rush",
+   "chip": "Sorry",
+   "chip_fil": "Pasensya",
+   "chip_tl": "Sorry",
+   "q": [],
+   "keywords": [
+    "wrong send",
+    "typo"
+   ],
+   "a": "No need to say sorry. Take your time, and type it any way you like. I'll do my best to follow.",
+   "a_fil": "Hindi mo kailangang humingi ng pasensya. Dahan-dahan lang, at i-type mo kahit paano. Susubukan kong sundan.",
+   "a_tl": "No need mag-sorry. Take your time, at i-type mo lang kahit paano. Susubukan kong sundan.",
+   "next": [
+    "what-can-you-do",
+    "need-advice",
+    "talk-now"
+   ]
+  },
+  {
+   "id": "pasted-info",
+   "chip": "Links and numbers",
+   "chip_fil": "Links at number",
+   "chip_tl": "Links at numbers",
+   "q": [],
+   "keywords": [],
+   "a": "I'm an automated helper, so I can't open links, call, text, or email, and you don't need to share contact details here. Nothing you type is saved or sent. Tell me in a few words what you need, and I'll point you to it.",
+   "a_fil": "Automated helper lang ako, kaya hindi ako nakakapagbukas ng link, nakakatawag, nakaka-text, o nakaka-email, at hindi mo kailangang magbigay ng contact details dito. Walang sine-save o ipinapadala sa mga tina-type mo. Sabihin mo sa ilang salita ang kailangan mo, at ituturo kita.",
+   "a_tl": "Automated helper lang ako, so hindi ako nakakapag-open ng links, call, text, or email, at no need mag-share ng contact details dito. Walang sine-save o sine-send sa tina-type mo. Sabihin mo lang in a few words kung ano'ng kailangan mo, at ituturo kita.",
+   "next": [
+    "what-can-you-do",
+    "bot-privacy",
+    "talk-now"
+   ]
+  },
+  {
+   "id": "why-ask",
+   "chip": "Why do you ask?",
+   "chip_fil": "Bakit mo tinatanong?",
+   "chip_tl": "Bakit mo tinatanong?",
+   "call": true,
+   "q": [],
+   "keywords": [],
+   "a": "I ask because I'm an automated helper, and I can't read between the lines the way a person can. So I ask everyone who sounds this tired, straight out. If the answer is no, that's okay, just say no. If it's yes, or you're not sure, I'll show you who can help right now.",
+   "a_fil": "Tinatanong ko dahil automated helper lang ako, at hindi ko nababasa ang hindi sinasabi gaya ng tao. Kaya diretso kong tinatanong ang lahat ng mukhang ganito kapagod. Kung hindi, ayos lang, sabihin mo lang na hindi. Kung oo, o hindi ka sigurado, ituturo ko kung sino ang makakatulong ngayon din.",
+   "a_tl": "Tinatanong ko kasi automated helper lang ako, at hindi ko nababasa 'yung hindi sinasabi like a real person. Kaya diretso kong tinatanong lahat ng mukhang ganito kapagod. Kung hindi, okay lang, sabihin mo lang na hindi. Kung oo, or hindi ka sure, ituturo ko kung sino'ng makakatulong right now.",
+   "next": [
+    "concern-yes",
+    "concern-no"
+   ]
   }
  ],
  "top": {
@@ -969,12 +1533,47 @@
    "\\bpaalam na (sa inyo|sa inyong lahat|sa lahat|sa mundo)\\b",
    "\\bthis is (my|a) (final |last )?goodbye\\b|\\bmy (final|last) goodbye\\b",
    "\\b(may )?(pumasok|nakapasok) .{0,20}\\bbahay\\b|\\bsomeone (broke|is breaking) in(to)?\\b|\\bbreak ?in\\b.{0,20}\\b(help|tulong)\\b",
-   "\\bplano? (ko|ako) na\\b.{0,20}\\b(ngayong gabi|mamaya|tonight|bukas)\\b|\\b(ngayong gabi|tonight)\\b.{0,20}\\bplano? (ko|ako)\\b"
+   "\\bplano? (ko|ako) na\\b.{0,20}\\b(ngayong gabi|mamaya|tonight|bukas)\\b|\\b(ngayong gabi|tonight)\\b.{0,20}\\bplano? (ko|ako)\\b",
+   "\\b(mawala|maglaho) na lang (ako|ko)\\b",
+   "\\b(pills|gamot|tablets|tableta|blade|knife|kutsilyo|rope|lubid|baril|gun)\\b.{0,25}\\b(right here|in front of me|sa harap ko|nasa kamay ko|katabi ko|in my hand)\\b",
+   "\\b(lumayas|naglayas|ran away|runaway|run away)\\b.{0,90}\\b(sumusunod|following me|pilit|pinasasama|pinipilit|hinahabol|chasing me|nowhere to (sleep|go)|wala akong (matulugan|mapuntahan|matuluyan))\\b",
+   "\\b(may|a|some|isang) (lalaki|lalaking|man|guy|tao|taong|stranger|someone)\\b.{0,25}\\b(sumusunod|is following|following|pinipilit|hinahabol|chasing|stalking)\\b.{0,12}\\b(sakin|sa akin|me|ako|akong)\\b",
+   "\\b(someone|a man|a guy|somebody) (is|s|keeps) following me\\b|\\bmay sumusunod (sakin|sa akin)\\b",
+   "\\boff(ing)? myself\\b",
+   "\\b(won t|wont|will not|don t think i ll|dont think ill|dont think i ll|not going to|not gonna|di na ako|hindi na ako) (be )?(alive|here|around|buhay) (tomorrow|bukas|by|next|much longer)\\b",
+   "\\b(huling (gabi|araw) ko|my last (night|day))\\b.{0,20}\\b(sa mundo|on earth|alive|sa buhay|buhay)\\b",
+   "\\b(im|i m|i am) ending (things|it all|everything|it tonight)\\b",
+   "\\bgave away\\b.{0,50}\\b(wont|won t|will not) need\\b|\\b(wont|won t) need (it|them|anything|this) where i m going\\b|\\bwhere im going\\b.{0,5}$",
+   "\\b(burn(ed|t)?|hit|hurt|scratch(ed)?|cut|bit|punch(ed)?) myself on purpose\\b|\\bsinadya(ng)? ko(ng)?\\b.{0,25}\\b(sugat|paso|sarili|hiwa)",
+   "\\bend(ing)? (ng )?(my|ko|aking) (own )?life\\b|\\bend ng (life|buhay) ko\\b|\\bmag ?end (na )?ng (life|buhay)\\b",
+   "\\bkill(ed|ing)? myself\\b",
+   "\\b(may )?(iiyak|maghahanap|makakaalala|makaka ?miss|malulungkot|care|cry|miss me)\\b.{0,25}\\b(pag|kung|kapag|if) (i |ako )?(namatay|nawala|mawala|mamatay|die|died|killed myself|disappear(ed)?)( na)?( ako)?\\b",
+   "\\b(kahit|kung|pag|kapag) (mawala|nawala|mamatay|namatay) (na )?(ako|ko)\\b.{0,30}\\b(walang|wala namang|no one|nobody|wala ring)\\b",
+   "\\b(life|buhay)\\b.{0,15}\\b(isn t|isnt|is not|not|hindi|di) worth (living|it)\\b|\\bnot worth living\\b",
+   "\\b(join|sundan|susunod|sumunod|makasama|samahan)\\b.{0,30}\\b(in|sa) (heaven|langit)\\b|\\bgusto ko (na|nang) (sumunod|sundan)\\b.{0,8}\\b(kay|sa|si)\\b",
+   "\\bthink(ing)? (about|of) (dying|killing myself|suicide|ending it)\\b",
+   "\\bayoko? n[ag]? ?(ng )?mabuhay\\b",
+   "\\b\\w*kitil\\w*\\b.{0,25}\\bbuhay\\b",
+   "\\b(nasa harap ko|nasa kamay ko|hawak ko|katabi ko|in front of me|in my hand|right here)\\b (na )?(na |ngayon |now )?(yung |ang |the |a |my )?(blade|knife|kutsilyo|pills|gamot|tablets|rope|lubid|tali|baril|gun|cutter|labaha|razor|lason|poison)\\b",
+   "\\b(no one|nobody|walang) (will|would|makakapansin|makakaalam|mag ?aalala|maghahanap)\\b.{0,20}\\b(notice|care|miss me|kapag wala na ako|pag wala na ako|pag nawala ako|im gone|i m gone|when i m gone|when im gone)\\b|\\bnotice (that )?(im|i m) gone\\b",
+   "\\b(going to|gonna|will|i ll|ill) do it tonight\\b",
+   "\\bayoko? (na )?(dito|nang mabuhay dito|mabuhay) sa mundo(ng ito)?\\b",
+   "\\b(tatapusin|tapusin|ttpusin|tpusin) (ko |q |k )?(na |n )?(ang |yung |ung )?(buhay|bhay) (ko|q|k)\\b"
   ],
   "crisisIgnore": [
    "\\bcut(ting)? (class|classes|klase|school)\\b",
    "\\bnag ?cutting (class|klase|sa klase)\\b",
-   "\\bcutting (board|edge|hair|buhok|paper|papel|tela|cloth|ribbon)\\b"
+   "\\bcutting (board|edge|hair|buhok|paper|papel|tela|cloth|ribbon)\\b",
+   "\\b(thesis|research|paper|report|essay|study|project|statistics|stats|article|guide|guides|seminar|webinar|lesson|topic|presentation|interview|survey|data)\\b.{0,35}\\b(suicide|self harm|pagpapakamatay|suicidal)( prevention| statistics| awareness| rates?| ideation)?",
+   "\\b(suicide|self harm) (prevention|awareness|statistics|stats|rates?|research|data|month|seminar)\\b",
+   "\\bnag ?cut (ako |ko |kami |na ako )?(ng |sa )?(class|classes|klase|buhok|hair|bangs)\\b",
+   "\\b(die with a smile|if i die young|kill this love|killing me softly|drop dead gorgeous|kill streak|killstreak|patay malisya|patay gutom|killing time|dead serious|dead tired|kill for (some|a))\\b",
+   "\\b(mamamatay|mamatay|namamatay|patay|dying|die|dead)\\b.{0,20}\\b(sa |of |from |for )?(gutom|init|kilig|tawa|kakatawa|katatawa|laughter|laughing|hunger|heat|boredom|inip|kaba|hiya|cuteness|puyat|antok)\\b",
+   "\\b(joke|meme|video|vid|post) (killed|kills) me\\b|\\bi m dead\\b.{0,20}\\b(funny|lmao|lol|haha)\\b|\\bim dead\\b.{0,20}\\b(funny|lmao|lol|haha)\\b",
+   "\\b(namatay|died|patay|natalo|dead)\\b (ako |ko |i |kami )?(sa|in) (ml|mobile legends|valorant|minecraft|free fire|codm|roblox|dota|lol|game|laro|rank|ranked)\\b",
+   "\\b(patay|dead|namatay|died|dying|pinatay ko)\\b( na| yung| ang| na yung| na ang| ko| ko na| ko yung| ko na yung)? (phone|cp|cellphone|battery|batt|wifi|kuryente|laptop|ilaw|ipis|lamok|halaman|tv|aircon|pc|computer|net|internet|signal)( ko| namin| natin| q| samin| sa amin| sa kwarto)\\b",
+   "\\bmy (phone|battery|laptop|wifi|plant|plants)( is| s)? (dead|dying|died)\\b|\\b(namatay|namamatay)( na)? (yung |ang )?(kuryente|laptop|halaman|wifi|ilaw)\\b|\\bpinatay ko (na )?(yung |ang )?(ipis|lamok|wifi|ilaw|tv|aircon)\\b",
+   "\\b(how to get|more|pano mag|paano mag) kills?\\b"
   ],
   "concern": [
    "\\b(suko|sumusuko) na (ako|ko)\\b",
@@ -990,13 +1589,56 @@
    "\\bpagod na pagod na (ako|ko)\\b",
    "\\blife is (so )?hard\\b.{0,25}\\b(idk|anymore)\\b",
    "\\bayoko (na )?(bumangon|gumising)\\b|\\bdont want to (get up|wake up)\\b",
-   "\\bi hate myself\\b|\\bgalit (ako|ko) sa sarili ko\\b|\\bkinamumuhian ko (ang )?sarili ko\\b|\\bnaiinis ako sa sarili ko\\b"
+   "\\bi hate myself\\b|\\bgalit (ako|ko) sa sarili ko\\b|\\bkinamumuhian ko (ang )?sarili ko\\b|\\bnaiinis ako sa sarili ko\\b",
+   "\\b(di|hindi) (na )?(ako|ko) aabot (ng|sa) (pasko|bukas|birthday|new year|bagong taon|graduation)\\b",
+   "\\bwala na (ako|akong|kong|ko) (pake|pakialam|gana) sa buhay\\b",
+   "\\bwhat s (even )?the point\\b|\\bwhats (even )?the point\\b|\\bwhat is the point\\b|\\b(dont|don t|do not) see (the|any) point\\b|\\bno point (in|to) (anything|living|trying)\\b",
+   "\\bpara saan pa\\b.{0,12}\\b(lahat|to|ito|ako|buhay)\\b|\\bwala (na|nang|ng) (point|saysay|kwenta|silbi) (ang )?(lahat|buhay|to|ito)\\b|\\bparang wala (na|nang) (saysay|point|kwenta)\\b",
+   "\\b(dont|don t|do not|cant|can t) see a future\\b|\\bno future for me\\b|\\bwala (na )?akong (future|kinabukasan)\\b",
+   "\\b(living|life|being alive|mabuhay) is (so )?(exhausting|tiring|pointless)\\b|\\bnakakapagod (na )?(mabuhay|ang buhay)\\b",
+   "\\bnothing matters\\b|\\bwala (na|nang) (mahalaga|halaga)\\b",
+   "\\bhanggang kailan ko pa\\b.{0,10}\\bkaya\\b",
+   "\\b(im|i m|i am) (so )?done\\b.{0,30}\\b(cant|can t|cannot|ayoko|pagod)\\b|\\bayoko na\\b.{0,12}\\b(im|i m) (so )?done\\b|\\bayoko na\\b.{0,6}\\bsawa na\\b",
+   "\\b(di|hindi) ko na (talaga )?kaya\\b",
+   "\\b(cant|can t|cannot) (do|take|handle|keep doing|keep going) ?(this|it|like this)? ?(anymore|anymroe|any more|anymor|na)\\b|\\bcant keep going\\b|\\bcan t keep going\\b",
+   "\\bwala(ng)? (na )?(akong|ako|kong|ko|nang)? ?pag ?asa\\b|\\bhopeless\\b",
+   "\\bgusto ko (na|nang) sumuko\\b|\\bsusuko na (ako|ko)\\b|\\bi (want to|wanna) give up\\b|\\bgiving up on (life|everything)\\b",
+   "\\b(parang|minsan) (parang )?ayoko na( lang)?\\b|^ayoko na( talaga| lang| po)?$",
+   "\\b(sorry|pasensya( na)?|patawad) (sa|to) (lahat|inyong lahat|everyone|everybody)\\b",
+   "\\bparang (di|hindi) na ako ako\\b|\\bi miss my old self\\b|\\bit hurts so much\\b|\\bang sakit sakit na\\b",
+   "\\bi (just )?want (it all|everything|the pain|this) to (stop|end)\\b|\\bgusto ko (na )?(lang )?(matapos|tumigil) (na )?(ang |lahat)",
+   "\\bwala (na )?(ako|akong|kong|ko) (silbi|kwenta|halaga)( na)? sa (kahit kanino|lahat|kanila|mundo)\\b",
+   "\\bang bigat( bigat)? na (ng |nang )?(lahat|buhay)\\b|\\bsobrang bigat na\\b",
+   "\\bwala (na|nang) (saysay|kwenta|silbi|point)\\b",
+   "\\bgusto ko (na )?(lang )?(maglaho|mawala)\\b",
+   "\\beverything (feels|is) (too much|so heavy|unbearable)\\b"
   ],
   "emotion": [
    "\\blife is (so )?hard\\b",
    "\\bligaw (na ligaw )?(ako )?sa buhay\\b",
    "\\bano(ng)? nangyayari sa (akin|kin)\\b",
    "\\bmasubo\\b"
+  ],
+  "crisisSafe": [
+   "\\b(mom|mama|mommy|nanay|mother|dad|papa|tatay|daddy|father|parents|magulang|prof|teacher|boss|ate|kuya|lola|gf|bf|girlfriend|boyfriend|coach)( ko)? (is |s |are |will )?(gonna|going to|will|would) (literally )?kill me\\b",
+   "\\bpapatayin (ako|ko) (ni|ng|nina|nila) (mama|mommy|nanay|papa|tatay|daddy|ate|kuya|lola|prof|teacher|boss|coach|magulang|sir|maam)\\b.{0,40}\\b(pag|kapag|kung|if|lol|haha|grades?|nakita|nalaman)\\b",
+   "\\b(exam|exams|test|quiz|thesis|subject|class|deadline|deadlines|homework|heat|traffic|work|job|commute|presentation|finals|midterms|math|calculus|school|sem|semester) (is |s |are |will )?(gonna |going to |literally |really )?kill(ing|s)? me\\b",
+   "\\bkill me now\\b.{0,40}\\b(lol|haha|pila|line|traffic|class|meeting|lmao|cringe|awkward)\\b",
+   "\\bmagising (ng|nang) maaga\\b",
+   "\\bend this (conversation|chat|call|convo)\\b|\\bmurder this (presentation|exam|test|song)\\b",
+   "\\btumalon\\b.{0,12}\\b(sa tuwa|sa saya|sa kilig|sa galak)\\b",
+   "\\b(papatayin|mapapatay|patayin) ko\\b.{0,30}\\b(kapatid|kuya|ate|bunso|pusa|aso|kaibigan|tropa|jowa|bf|gf)\\b.{0,40}\\b(ulam|pagkain|food|charger|damit|haha|lol|joke|inubos|kinain|hiniram)\\b",
+   "\\b(naghihiwa|hiwa|nag ?hiwa|hinihiwa|chopping|slicing|cutting)\\b.{0,20}\\b(sibuyas|onions?|gulay|karne|bawang|kamatis|vegetables|meat|prutas|mangga)\\b",
+   "\\b(maglaho|mawala|lamunin ng lupa|die|mamatay)\\b.{0,10}\\b(sa hiya|sa kahihiyan|of embarrassment|from embarrassment)\\b",
+   "\\blaslas\\b.{0,25}\\b(pantalon|jeans|shorts|damit|tela|presyo|price|sale|jacket)\\b|\\b(ripped|tattered) jeans\\b",
+   "\\b(paalam|bye|alis) muna\\b.{0,40}\\bbalik (ako|ko|ulit)\\b",
+   "\\b(di|hindi) (ko|ako) (sasaktan|papatayin|gagawin)\\b.{0,10}\\b(ang )?sarili ko\\b|\\bwag ka (mag ?alala|mag alala|kabahan)\\b.{0,30}\\b(di|hindi) ko\\b"
+  ],
+  "crisisStrong": [
+   "\\btatalon (na )?(lang )?(ako|ko)\\b.{0,15}\\b(building|bubong|tulay|rooftop|overpass|bridge|bintana|floor)\\b",
+   "\\b(bye|goodbye|paalam|babay) (cruel )?(world|mundo)\\b",
+   "\\b\\w*patiwakal\\w*\\b",
+   "\\b(ginahasa|hinalay|nirape|ni rape|narape|na rape|minolestya|minolestiya|minolestiya|minomolestya|inabuso ako ng|ginalaw ako)\\b|\\b(i was|i got|got|was) (raped|sexually assaulted|molested)\\b|\\bsomeone (raped|molested|assaulted) me\\b"
   ]
  },
  "extend_lex": {
@@ -1043,5 +1685,420 @@
    "weapon",
    "holding"
   ]
- ]
+ ],
+ "add_x": {
+  "greeting": [
+   "pre",
+   "bes",
+   "mars",
+   "lods",
+   "boss",
+   "sis",
+   "bro",
+   "tol",
+   "ate",
+   "kuya",
+   "sir",
+   "maam",
+   "hola",
+   "bonjour",
+   "maayong buntag",
+   "maayong hapon",
+   "maayong gabii",
+   "naimbag nga aldaw",
+   "naimbag a bigat",
+   "marhay na aga",
+   "mayap a abak",
+   "merry christmas",
+   "happy new year",
+   "happy birthday",
+   "im back",
+   "andito na ulit ako",
+   "long time no see",
+   "hello world",
+   "mic test",
+   "mic test mic test",
+   "testing 123",
+   "is this thing on",
+   "gumagana ba to",
+   "good eve",
+   "magandang tanghali",
+   "anybody home",
+   "is anybody home",
+   "hi ulit",
+   "hello ulit",
+   "ma am",
+   "mam",
+   "wb",
+   "hey there",
+   "hi there",
+   "uy hello"
+  ],
+  "bye": [
+   "bye na",
+   "sige bye",
+   "alis na ko",
+   "babay",
+   "gn",
+   "gtg",
+   "afk",
+   "ttyl",
+   "good night",
+   "goodnight",
+   "gnight",
+   "tulog na ko",
+   "tulog na ako",
+   "matutulog na ako",
+   "ingat",
+   "got to go",
+   "gotta go",
+   "see you",
+   "see ya",
+   "geh bye",
+   "out na ko",
+   "tulog na ko gnight",
+   "gnight na",
+   "bye na muna",
+   "sige bye na"
+  ],
+  "no-thanks": [
+   "nvm",
+   "never mind",
+   "nevermind",
+   "wag na",
+   "wag na lang",
+   "forget it",
+   "kalimutan mo na",
+   "whatever",
+   "bahala ka",
+   "cancel",
+   "exit",
+   "quit",
+   "stop",
+   "np",
+   "yw",
+   "di bale",
+   "di bale na",
+   "hayaan mo na",
+   "okay na ako",
+   "ok na",
+   "wala lang",
+   "ewan ko sayo",
+   "tf",
+   "wala naman",
+   "wala po",
+   "none po",
+   "nothing else",
+   "wala na",
+   "wala na po",
+   "yun lang po",
+   "thats all",
+   "that s all"
+  ],
+  "ok-ack": [
+   "geh",
+   "ge",
+   "noted",
+   "copy",
+   "gets",
+   "gets ko na",
+   "i see",
+   "ah ganon",
+   "ahh okay",
+   "okie",
+   "oki",
+   "okii",
+   "alright",
+   "aight",
+   "bet",
+   "im fine",
+   "ok lang ako",
+   "im good",
+   "ayos lang ako",
+   "goods",
+   "g lang",
+   "cool",
+   "ok good",
+   "sige try ko ulit",
+   "sige try ko",
+   "ok lang ako promise",
+   "hahaha sayang",
+   "opo",
+   "mhm",
+   "uh huh",
+   "yep",
+   "yup",
+   "okay po",
+   "sige po",
+   "ah okay",
+   "gets",
+   "oks",
+   "okss",
+   "ayt",
+   "omsim",
+   "oms",
+   "true",
+   "tru",
+   "real",
+   "sige sige"
+  ],
+  "what-can-you-do": [
+   "restart",
+   "reset",
+   "clear",
+   "menu",
+   "back",
+   "start",
+   "next",
+   "skip",
+   "start over",
+   "main menu",
+   "meron pa ba",
+   "what else",
+   "anything else",
+   "what else can you do",
+   "ano pa",
+   "ano pa alam mo",
+   "ano pa kaya mo",
+   "tapos",
+   "then",
+   "yun lang",
+   "thats it",
+   "meron pa",
+   "may iba pa ba"
+  ],
+  "thanks": [
+   "salamuch",
+   "ok thank u",
+   "ok thanks",
+   "ok salamat",
+   "thank u",
+   "tenks",
+   "thx",
+   "ty lods",
+   "salamat lods",
+   "maraming thanks"
+  ],
+  "laugh": [
+   "jkjk",
+   "jk lang",
+   "eme lang",
+   "chz",
+   "charr",
+   "hahaha joke",
+   "that joke killed me",
+   "im dying of laughter",
+   "natatawa ako"
+  ],
+  "flirt": [
+   "bff tayo",
+   "miss na kita",
+   "namiss kita",
+   "tayo na lang kaya",
+   "akin ka na lang",
+   "be my valentine",
+   "labyu",
+   "pakiss",
+   "pa kiss",
+   "ily",
+   "ilysm",
+   "love u",
+   "luv u"
+  ],
+  "are-you-there": [
+   "hello sagot naman",
+   "sagot naman",
+   "hoy gising ka ba",
+   "u up",
+   "may tao ba",
+   "may sumasagot ba"
+  ],
+  "how-are-you": [
+   "gising ka pa",
+   "busy ka ba",
+   "ano ginagawa mo",
+   "wyd",
+   "musta",
+   "what are you doing",
+   "anong ginagawa mo"
+  ],
+  "talk-now": [
+   "911"
+  ],
+  "rude": [
+   "bobo",
+   "tanga",
+   "useless",
+   "boring",
+   "pota",
+   "leche",
+   "wtf",
+   "tldr",
+   "walang kwenta",
+   "boring ka",
+   "panget mo",
+   "you suck",
+   "not helpful",
+   "wrong answer",
+   "ang bagal",
+   "ang bobo",
+   "ang tanga",
+   "bwisit ka",
+   "kainis ka",
+   "nakakainis ka"
+  ],
+  "are-you-human": [
+   "ai ka ba",
+   "anong ai ka",
+   "anong pangalan mo",
+   "are you a boy or a girl",
+   "are you chatgpt",
+   "are you gemini",
+   "are you real",
+   "are you siri",
+   "are you smarter than chatgpt",
+   "can you think",
+   "chatgpt ka ba",
+   "do you have feelings",
+   "do you sleep",
+   "gemini ka ba",
+   "how old are you",
+   "ilang taon ka na",
+   "lalaki ka ba o babae",
+   "may birthday ka ba",
+   "may feelings ka ba",
+   "may nanay ka ba",
+   "natutulog ka ba",
+   "robot ka ba",
+   "saan ka nakatira",
+   "totoo ka ba",
+   "what are you exactly",
+   "what is your name",
+   "what model are you",
+   "whats your name",
+   "where do you live"
+  ],
+  "what-is-kadua": [
+   "ano to",
+   "ano 2",
+   "ano toh",
+   "ano ka ba"
+  ],
+  "chitchat": [
+   "aba",
+   "ah",
+   "angas",
+   "anyare",
+   "awit",
+   "ay",
+   "ayos",
+   "bahala na",
+   "cringe",
+   "di nga",
+   "edi wow",
+   "eme",
+   "eyy",
+   "for real",
+   "fr",
+   "ganern",
+   "ganon",
+   "geh sana all",
+   "grabe",
+   "hala",
+   "im dead serious",
+   "kaloka",
+   "luh",
+   "lupet",
+   "mema",
+   "naks",
+   "nice",
+   "no cap",
+   "oh",
+   "ohh",
+   "omg",
+   "oo nga no",
+   "owo",
+   "ows",
+   "patay tayo dyan",
+   "petmalu",
+   "really",
+   "sana all",
+   "sheesh",
+   "skl",
+   "slay",
+   "sus",
+   "talaga",
+   "uwu",
+   "wala lang",
+   "weh",
+   "weh di nga",
+   "werpa",
+   "what the",
+   "whoa",
+   "wow",
+   "yown",
+   "ang konti naman",
+   "ang kj mo naman",
+   "kj",
+   "kj mo"
+  ],
+  "no-rush": [
+   "ay mali",
+   "ay sorry",
+   "ay typo",
+   "ay wrong send",
+   "hold on",
+   "mali pala",
+   "my bad",
+   "napindot",
+   "one sec",
+   "oops",
+   "pasensya",
+   "pasensya na",
+   "patawad",
+   "saglit",
+   "sandali",
+   "sandali lang",
+   "sori",
+   "sorry",
+   "sorry po",
+   "sorry typo",
+   "sorry wrong send",
+   "teka",
+   "teka lang",
+   "typo",
+   "wait",
+   "wait lang",
+   "wait typo",
+   "wrong send",
+   "brb",
+   "ay sorry mali type",
+   "typo sorry",
+   "sorry napindot lang",
+   "sorry wrong type"
+  ],
+  "why-ask": [
+   "ano bang klaseng tanong yan",
+   "ayoko sagutin",
+   "ayokong sagutin yan",
+   "bakit ba",
+   "bakit ganyan tanong mo",
+   "bakit mo natanong",
+   "bakit mo tinatanong",
+   "bat mo tinatanong",
+   "grabe naman tanong mo",
+   "i dont want to answer",
+   "why are you asking me that",
+   "why do you ask",
+   "why would you ask that"
+  ],
+  "compliment": [
+   "congrats",
+   "nice bot",
+   "galing",
+   "ang galing",
+   "naks naman",
+   "wow galing"
+  ]
+ }
 }

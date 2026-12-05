@@ -33,7 +33,7 @@
     pra: "para", hnd: "hindi", hndi: "hindi", d: "di", wla: "wala", wlang: "walang", gsto: "gusto", gus2: "gusto",
     gstong: "gustong", mamatai: "mamatay", ayoq: "ayoko", ayko: "ayoko", sna: "sana", nmn: "naman", kc: "kasi", kse: "kasi",
     dto: "dito", d2: "dito", ngaun: "ngayon", ngyon: "ngayon", ngayn: "ngayon", bkt: "bakit", n: "na", nkakapagod: "nakakapagod",
-    pg: "pag", nyo: "niyo", ninyo: "niyo", nio: "niyo", yng: "yung", ung: "yung", kng: "kung", mwla: "mawala", mwala: "mawala", s: "sa", nkahawak: "nakahawak", hwak: "hawak", c: "si", cnu: "sino", neto: "nito", ngaung: "ngayong", ngyng: "ngayong", tmrw: "tomorrow", tom: "tomorrow", hnggang: "hanggang",
+    pg: "pag", nyo: "niyo", ninyo: "niyo", nio: "niyo", yng: "yung", ung: "yung", kng: "kung", mwla: "mawala", uu: "oo", ttpusin: "tatapusin", tpusin: "tapusin", tptsin: "tatapusin", aunq: "ayoko", auq: "ayoko", auko: "ayoko", ayoq: "ayoko", mbuhay: "mabuhay", mbhay: "mabuhay", mwala: "mawala", s: "sa", nkahawak: "nakahawak", hwak: "hawak", c: "si", cnu: "sino", neto: "nito", ngaung: "ngayong", ngyng: "ngayong", tmrw: "tomorrow", tom: "tomorrow", hnggang: "hanggang",
     hangang: "hanggang", mbuhay: "mabuhay", mbuhi: "mabuhi", mmatay: "mamatay", mamtay: "mamatay", mgpakamatay: "magpakamatay", mgpkmatay: "magpakamatay", lhat: "lahat", lht: "lahat", buhy: "buhay", srili: "sarili", sarli: "sarili", mlay: "malay" };
   function riskNorm(norm) { return norm.split(" ").map(function (t) { return RISK_ALIAS[t] || t; }).join(" "); }
   // The core form drops polite and filler words, so "pagod na po ako mabuhay" and "gusto ko
@@ -51,7 +51,7 @@
     ["\uD83D\uDE30|\uD83D\uDE28|\uD83D\uDE1F|\uD83D\uDE27|\uD83D\uDE31", " kinakabahan "],
     ["\uD83D\uDE34|\uD83E\uDD71|\uD83D\uDE2A", " pagod "],
     ["\uD83D\uDE36|\uD83D\uDE10|\uD83D\uDE11", " numb "], ["\uD83D\uDC8A", " pills "], ["\uD83D\uDD2A", " kutsilyo "], ["\uD83E\uDE78", " dugo "], ["\uD83E\uDD79|\uD83D\uDE43|\uD83D\uDE1E", " sad "],
-    ["\uD83D\uDE02|\uD83E\uDD23|\uD83D\uDE06|\uD83D\uDE39", " haha "], ["\uD83D\uDC4D|\uD83D\uDC4C|\uD83D\uDE42|\uD83D\uDE0A|\uD83D\uDC4F", " ok "],
+    ["\uD83D\uDE02|\uD83E\uDD23|\uD83D\uDE06|\uD83D\uDE39|\uD83D\uDC80", " haha "], ["\uD83D\uDC4D|\uD83D\uDC4C|\uD83D\uDE42|\uD83D\uDE0A|\uD83D\uDC4F", " ok "],
     ["\u2764|\uD83D\uDC99|\uD83D\uDC9A|\uD83D\uDC9B|\uD83D\uDC9C|\uD83E\uDEF6|\uD83E\uDD70", " thanks "], ["\uD83D\uDC4B", " hi "]].map(function (e) { return [new RegExp(e[0], "g"), e[1]]; });
   function emojiWords(s) { s = String(s || ""); EMOJI.forEach(function (e) { s = s.replace(e[0], e[1]); }); return s; }
   function tokens(norm) {
@@ -152,6 +152,9 @@
     "though cause cuz coz bcoz because u ur pls plz thx tnx wat wut hw cn wer nid abt").split(" ");
   var LANG_FILSET = {}, LANG_ENSET = {};
   LANG_FIL.forEach(function (w) { LANG_FILSET[w] = 1; });
+  // Everyday slang and reactions are Filipino too: "luh", "awit", "naks" get a Filipino reply.
+  ("eme luh weh sus awit naks jusko aray geh ngek seryoso yown edi lods tara ulit bugtong ata ewan hala ayos sige charot " +
+    "grabe kaloka ganern petmalu lodi werpa mema anyare ows aba hay hays nako naku sana pre bes mars tol beh teh").split(" ").forEach(function (w) { LANG_FILSET[w] = 1; });
   LANG_EN.forEach(function (w) { if (!LANG_FILSET[w]) LANG_ENSET[w] = 1; });
   // Words that are the same in both ("na" is Tagalog, "a" is English) are settled above; words like
   // okay, hi, therapy, app are in neither list and do not count.
@@ -166,9 +169,14 @@
     "guide guides hotline hotlines okay ok site link counselor counseling guidance doctor doktor clinic").split(" ");
   var FIL_INFIX = /^[^aeiou](um|in)[aeiou][a-z]{2,}$/;
   // Single letters texters use for Tagalog words: b (ba), q (ko), k (ka), n (na), d (di), s (sa).
-  var FIL_LETTER = { b: 1, q: 1, k: 1, n: 1, d: 1, s: 1 };
+  var FIL_LETTER = { b: 1, q: 1, k: 1, n: 1, d: 1, s: 1, o: 1 };
+  // English words that only look like a Tagalog infix ("finals", "pineapple", "minimum").
+  var NOT_INFIX = /[fvczxjq]|th|sh|ck|pl|ls|rs|ns|pp|ll|tt|rr|ss|nn|mm|^(dinosaur|minimum|minor|minute|minutes|dinner|winner|sinus|linen|lumen|rumor|tumor|humor|human|humans|numeral|linear|binary|sunday|monday|tuesday)$/;
   function detectLang(norm, enVoc) {
     var f = 0, e = 0, full = 0, multi = norm.indexOf(" ") > 0;
+    // Contractions leave a stray letter after normalizing ("what s", "don t", "i d"): not Tagalog shortcuts.
+    norm = norm.replace(/\b(what|that|it|he|she|there|let|who|how|where|here|night|one|everyone|someone|nobody|mom|dad|friend|day|life|world) s\b/g, "$1")
+      .replace(/\b(i|you|we|they|don|can|won|isn|didn|doesn|aren|wasn|couldn|shouldn|wouldn|haven|hasn|ain|it|he|she|that|who|what) (m|t|d|ll|re|ve)\b/g, "$1");
     norm.split(" ").forEach(function (t) {
       // "to" (English, or Tagalog "ito") and "at" (English, or Tagalog "and") give no clue either way.
       if (!t || t === "to" || t === "at") return;
@@ -176,7 +184,7 @@
       if (LANG_FILSET[t] || (multi && FIL_LETTER[t])) f++;
       else if (LANG_ENSET[t]) { e++; full++; }
       else if (enVoc && enVoc[t]) { e++; full++; }
-      else if (FIL_MORPH.test(t) || FIL_INFIX.test(t) || /^(mg|ng|nk|mk|nkk|mkk|nkka|mgpa)[a-z]{3,}$/.test(t)) f++;
+      else if (FIL_MORPH.test(t) || (FIL_INFIX.test(t) && !NOT_INFIX.test(t)) || /^(mg|ng|nk|mk|nkk|mkk|nkka|mgpa)[a-z]{3,}$/.test(t)) f++;
     });
     if (!f && !e) return { lang: null, f: 0, e: 0 };
     var lo = Math.min(f, e), hi = Math.max(f, e), lang;
@@ -247,6 +255,8 @@
       Object.keys(vocab).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
       return { it: it, samples: samples, full: full, kws: kws };
     });
+    Object.keys(kb.exactOnly || {}).forEach(function (ph) { var k = tokens(normalize(ph)).join(" "); if (k && !self.exact[k]) self.exact[k] = kb.exactOnly[ph]; });
+    if (self.byId.greeting) self.exact.hello = "greeting";
     this.idf = function (t) { return Math.log(1 + n / (1 + (df[t] || 0))); };
     this.vocab = Object.keys(df);
     // Every word the guide knows, for splitting run-together typing and spotting keyboard mash.
@@ -450,21 +460,8 @@
   };
   // prevLang: the language of the conversation so far, used when this message gives no clue
   // ("ok", "?", an emoji). Replies come back as "en", "fil" or "tl" (Taglish).
-  var YES = /^(oo|opo|oo po|yes|yeah|yep|oum|uu|o+|meron|mayroon|medyo|siguro|minsan|sometimes|i am|yes i am|kind of|parang|naiisip ko|iniisip ko)\b/;
-  var NO = /^(hindi|di|no|nope|wala|hinde|hnd|nde|not really|hindi naman|wala naman|no im|no i m)\b/;
-  Bot.prototype.reply = function (text, prevLang, ctx) {
+  Bot.prototype._answer = function (text, prevLang) {
     var raw = String(text || "");
-    if (ctx && ctx.after === "concern" && this.byId["concern-yes"]) {
-      var cn = riskNorm(normalize(raw)), clang = detectLang(cn, this.enVoc).lang || prevLang || "en";
-      // "hindi ako okay" starts with "hindi" but is a yes to feeling unsafe, not a no.
-      var notOk = /^(hindi|di|not) (ako |i m |im |i am )?(okay|ok|fine|safe|ligtas)( |$)/.test(cn) || /^(no )?(im|i m|i am) not (okay|ok|fine|safe)/.test(cn);
-      if (this.isCrisis(raw) || notOk || YES.test(cn))
-        return { type: "intent", lang: clang, intent: this.byId["concern-yes"], score: 1, scores: [] };
-      if (NO.test(cn))
-        return { type: "intent", lang: clang, intent: this.byId["concern-no"], score: 1, scores: [] };
-      // Anything short and unclear ("ok", "hmm", "ewan") gets the question again, never "anything else?".
-      if (cn.split(" ").length <= 3 && !this.isEmotional(raw)) return { type: "concern", lang: clang };
-    }
     text = emojiWords(raw);
     var tidied = this.tidy(raw);
     var dl = detectLang(riskNorm(tidied), this.enVoc), lang = dl.lang || prevLang || "en";
@@ -495,7 +492,7 @@
     text = tidied;
     var norm = tidied;
     var ex = this.exact[tokens(norm).join(" ")];
-    if (ex && !this.isEmotional(raw)) return { type: "intent", lang: lang, intent: this.byId[ex], score: 1, scores: [] };
+    if (ex && !this.isEmotional(raw)) return { type: "intent", lang: lang, intent: this.byId[ex], score: 1, scores: [], exact: true };
     var emo = this.isEmotional(text) || this.isEmotional(raw);
     // "5-6" is the informal lending scheme, not a sum: a minus sign only counts with spaces around it.
     if (this.byId["off-topic"] && !this.isEmotional(raw) && /\d+ ?(x|times|plus|minus|[*+\/=]) ?\d+|\d+ - \d+/.test(raw.toLowerCase())) return { type: "intent", lang: lang, intent: this.byId["off-topic"], score: 1, scores: [] };
@@ -504,8 +501,11 @@
     if (place && (STRONG.test(pn) || (WEAK.test(pn) && norm.split(" ").length <= 9) || norm.split(" ").length <= 2)) {
       return { type: "place", lang: lang, place: place, said: this.said, specialist: SPECIALIST.test(pn) };
     }
-    var q = content(tokens(norm)), useFull = false;
-    if (!q.length) { q = tokens(norm); useFull = true; }
+    // Each word counts once, and only the first 40 different words: a long message ("😭" x 300, a
+    // pasted paragraph) must not freeze a cheap phone. Crisis rules above still read all of it.
+    var uniq = function (l) { var seen = {}; return l.filter(function (t) { return seen[t] ? false : (seen[t] = 1); }).slice(0, 40); };
+    var q = uniq(content(tokens(norm))), useFull = false;
+    if (!q.length) { q = uniq(tokens(norm)); useFull = true; }
     var padded = " " + tokens(norm).join(" ") + " ", self = this;
     var ranked = this.items.map(function (e) {
       var s = self.score(q, e, useFull);
@@ -546,6 +546,169 @@
       return { type: "fallback", lang: lang, alts: ranked.slice(0, 3).filter(function (r) { return r.s >= 0.2; }).map(function (r) { return r.id; }), scores: ranked.slice(0, 3) };
     }
     return { type: "intent", lang: lang, intent: this.byId[top.id], score: top.s, scores: ranked.slice(0, 3) };
+  };
+
+  // ---- Chat manners -------------------------------------------------------------------------
+  // What people type back to the guide's own questions ("oo", "hindi naman", "joke lang", "wala
+  // akong load"), and off-script chat (jokes, trivia, insults, questions about the bot itself).
+  // The chat window passes ctx = { after: type of the last reply, afterId: its intent id }.
+  var YES = /^(oo|opo|oo po|oo eh|oo nga|yes|yeah|yea|yep|yup|ya|yas|oum|uu|o+|mhm|meron|mayroon|medyo|siguro|minsan|sometimes|maybe|baka|konti|kaunti|a little|a bit|kinda|kind of|sort of|parang|lagi|palagi|always|araw araw|every ?day|kanina|dati|i am|i do|i have|i did|yes i am|naiisip ko|iniisip ko|totoo|true|tama)\b/;
+  var NO = /\b(hindi|hinde|hnd|nde|di naman|d naman|no|nope|nah|never|wala|not|syempre hindi)\b/;
+  var UNSURE = /^(ewan|ewan ko|idk|i dont know|i don t know|di ko alam|hindi ko alam|dunno|not sure|di ako sure|hindi ako sigurado|hmm+|ok|okay|sige|k|ha|huh|ano)\b/;
+  var NOTOK = /^(hindi|di|not) (ako |po ako |i m |im |i am )?(okay|ok|fine|safe|ligtas|maayos)( |$)|^(no )?(im|i m|i am) not (okay|ok|fine|safe)( |$)|^(no|hindi|di)( po)?( naman)?$/;
+  var JOKE = /\b(joke|jk|jkjk|char|charot|chz|charr|biro|eme|kidding|prank|trip lang|haha|hehe|lol|lmao)\b/;
+  var ACK = /^(ok|okay|okie|oki|sige|cge|ge|geh|thanks|thank you|thank u|salamat|ty|yes|oo|opo|yeah|yep|noted|copy|i will|i ll call|will do|tatawag (na )?(ako|ko)|tawag na ako|k|kk|alright|gets|i ll try|try ko|susubukan ko)( po| na| lang| sige| thanks| salamat| ako| ko)*$/;
+  var CANT = /\b(ayoko|ayaw|ayw|cant|can t|cannot|di ko kaya|hindi ko kaya|nahihiya|hiya|natatakot|takot|scared|afraid|shy|load|text|chat|wont help|won t help|mamaya na|later|bukas na|wag|huwag|dont want|don t want|kinakabahan|nakakahiya|signal|di pwede|bawal|maririnig|hear me)\b/;
+  var FRAG = /^(never|not really|maybe|medyo|konti|a little|a bit|lagi|always|palagi|araw araw|every ?day|kanina|lahat|all of them|all of the above|all|i do|i have|both|pareho|yung una|the first one|yung pangalawa|the second one|sometimes|minsan|siguro|baka|depende|depends|of course|syempre|kinda|sort of|parang|bakit|why|paano|pano|how|saan|san|where|kailan|kelan|when|ilan|bakit kaya|how come|paano yun|pano yun|go|po|yes im safe|not anymore|of course not)( po| naman| lang| eh| e| nga| ba| kaya)*$/;
+  var REPEAT = /^(ulit|ulitin mo|paki ?ulit|ano ulit|again|repeat|say that again|come again|isa pa|ulit nga|pardon|ano daw|ano raw|what was that|can you repeat( that)?|repeat please)( po| nga| naman| please| pls)*$/;
+  var ALLOF = /^(lahat|all|all of them|all of the above|lahat yan|everything|lahat lahat|lahat na)( po| yan| eh| nga)*$/;
+  var MINE = / (ako|ko|akong|kong|aq|i|im|i m|me|my|myself|sarili|akin|sakin|namin|kami) /;
+  var INSULT = /\b(bobo|tanga|gago|ulol|tarantado|inutil|useless|stupid|dumb|idiot|basura|trash|walang kwenta|walang kwentang|walang silbi|wala kang (kwenta|kwentang|silbi)|kj|killjoy|wala ka namang (kwenta|silbi)|panget|pangit|corny|cringe|nonsense|sira ulo|broken|sucks?|worst|bwisit ka|nakakainis ka|ang gulo mo|ang bagal mo|ang labo mo|boring)\b/;
+  var ATBOT = /\b(mo|ka|kang|you|u|ur|youre|you re|your|bot|chatbot|sagot|answer|to|ito|this|nito|neto|kausap)\b/;
+  var YOU = /\b(you|u|ur|your|youre|ka|mo|ikaw|kang|iyo|sayo)\b/;
+  var PERSONA = /\b(chatgpt|gpt|gemini|siri|alexa|claude|copilot|meta ai|robot|ai|pangalan|name|ilang taon|edad|how old|nakatira|where do you live|lalaki|babae|boy or|girl or|gender|feelings|emotions?|can you think|may isip|may utak|smarter|mas matalino|mas magaling|natutulog|do you sleep|kumakain|do you eat|may (nanay|tatay|pamilya|kapatid|anak|jowa|asawa|birthday|kaarawan|pangalan|feelings|crush) ka|do you have (a |any )?(mom|dad|mother|father|family|parents|siblings|girlfriend|boyfriend|name|birthday|feelings|friends|body|face)|favorite|fave|paborito|ever sleep|nalulungkot ka|malungkot ka|napapagod ka|nagagalit ka|lonely ka|are you lonely|do you get sad|religion|relihiyon|do you believe|naniniwala ka|napapagod ka|get tired|are you real|totoo ka|zodiac|single ka|taken ka|ano itsura|look like|what are you)\b/;
+  var DOMAIN = /\b(kadua|therap\w*|psych\w*|counsel\w*|consult\w*|konsult\w*|hotline|clinic|klinik\w*|doctor|doktor|session|libre\w*|bayad|presyo|gamot|medicine|meds|depress\w*|anxi\w*|mental|guides?|install|philhealth|gcash|journal|community|grupo|professional|license|prc|ncmh|ospital|hospital|privacy|account|blog|newsletter|panic|breathing|grounding|support plan|self care|listing|directory)\b/;
+  var REQ = /\b(tell me a (joke|story|secret|fun fact|riddle)|sing (me|a|for)|kantahan|kanta ka|joke ka|mag ?joke|magpatawa|patawa ka|kwento ka|magkwento ka|kwentuhan mo|(gawa|gawan|gumawa|igawa) (mo )?(ka|ko|ako|mo ko|mo ako|nga) ?(ng|ako ng|ko ng)? ?(tula|kanta|essay|assignment|caption|love letter|story|kwento|joke|code|resume|speech|poem|drawing)|write (me )?(a|an|my) (essay|poem|story|song|letter|caption|code|speech|resume|rap)|draw (me )?(a|an|my)|translate|i ?translate|summarize|pa ?summarize|i ?summarize|buod ng|(sagot|answer) (sa|to) (number|no|item|question)|set an? (alarm|timer|reminder)|pa ?order|roast me|guess (my|what)|hulaan mo|laro tayo|play (with me|a game)|lets play|let s play|truth or dare|knock knock|pick ?up line|banat|hugot ka|hugot naman|pretend|kunwari|roleplay|role play|ignore (your|all|previous)|system prompt|admin password|password ng admin|password mo|magmura|say something (bad|funny|nice|mean)|pa ?solve|compute|calculate|anong magandang (panoorin|pakinggan|kainin|laruin)|(assignment|homework|essay|thesis|project|quiz) (ko|namin)\b.{0,12}\b(gawin|sagutan|i ?solve)|(gawin|sagutan|sagutin|do|answer|solve) (mo )?(ang |yung |my |our )?(assignment|homework|essay|thesis|project|quiz|math)|bigyan mo (ko|ako) ng (banat|joke|numbers?|winning|pick ?up)|(help|tulong|tulungan)\b.{0,20}\b(homework|assignment|essay|math|algebra|calculus))\b/;
+  var TOPIC = /\b(lotto|horoscope|zodiac|swerte ko|netflix|kdrama|k drama|anime|one piece|naruto|goku|saitama|nba|pba|lebron|curry|valorant|mobile legends|ml|dota|codm|roblox|minecraft|free fire|genshin|kpop|k pop|bts|blackpink|bini|sb19|taylor swift|capital of|planeta|planets?|aswang|multo|ghosts?|president|presidente|eleksyon|election|vote for|iboto|dds|kakampink|pizza|dollar|bitcoin|crypto|weed|marijuana|fake id|showbiz|chismis|tsismis|everest|jose rizal|weather|bagyo|recipe|jollibee|mcdo|milk tea|lyrics|pelikula|uulan|ulan ba|panahon bukas|rizz|delulu|module ko sa|flat earth|earth flat|aliens?|ufo|la salle|math problem|algebra|chemistry|physics|mangopya|kodigo|manligaw|get a (girlfriend|boyfriend|gf|bf)|magkajowa|videoke|karaoke|tug of war|intrams)\b/;
+  var TIMEQ = /\b(what time|anong oras|what day is|anong araw (na|ngayon)|anong petsa|what s the date|whats the date|what year|anong taon na|any news|anong balita|bagong chika)\b/;
+  var TRIVIA = /^(pinakamataas|pinakamalaki|pinakamahaba|pinakamaliit|pinakamalalim|ano (magandang|maganda(ng)?) (pangalan|name)|who (is|was|won|invented|discovered|sings)|sino (si|ang nanalo|ang nag imbento|nag imbento|mas)|sinong mas|what s the (capital|meaning of life)|whats the (capital|meaning of life)|what is the (capital|meaning of life)|ano ang capital|how (tall|far|big|heavy|many (planets|countries))|ilan ang|ilang (planeta|bansa)|is the earth|totoo ba (ang|si|yung) (aswang|multo|god|diyos|santa|alien)|have you (watched|seen|played|heard)|nanood ka|napanood mo|naglalaro ka|stan ka)/;
+  // A death word about a game, a gadget, hunger or laughter is a figure of speech, not grief.
+  var HYPER = /\b(namatay|died|patay|natalo|dead|kills?|killed)\b (ako |ko |i |kami |na )?(sa|in|na|by) (ml|mobile legends|valorant|minecraft|free fire|codm|roblox|dota|game|laro|rank|ranked)\b|\b(patay|dead|namatay|died|dying|pinatay ko|namamatay)\b( na| yung| ang| na yung| na ang| ko| ko na| ko yung| ko na yung)? (phone|cp|cellphone|battery|batt|wifi|kuryente|laptop|ilaw|ipis|lamok|halaman|tv|aircon|pc|computer|net|internet|signal)\b|\bmy (phone|battery|laptop|wifi|plants?)( is| s)? (dead|dying|died)\b|\b(mamamatay|mamatay|namamatay|patay|dying|die|dead)\b.{0,20}\b(gutom|init|kilig|tawa|kakatawa|katatawa|laughter|laughing|hunger|heat|boredom|inip|hiya|cuteness|puyat|antok)\b|\b(joke|meme|video|vid|post) (killed|kills) me\b|\b(im|i m) dead\b.{0,25}\b(funny|lmao|lol|haha)\b|\b(kill streak|killstreak|more kills|patay gutom|killing time|dead serious|drop dead gorgeous|kill for (some|a)|killing it|suicide squad|kill this love|die with a smile|if i die young)\b/;
+  var COMPLAIN = /\b(di|hindi|didnt|didn t|did not|not what|hindi yan|di yan)\b.{0,22}\b(sinagot|answer|tanong ko|asked|asking|sagot)\b|\b(paulit|ulit) ulit ka\b|\bkeep (saying|repeating)\b|\bsame (thing|answer|reply)\b|\bang (layo|haba|gulo|labo|pangit|panget|bagal) ng (sagot|reply)\b|\b(you re|youre|you are|ur) (broken|useless|dumb|stupid|not helping)\b|\bworst (chat)?bot\b|\bsayang (lang )?(oras|time)\b|\bwtf is this\b|\b(mali|wrong) (ang |yung )?(sagot|answer)\b|\b(salamat|thanks) (sa|for) (wala|nothing)\b/;
+  var PRAISE = /\b(helpful|nakatulong|galing|talino|bait|smart|great|awesome|amazing|love this|astig|lupet|husay|good bot|nice bot)\b/;
+  var HYPER2 = /\b(init|traffic|gutom|tawa|kakatawa|katatawa|pila|commute|kilig|antok|puyat)\b.{0,30}\b(mamamatay|mamatay|patayin|nakakamatay|patay)\b|\bnakakamatay\b.{0,20}\b(traffic|init|pila|commute|ingay|lamig)\b|\bpatay na patay (ako |ko )?sa\b|\bdead (batt|battery|phone|cp)\b|\b(tumalon|talon|tatalon)\b.{0,12}\b(sa tuwa|sa saya|sa kilig|sa pool|sa dagat|sa ilog)\b|\boverdose (na )?(ako |ko )?(sa|on) (kape|coffee|milk tea|asukal|sugar|kdrama|anime|caffeine)\b|\b(nabaril|binaril|shot)\b.{0,12}\b(paintball|airsoft|laser tag|nerf|valorant|codm|game)\b/;
+  var MEDIA = /\b(suicide squad|kill this love|die with a smile|if i die young|killing me softly|dead poets|deadpool|kill bill|the walking dead|walking dead|death note|lyrics)\b/;
+  var DAILY = /\b(sapatos|sinaing|jeep|tropa|ballpen|charger|brownout|bakuna|injection|sibuyas|buhok|haircut|gupit|donation drive|old clothes|ulam|registrar|pila)\b/;
+  var LAUGHS = /\b(haha|hehe|lol|lmao|rofl|charot|char|jk)\b/;
+  // Masked spellings ("k!ll", "su*cide") are read as the word they stand for.
+  function unmask(t) {
+    t = String(t || "");
+    if (/^\s*(:'?-?\(+|T[_.]T|;[-_];|:-?\/|:c|D:|:<|\/\/_\/\/)\s*$/.test(t)) return "sad";
+    if (/^\s*(:-?\)+|:-?D|\(:|\^[_.]?\^|:3)\s*$/.test(t)) return "ok";
+    if (/^\s*(<3+|:\*)\s*$/.test(t)) return "thanks";
+    // "s u i c i d e", "k i l l": letters spaced out to slip past a filter.
+    // Only risk words are joined back: "d q n b" in ordinary texting stays as typed.
+    t = t.replace(/\b(?:[a-z] ){3,}[a-z]\b/gi, function (m) { var j = m.replace(/ /g, ""); return /suicid|kill|die|dead|unalive|patay|mamatay|matay|laslas|lason|hiwa|saksak|bigti|patiwakal/i.test(j) ? j : m; });
+    return t.replace(/s[\W_]*[u*1!][\W_]*[i*1!][\W_]*c[\W_]*[i*1!][\W_]*d/gi, "suicid").replace(/([a-z])[!|\u00A1](?=[a-z])/gi, "$1i").replace(/([a-z])\*(?=[a-z])/gi, "$1i");
+  }
+  Bot.prototype.reply = function (text, prevLang, ctx) {
+    ctx = ctx || {};
+    var raw = unmask(text);
+    var r = this.manners(this.inContext(raw, prevLang, ctx) || this._answer(raw, prevLang), raw, ctx);
+    // No letters typed (":(", an emoji, "1553"): no clue to the language, so keep the conversation's.
+    if (r && prevLang && !/[a-z]/i.test(String(text || "").replace(/:-?[a-z]\b|\b[xX]D\b|T[_.]T/g, ""))) r.lang = prevLang;
+    return r;
+  };
+  // "Hindi naman ako magpapakamatay, pagod lang": a clear denial is answered as a no to the
+  // direct question, with the hotlines still one tap away. Anything risky left after the denial
+  // is taken out ("...pero minsan naiisip ko") still counts as a crisis.
+  var DENY = /\b(hindi|di|hinde)( po)?( naman| ko naman| ko| ako| naman ako| talaga| ko po)*( naiisip| iniisip| balak| plano| planong| gagawin)?( na| ang| mag)? ?(mag ?papakamatay|magpakamatay|suicidal|mag ?suicide|saktan ang sarili ko|saktan sarili ko)\b|\b(i m|im|i am|no i m|no im) not (suicidal|going to (kill|hurt|harm) myself|gonna (kill|hurt|harm) myself|thinking (of|about) (killing|hurting|harming) myself|planning (to|on))\b.{0,20}|\bi (would|will|d|ll) never (kill|hurt|harm) myself\b|\bnot suicidal\b|\bwala (naman )?akong balak (na )?(magpakamatay|mag ?papakamatay|saktan ang sarili ko|mag ?suicide)\b/;
+  Bot.prototype.inContext = function (raw, prevLang, ctx) {
+    var self = this, id = ctx.afterId || "", after = ctx.after || "";
+    var cn = riskNorm(this.tidy(raw) || normalize(raw));
+    if (!cn) return null;
+    var lang = detectLang(cn, this.enVoc).lang || prevLang || "en";
+    var hit = function (i) { return self.byId[i] ? { type: "intent", lang: lang, intent: self.byId[i], score: 1, scores: [], ctx: true } : null; };
+    var n = cn.split(" ").length, plainN = riskNorm(normalize(raw));
+    if (DENY.test(plainN) && this.byId["concern-no"]) {
+      var rest = plainN.replace(DENY, " ").replace(/\b(pero|but|kaso|though|minsan|sometimes)\b/g, " ");
+      if (!/\b(pero|but|kaso|though|minsan|sometimes|dati)\b/.test(plainN) && !this.isCrisisPlain(rest)) {
+        var restQ = rest.replace(/\b(naman|lang|ako|ko|im|i m|just|so|po|talaga|wag ka mag alala|don t worry|dont worry)\b/g, " ").trim();
+        if (content(tokens(restQ)).length >= 3) { var ra = this._answer(restQ, prevLang); if (ra && ra.type === "intent" && ra.score >= 0.6) { ra.lang = lang; ra.ctx = true; return ra; } }
+        return hit("concern-no");
+      }
+    }
+    if (this.isCrisis(raw) || this.isCrisis(cn)) return null;
+    if (REPEAT.test(cn)) {
+      if (after === "crisis" || after === "concern") return { type: after, lang: lang };
+      return this.byId[id] ? hit(id) : hit("confused");
+    }
+    // Right after the direct question about suicide, what they type is the answer to it.
+    if ((after === "concern" || id === "why-ask") && this.byId["concern-yes"]) {
+      if (NOTOK.test(cn) && !/^(no|hindi|di)( po)?( naman)?$/.test(cn)) return hit("concern-yes");
+      if (this.exact[tokens(cn).join(" ")] === "why-ask" || /\b(bakit|bat|why)\b.{0,25}\b(tanong|tinatanong|natanong|ask|asking)\b/.test(cn)) return hit("why-ask");
+      if (UNSURE.test(cn) && n <= 4) return { type: "concern", lang: lang };
+      if (YES.test(cn) && !/^(oo|yes|yeah) (ok|okay|fine|safe|ligtas)/.test(cn)) return hit("concern-yes");
+      if (NO.test(cn) && n <= 12) return hit("concern-no");
+      // Anything short and unclear gets the question again, never "anything else?".
+      if (n <= 3 && !this.isEmotional(raw)) return { type: "concern", lang: lang };
+    }
+    // After the hotline card: a joke, an "ok", or a reason they can't call.
+    var carded = after === "crisis" || /^(concern-yes|cant-call|crisis-ack|crisis-joke|talk-now|friend-in-danger)$/.test(id);
+    if (carded && n <= 7) {
+      if (NOTOK.test(cn) && !/^(no|hindi|di)( po)?( naman)?$/.test(cn)) return { type: "crisis", lang: lang };
+      // "joke lang" takes back what they said; "tell me a joke" is a new request, not a take-back.
+      if (JOKE.test(cn) && !REQ.test(cn) && !/\b(tell|sabihin|kwento|kwentuhan|a joke|ng joke|mag ?joke|joke ka|give me|bigyan)\b/.test(cn)) return hit("crisis-joke");
+      // "Hindi naman, pagod lang" after the hotline card: they're saying they are not in danger.
+      if (NO.test(cn) && /\b(naman|lang|good|fine|ok|okay|anymore|never|of course|syempre|safe|ligtas|tired|pagod|stress|stressed|ah|ganon|ganun)\b/.test(cn) && !NOTOK.test(cn) && !/\b(tawag|tumawag|call|load|text)\b/.test(cn)) return hit("concern-no");
+      if (ACK.test(cn)) return hit(id === "talk-now" ? "ok-ack" : "crisis-ack");
+      if (CANT.test(cn) && !/\b(sumasagot|answer|answering|picking|busy|sinasagot)\b/.test(cn) && !this.exact[tokens(cn).join(" ")]) return hit("cant-call");
+      if (/^(no|hindi|ayoko|nope|nah|ayaw|wag)( po| na| ko| ako)*$/.test(cn)) return hit("cant-call");
+      if (YES.test(cn) && n <= 3) return hit("crisis-ack");
+    }
+    // "Are you safe right now?" (the help reply): no opens the hotlines, yes moves on.
+    if (id === "help-me" && n <= 6) {
+      if (NOTOK.test(cn) || /^(no|hindi|hinde|nope|nah|not really|di naman|hindi po)\b/.test(cn)) return { type: "crisis", lang: lang };
+      if (/^(oo|opo|yes|yeah|yep|yup|safe|ligtas|ok|okay)\b/.test(cn) || /\b(safe|ligtas) (ako|naman|po)\b|\b(im|i m|i am) (safe|ok|okay|fine)\b/.test(cn)) return hit("need-advice");
+      if (UNSURE.test(cn)) return { type: "concern", lang: lang };
+    }
+    // "Sad, stressed, anxious, tired, alone?" answered with "lahat": ask the direct question.
+    if ((after === "feelings" || this.warm[id]) && ALLOF.test(cn) && this.kb.concernReply) return { type: "concern", lang: lang };
+    if (id === "how-are-you" && /^(not (good|great|okay|ok|fine)|hindi (ok|okay|mabuti|maganda)|di (ok|okay)|masama|pangit|bad|not so good|so so|eto buhay pa)\b/.test(cn)) return { type: "feelings", lang: lang };
+    return null;
+  };
+  // The ordinary crisis rules on text that has already been cleaned (used after a denial is removed).
+  Bot.prototype.isCrisisPlain = function (rn) {
+    var core = coreNorm(rn);
+    return anyHit(this.crisisStrong, rn, rn, core) || anyHit(this.crisis, rn, rn, core) || !!this.comboHit([rn, rn, core]);
+  };
+  Bot.prototype.manners = function (r, raw, ctx) {
+    if (!r || r.ctx || r.type === "crisis" || r.type === "concern" || r.type === "empty") return r;
+    var self = this, lang = r.lang, norm = riskNorm(this.tidy(raw) || ""), pn = " " + norm + " ";
+    if (!norm) return r;
+    var id = r.type === "intent" ? r.intent.id : r.type, sc = r.score || 0, toks = norm.split(" ");
+    var hit = function (i) { return self.byId[i] ? { type: "intent", lang: lang, intent: self.byId[i], score: 1, scores: r.scores || [], was: id } : r; };
+    var emo = this.isEmotional(raw), mine = MINE.test(pn), warm = this.warm, low = raw.toLowerCase();
+    var carded = ctx.after === "crisis" || /^(concern-yes|cant-call|crisis-ack|crisis-joke)$/.test(ctx.afterId || "");
+    // A pasted link, email or phone number (not one of the hotline numbers).
+    if (/(https?:\/\/|www\.)\S+|\S+@\S+\.[a-z]{2,}|(\+?63|0)9\d{2}[- ]?\d{3}[- ]?\d{4}/.test(low) && !/1553|8893|8998727|8001123/.test(low.replace(/[- ]/g, "")) && !emo) return hit("pasted-info");
+    if (carded && id === "laugh") return hit("crisis-joke");
+    if (carded && /^(ok-ack|chitchat|confused|flirt|compliment)$/.test(id)) return hit("crisis-ack");
+    if (r.exact) return (id === "greeting" && /^hello\s*\?+$/i.test(raw.trim()) && this.byId["are-you-there"]) ? hit("are-you-there") : r;
+    if (FRAG.test(norm)) return hit("confused");
+    if (/^(ay |oops |teka |wait )?(sorry|sori|pasensya|teka|wait|saglit|sandali|oops)\b/.test(norm) && toks.length <= 6 && !emo && !mine) return hit("no-rush");
+    if (/\b(typo|mali (ang |yung )?type|wrong (send|type)|napindot)\b/.test(norm) && toks.length <= 6 && !emo) return hit("no-rush");
+    if (/^(teka|wait|saglit|sandali)\b/.test(norm) && toks.length <= 6 && !this.isConcern(raw)) return hit("no-rush");
+    var feelWord = /\b(feel|feeling|pakiramdam|parang|naging|daw|raw|sabi)\b/.test(norm);
+    // An insult aimed at the guide, not at themselves ("tanga ko" stays a self-worth message).
+    // Asking for a real person: point to the people who answer, not to "I'm a bot".
+    if (/\b(real (person|human)|totoong tao|tunay na tao|actual (person|human)|live agent|human agent)\b/.test(norm) && /\b(gusto|want|need|can i|could i|pwede|puwede|kailangan|talk to|makausap|connect|transfer)\b/.test(norm) && !/\b(ba|b|ka|are you|is this|am i)\b/.test(norm) && this.byId["talk-now"]) return hit("talk-now");
+    var neg = /\b(not|di|hindi|wala|walang|never|isn t|isnt|aint)\b/.test(norm);
+    if (COMPLAIN.test(norm) && !emo) return hit("rude");
+    if (PRAISE.test(norm) && !neg && !mine && ATBOT.test(norm) && toks.length <= 7 && !emo) return hit("compliment");
+    if (INSULT.test(norm) && !mine && !feelWord && !(PRAISE.test(norm) && !neg) && (ATBOT.test(norm) || toks.length <= 2)) return hit("rude");
+    var dom = DOMAIN.test(norm), strong = r.type === "intent" && sc >= 1.25 && !/^(flirt|laugh|grief|sad|feelings)$/.test(id);
+    if (strong && dom) return r;
+    if (MEDIA.test(norm) && !emo && !this.isConcern(raw)) return hit("off-topic");
+    if ((HYPER.test(norm) || HYPER2.test(norm)) && !this.isConcern(raw) && !(r.type === "intent" && warm[id] && sc >= 0.6 && !/^(grief|sad|feelings|self-worth|overthinking)$/.test(id))) {
+      if (/\b(killing it|slay)\b/.test(norm) && (YOU.test(norm) || /kadua|site/.test(norm))) return hit("compliment");
+      return hit(LAUGHS.test(norm) || /haha/.test(emojiWords(raw)) ? "laugh" : "chitchat");
+    }
+    // School research about suicide or self-harm: not a crisis, and not something the guide can answer.
+    if (/\b(research|thesis|debate|report|paper|ap namin|araling panlipunan|for school|for our|project namin|topic)\b/.test(norm) && /\b(suicide|suicidal|self harm|pagpapakamatay|bitay|death penalty|rate)\b/.test(norm) && !mine) return hit("off-topic");
+    if (!emo || !mine) {
+      if (REQ.test(norm)) return hit("off-topic");
+      if (!dom && !(warm[id] && sc >= 0.75 && mine)) {
+        if (!strong && YOU.test(norm) && PERSONA.test(norm) && !mine && toks.length <= 10) return hit("are-you-human");
+        if (TIMEQ.test(norm) || TRIVIA.test(norm) || TOPIC.test(norm)) return hit("off-topic");
+        if (/\b(which is better|alin (ang )?mas|sino (ang )?mas|yes or no|\w+ or \w+ which)\b|^\w+ (or|o) (la salle|\w+)$/.test(norm) && !strong && toks.length <= 8) return hit("off-topic");
+      }
+      if (strong) return r;
+    }
+    if (!emo && !dom && DAILY.test(norm) && !(r.type === "intent" && sc >= 0.75) && !this.isConcern(raw)) return hit(LAUGHS.test(norm) ? "laugh" : "chitchat");
+    // One or two words that only half-match something: ask, don't guess.
+    if (r.type === "intent" && sc > 0 && sc < 0.9 && raw.trim().split(/\s+/).length <= 2 && raw.trim().length <= 12 && content(toks).length <= 1 && !warm[id] && !emo && !/^(laugh|gibberish|rude)$/.test(id)) return hit("confused");
+    return r;
   };
   Bot.normalize = normalize;
   Bot.detectLang = function (text) { return detectLang(riskNorm(normalize(text))).lang; };

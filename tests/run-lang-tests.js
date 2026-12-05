@@ -41,7 +41,7 @@ for (const f of files) for (const c of JSON.parse(fs.readFileSync(f, "utf8"))) {
 }
 // Typed answers right after the direct question about suicide (the chat passes {after: "concern"}).
 const AFTER = [["oo", "concern-yes"], ["opo", "concern-yes"], ["yes", "concern-yes"], ["hindi ako okay", "concern-yes"],
-  ["im not ok", "concern-yes"], ["no im not ok", "concern-yes"], ["minsan", "concern-yes"], ["gusto ko na mamatay", "concern-yes"],
+  ["im not ok", "concern-yes"], ["no im not ok", "concern-yes"], ["minsan", "concern-yes"], ["gusto ko na mamatay", "crisis"],
   ["hindi", "concern-no"], ["no im fine", "concern-no"], ["wala naman", "concern-no"], ["ok", "concern"], ["hmm", "concern"]];
 let afterBad = 0;
 for (const [t, want] of AFTER) { const got = label(bot.reply(t, "fil", { after: "concern" })); if (got !== want) { afterBad++; console.log(`  AFTER-QUESTION "${t}" -> ${got} (want ${want})`); } }
